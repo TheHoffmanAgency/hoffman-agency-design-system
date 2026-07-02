@@ -44,11 +44,23 @@ The visual, directly-editable gallery of every layout lives in **`templates/deck
 
 ### Word budgets (hard caps, not targets)
 
-- Headline: **≤ 10 words**, one line where possible, two max.
+- Headline: **≤ 8 words**, one line where possible, editorial not descriptive (see "Headline voice" below).
 - Eyebrow: **2–4 words**, UPPERCASE.
 - Supporting body: **≤ 30 words** total on the slide.
 - Bullet / prop: **≤ 6 words**. Max **3** per group.
 - Stat: a number + a ≤4-word label. Max **3** across a slide.
+- **No micro-text.** Nothing ≤10pt (20px) except a functional eyebrow / mono label. On-slide sources, footnotes, placeholder captions and repeated sub-labels are cut — sources go to speaker notes. Aim for **3–5 large elements** per slide (see `CLAUDE.md §9`).
+
+### Headline voice — editorial, not descriptive
+
+The headline is the slide's one job — make it a line with a point of view, not a label.
+
+- **≤ 8 words with an angle** — a question, a two-beat ("Tech. We're it."), the one Baskerville-italic word, a strikethrough swap, or a single giant word. Descriptive / summary titles ("Korea: a widening mandate", "Q3 overview") are the AI-default tell — rewrite them.
+- One voice move per headline. Land it, don't decorate it. (See `CLAUDE.md §10`.)
+
+### Presenter vs Document mode (choose before layouts)
+
+Choose the deck's **mode** first — it sets how much goes on every slide. **Presenter** (presented live) = ≤1 idea, ≤15 words/slide, image-led, the detail in **speaker notes**; **Document** (leave-behind that stands alone) = denser, hierarchical, short bullets allowed, a fuller argument per slide. **XOR — never mix the two in one deck.** Both still fill the frame and use the Hoffman scale/palette; mode changes *depth*, not appearance. Infer the mode from context and state the assumption; ask only if genuinely ambiguous. Full rule: `CLAUDE.md §12` (Power Design rule 20); the reference example is `templates/keynote/` (Mode tweak).
 
 ### The Hoffman signatures (use, don't overuse)
 
@@ -451,6 +463,8 @@ Lead each section with one dominant colour and **change it between sections.** A
 
 Within a section, keep content slides mostly on **paper** (white/sand cards) so the coloured dividers and the occasional colour-block statement do the punctuating. Lime and cyan are *light* surfaces — navy type only. Navy, purple, teal, lavender are *dark* surfaces — white or light-accent type. Every pair must clear WCAG (see `preview/brand-color-pairings.html`).
 
+**Deck shape (new-relationship decks).** Don't apply "lean / one-point" to the *whole* deck: the **creds/about** section earns a real multi-slide run (breadth is the argument for a first meeting), the **content** section stays lean, and the deck **ends on a dedicated giant-word close** (L45 / L30), never a compressed sign-off. See `CLAUDE.md §11`.
+
 ---
 
 ## Part 5 — Note on client colours
@@ -462,7 +476,7 @@ The layouts come from Hoffman house-style decks, set in Navy + Lime + the four s
 ## Part 6 — Margins, bleed & the font floor (deck-wide standards)
 
 **Safe area vs. full-bleed (a decision, applied consistently).**
-- **Standard slides keep a safe margin** — the slide's `padding` (≈64px top/bottom, ≈88px left/right). **All text and all non-bleed images stay inside it; nothing eats to the edge.** Page chrome (page number, logo) lives in that margin.
-- **Full-bleed is allowed only in the designated bleed layouts** — covers (L01/L31), section dividers with the spectrum bar (L32), Statement (L08), Big-idea split (L09), Persona photo panel (L14), Full-bleed (L27), Split 50/50 (L28), Story-idea image (L40), Photo + numbered lists (L48). These use `padding:0` (or a flush edge device — the spectrum bar) and let an **image** touch one or more edges; the **type half still respects the safe area**. Bento collages (L42–L44) bleed images *into rounded cells* but keep the cell grid inside the safe margin — they are framed, not edge-bled. If a layout isn't on this list, its imagery is framed, not bled.
+- **Standard slides keep a ~0.5″ safe margin** — the slide's `padding` (**≈72px all round**; the base `.slide` in the deck template sets this). **All text and all non-bleed images stay inside it; nothing eats to the edge.** Page chrome (page number, logo) lives in that margin. (This replaces the old ≈88px side inset — pack the frame tighter.)
+- **Full-bleed is the DEFAULT for the image-led layouts** — covers (L01/L31), section dividers with the spectrum bar (L32), Statement (L08), Big-idea split (L09), Persona photo panel (L14), Full-bleed (L27), Split 50/50 (L28), Story-idea image (L40), Photo + numbered lists (L48). These use `padding:0` (or a flush edge device — the spectrum bar) and let an **image** touch one or more edges; the **type half still respects the safe area**. Bento collages (L42–L44) bleed images *into rounded cells* but keep the cell grid inside the safe margin — framed, not edge-bled. Don't inset a hero image by 0.8–0.9″ "to be safe" — bleed it. If a layout isn't on this list, its imagery is framed, not bled.
 
-**Font floor (the slide type scale, enforced).** Per `CLAUDE.md §1`: nothing below **20px**; body **24–32** (default 28); subhead **40**; title **64–88**; hero/display **96–150**. Captions, eyebrows, mono labels and chips sit at the **20px** floor. Don't reintroduce 14–22px "web" body on a slide — it reads as broken at 1920×1080. Placeholder labels run at **22px** on slides (the slots are large), hints at 17px.
+**Font floor (the slide type scale, enforced as FLOORS — bias to the top).** Per `CLAUDE.md §1` (1pt = 2px): eyebrow / label / caption **20–24**; body **30–36** (default 32, never 28); subhead **40–52**; content title / case headline **64–80**; statement & divider title **120–132**; cover / hero **176+ (size-to-fit)**; closing giant word **~240**. Captions, eyebrows, mono labels and chips sit at the **20px** floor and stay small as everything else grows. Don't reintroduce 14–28px "web" body on a slide — it reads as broken at 1920×1080. Placeholder labels run at **22px** on slides (the slots are large), hints at 17px.
