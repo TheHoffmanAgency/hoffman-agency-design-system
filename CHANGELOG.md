@@ -25,7 +25,7 @@ really lives in the Claude Design project
 
 ## 2026-10-09 — Research-deck layouts L52–L57, two elements, nine research variants, Document-mode overrides (v2.23.1 → v2.24.0)
 
-Nicolas Chan, 2026-10-08, from an October 2026 GEDI proposal (internal): every element on a slide has a role, and the fixed anatomy of that deck governs any Hoffman deck presenting research, analysis or quant, not only GEDI. Approved from the component → layout map.
+Nicolas Chan, 2026-10-08, from an October 2026 GEDI proposal (internal) built by **Sean Ritchie** (Digital Planning Account Director, Hoffman London), whose deck and layout spec are the source of the research anatomy, the component set and the options sequence codified here: every element on a slide has a role, and the fixed anatomy of that deck governs any Hoffman deck presenting research, analysis or quant, not only GEDI. Approved from the component → layout map.
 
 ### Six research layouts — `templates/deck/Deck.dc.html`, `LAYOUTS.md` Part 3 "Research & evidence", `templates/powerpoint/layout-manifest.json`
 - **L52 Scope page** (38/34/28: know card, leaves-open card, questions-per-stage mini bars, navy fee tile), **L53 Comparison columns** (navy foundation row, recommended column washed, no band), **L54 Self-check table** (✓/– by option, purple decision band), **L55 Native chart page** (chart 55%, three numbered points 45%), **L56 Status cards** (verdict label is the rule colour; WHY / STILL NEEDED), **L57 Step illustration** (staircase on a shared base, heights to scale). Example slides use placeholder content and illustrative figures; no client is named or identifiable.
