@@ -1,4 +1,5 @@
 # 👋 START HERE — orientation for any AI handed this package
+<!-- Nicolas Chan wrote this file one ruling at a time, usually after a deck went wrong. If a sentence sounds like a person, it was one. -->
 
 You are looking at **The Hoffman Agency design system**: brand tokens, fonts, logo/illustration assets, a component bundle, reusable templates, and the written rules that govern all of it. Your job is to produce **on-brand** output (decks, web pages, social tiles, documents) — not to invent a new look. Read the files below **in this order** before building anything.
 
@@ -32,7 +33,7 @@ You are looking at **The Hoffman Agency design system**: brand tokens, fonts, lo
 
 **Assets live in `assets/`:** logos (10 colorways), the Storyline monogram, 76 hand-drawn annotations, and Fluent-emoji (`assets/emoji/`). Use these — don't redraw them.
 
-**Do NOT hand-edit** `_ds_bundle.js`, `_ds_manifest.json`, or `_adherence.oxlintrc.json` during normal work — they are compiler-generated. Edit the sources (`*.jsx`/`*.tsx`, `colors_and_type.css`) and let them regenerate. If the compiler is unavailable and a portable export must be repaired, a mechanical metadata/export sync is allowed; document it, and the compiler re-validates it at the next master sync.
+**Do NOT hand-edit** `_ds_bundle.js`, `_ds_manifest.json`, `_adherence.oxlintrc.json` or `templates/*/support.js` during normal work — they are compiler-generated, and since the November 2026 handover there is no compiler: they are frozen artifacts (`CONTRIBUTING.md` → Generated Files). Edit the sources (`*.jsx`, `colors_and_type.css`) for anything new, and reach into a generated file only for a mechanical repair you log in the changelog. If the compiler is unavailable and a portable export must be repaired, a mechanical metadata/export sync is allowed; document it, and the compiler re-validates it at the next master sync.
 
 **🔒 `references/` is CONFIDENTIAL — never export it.** The `references/` (a.k.a. "reference") folder is the owner's private source material. It must **never** be included in any download, zip, bundle, standalone/inline build, published URL, PPTX/PDF/handoff package, or deliverable, and must never be copied into output. Read it for context only; exclude it from everything that leaves the project.
 
@@ -100,12 +101,12 @@ The most common Hoffman-deck failure after tiny type is a **mishandled title**: 
 
 **The break is authored, never inherited.** This is the rule one client deck (September 2026) broke on every slide while every file above said the right thing, so it is now a hard rule with a test, not a style note:
 
-- **Every display heading that needs more than one line carries its own `<br>` at the sense boundary.** The browser is never allowed to choose the word. A heading whose rendered line count exceeds its `<br>` count + 1 has wrapped on its own, and that is a build failure, not a layout choice. Test: `tools/title_check.py deck.html` (every heading, every slide; fails the build on any self-wrap).
+- **Every display heading that needs more than one line carries its own `<br>` at the sense boundary.** The browser is never allowed to choose the word. A heading whose rendered line count exceeds its `<br>` count + 1 has wrapped on its own, and that is a build failure, not a layout choice. Test: `tools/title_check.js` (every heading, every slide). It needs nothing installed: open the deck in any browser, paste the file into the console and run `titleCheck()`, or load it with `data-auto` under headless Chrome (usage at the top of the file). `tools/title_check.py` runs the same file through Playwright for a build that must fail automatically; it is the only path with an install (`tools/requirements.txt`).
 - **Never cap display type in `ch`.** `20ch` of Poppins ExtraBold is 27 characters, under the ≤8-word layout budget (Section 5), so the cap guarantees a wrap at whatever word falls at character 27. Caps are px, and they match the slot the title sits in: 1776px on the full width, the column width in a split.
 - **Size the line to the measure before you write the break.** Poppins ExtraBold with the system's −.025em tracking runs about 0.5em per character, so on the full width a line holds roughly **44 characters at 80px, 49 at 72px, 55 at 64px**; on a 1000px column, about 25, 28 and 31. If a clause does not fit its line at the floor size, cut the clause, not the size.
 - **Headings do not use `text-wrap: balance` on slides.** Balance dresses an unauthored wrap up as two even lines, so nobody notices the break was never chosen. On slides an unauthored wrap should look ragged, because it is wrong. (The web kit keeps balance; this is a slides rule.)
 - **An exporter refuses an unauthored wrap; it never freezes one.** Any HTML → PPTX path splits display type into lines exactly where the `<br>`s are. If it finds more rendered lines than authored breaks, it stops with the slide number and the heading. Preserving "the exact shape" of a wrap the author never wrote is how the defect reached PowerPoint.
-- **The title spine is approved as it will be set.** Soundcheck (Section 10) signs off titles as sentences; from now on each title is shown with its `<br>` and its size, and `title_check.py` runs on a titles-only build before any slide is designed. The break is cheapest to fix there.
+- **The title spine is approved as it will be set.** Soundcheck (Section 10) signs off titles as sentences; from now on each title is shown with its `<br>` and its size, and the title check (`tools/title_check.js`) runs on a titles-only build before any slide is designed. The break is cheapest to fix there.
 - **A render without the system fonts is not a check.** Poppins (including ExtraBold) and Libre Baskerville Italic have to be installed in whatever renders the contact sheet; substitute fonts wrap differently and hide exactly this failure. `POWERPOINT.md` Section 9 carries the precondition.
 
 ## 3. Imagery is the DEFAULT, not optional
