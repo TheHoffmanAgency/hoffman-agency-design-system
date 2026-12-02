@@ -24,6 +24,21 @@ really lives in the Claude Design project
 > If one rule landed in several files, list every file. Versioning rules:
 > `CONTRIBUTING.md` → Versioning.
 
+## 2026-12-02 — The agency's maintainer is named, and the pairing example passes its own rule (v3.0.3 → v3.0.4)
+
+Takeo Apitzsch, who now owns and maintains the system for The Hoffman Agency, asked for the README to say who built it and who looks after it now. The colour fix came out of a review of the rules the same week: the docs' own example of an allowed pairing failed the contrast rule stated in the same sentence.
+
+### Ownership — `README.md`, `HANDOVER.md`, `package.json`
+- `README.md`: a new **Ownership** line under the Version line credits Nicolas Chan as the author and names Takeo Apitzsch as owner and maintainer. The footer gains a maintainer line under the author's.
+- `HANDOVER.md` → "Who to ask" lists the maintainer first and the author second.
+- `package.json` gains a `maintainers` field; `author` is unchanged.
+- Not changed: every credit to the author, and his contact lines in all 36 files, read as he left them.
+
+### The cross-pair example — `README.md`, `CHECKLIST.md`, `SKILL.md`
+- "Lavender on teal" was the example of an allowed cross-pair combination. It measures 2.3:1, below the 3:1 the same sentence requires for large type. The example is now cyan on purple (7.9:1) and lime on teal (5.3:1).
+
+Patch: credits and a corrected example; no rule changes.
+
 ## 2026-11-19 — One address for the author (v3.0.2 → v3.0.3)
 
 Nicolas Chan's contact lines now show his Hoffman email and LinkedIn, and both link to www.neekchan.com, which carries his current contact details. His personal Gmail address is removed from the repository.
