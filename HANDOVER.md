@@ -54,4 +54,7 @@ Audited on 5 November 2026 so nobody discovers these on a deadline.
 
 ## Who to ask
 
-Nicolas Chan · [nchan@hoffman.com](https://www.neekchan.com) · [linkedin.com/in/nicolaschan](https://www.neekchan.com)
+<!-- Maintainer line added 2 December 2026, after the handover. The author's line is as he wrote it. -->
+**Now:** Takeo Apitzsch, owner and maintainer at The Hoffman Agency · [github.com/takeoap](https://github.com/takeoap)
+
+**The author:** Nicolas Chan · [nchan@hoffman.com](https://www.neekchan.com) · [linkedin.com/in/nicolaschan](https://www.neekchan.com)
