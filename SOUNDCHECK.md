@@ -265,5 +265,5 @@ navigation, name it honestly.
 
 ## Author
 
-**Nicolas Chan** — Head of Digital &amp; Chief Strategist, AMEA, The Hoffman Agency
-[nchan@hoffman.com](https://www.neekchan.com) · [linkedin.com/in/nicolaschan](https://www.neekchan.com)
+**Nicolas Chan** — Head of Digital &amp; Chief Strategist, AMEA, The Hoffman Agency, until November 2026
+[neekchan.com](https://www.neekchan.com) · [linkedin.com/in/nicolaschan](https://www.neekchan.com)
