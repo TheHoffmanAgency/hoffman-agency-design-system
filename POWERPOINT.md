@@ -9,7 +9,22 @@ The visual system does not change in PowerPoint. Fonts, palette, the italic-emph
 
 ## 1. Pick the path
 
-There are two reliable ways to get a native, editable Hoffman `.pptx`. **Prefer Path A.**
+There are two reliable ways to get a native, editable Hoffman `.pptx`. **Prefer Path A.** When the work happens inside PowerPoint itself, start from the shipped template instead.
+
+<!-- Added in v3.1.0 (2 December 2026), after the handover. -->
+### Inside PowerPoint — open the shipped template
+
+`templates/powerpoint/Hoffman.potx` is the binary template this file specifies: the Section 2 theme, one slide master, and 38 named slide layouts that implement the contracts in `layout-manifest.json`, each with an example slide. Use it when the deck is built in PowerPoint itself (the Claude or ChatGPT add-in, or a person restyling an existing deck), because an add-in builds from the open file's theme and layouts.
+
+- **Start:** open the template, keep the example slides you need and delete the rest.
+- **Restyling an existing deck:** apply the template to it (Design ▸ Themes ▸ Browse for Themes), then switch each slide to the layout whose contract fits its content (Home ▸ Layout). Never change a fact, number or quote while restyling.
+- **Finding a layout:** names carry the code and the surface (`L02 Section · teal`, `L28 Split · navy, image left`). `templates/powerpoint/Hoffman-layouts.jpg` shows them all; `potx-index.json` lists every placeholder and its word cap.
+- **Coverage:** 20 of the 56 codes. The eleven in `coreForKnowledgeWorkers`, plus L09, L11, L24, L27, L29, L32, L45, L58 and L59, and three uncoded utilities (chart + takeaway, title only, blank). For any other layout use Path A or Path B.
+- **Text does not shrink to fit.** If copy overflows a placeholder, cut words or split the slide; never reduce the size.
+- **The emphasis word is set by hand:** Libre Baskerville, Italic, not bold, in the surface's accent colour. The example slides show it.
+- **One full-strength Storyline per deck** (Section 5): `L01 Cover · navy` carries it, so `L30 Closing · navy` carries the faded line. Use `L30 Closing · navy, Storyline` only when the cover does not.
+- Sections 3 to 9 still apply to the finished file. The template meets checks 2 to 4 and 6 to 8 by construction; the rest depend on what goes into it.
+- **Rebuild, never hand-edit:** `python3 tools/build_powerpoint_template.py` regenerates the `.potx`, its index and nothing else.
 
 ### Path A — export the HTML deck to PPTX (primary, most reliable here)
 
@@ -58,7 +73,7 @@ Theme colour scheme (map Office slots → Hoffman tokens):
 
 Slide size: **13.333in × 7.5in** (16:9, = 1920×1080 at 96 dpi). Put logos and recurring page furniture on **slide masters / locked background layers**, not re-placed per slide. Ship example slides that demonstrate correct use, not empty placeholders — including one **mixed-font headline** (Poppins with a single Libre Baskerville Italic word).
 
-If you are producing the binary `.potx`/`.pptx`/`.thmx` outside this environment, the table above plus `assets/asset-manifest.json` and `templates/powerpoint/layout-manifest.json` are the complete spec to build from.
+If you are producing the binary `.potx`/`.pptx`/`.thmx` outside this environment, the table above plus `assets/asset-manifest.json` and `templates/powerpoint/layout-manifest.json` are the complete spec to build from. The shipped `Hoffman.potx` is built from exactly that spec by `tools/build_powerpoint_template.py`.
 
 ---
 
