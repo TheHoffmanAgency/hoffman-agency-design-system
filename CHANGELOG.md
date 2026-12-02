@@ -24,6 +24,21 @@ really lives in the Claude Design project
 > If one rule landed in several files, list every file. Versioning rules:
 > `CONTRIBUTING.md` → Versioning.
 
+## 2026-12-02 — The credit lines carry the maintainer's title and date the author's role (v3.1.1 → v3.1.2)
+
+Takeo Apitzsch asked for the maintainer's title on the credit lines, and for the author's credit to say when that role ended: Nicolas Chan was at The Hoffman Agency until November 2026. The Hoffman address in his contact line goes with it, since the link behind it already pointed to his own site.
+
+### The author's credit — 36 files
+- The author footer in every Markdown file, the gallery page and the emoji library: "Head of Digital & Chief Strategist, AMEA" becomes "Head of Digital & Chief Strategist, AMEA, until November 2026". The SOUNDCHECK author block and HANDOVER's "Who to ask" say the same.
+- Every contact line that showed `nchan@hoffman.com` as its link text now shows `neekchan.com`, the address the link already went to: the Markdown footers, the gallery page, the emoji library, both brand-guideline slide decks and the Brand Tour (template and standalone). The LinkedIn link is unchanged.
+- `package.json` author and the `colors_and_type.css` header drop the Hoffman address and keep the site.
+- Every mention of his name stays. Left as written: the worked example in `LAYOUTS.md` (the L16 bio slot) and the earlier entries in this log.
+
+### The maintainer's title — `README.md`, `HANDOVER.md`
+- The Ownership line and footer in `README.md` and "Who to ask" in `HANDOVER.md` give the title: Chief Digital + AI Officer, APAC.
+
+Patch: credit and contact lines only.
+
 ## 2026-12-02 — The maintainer's contact is an email and LinkedIn (v3.1.0 → v3.1.1)
 
 Takeo Apitzsch asked for a Hoffman email address and LinkedIn in place of the link to a GitHub profile.
@@ -2383,4 +2398,4 @@ system down from Claude Design.
 
 ---
 
-<sub>The Hoffman Agency design system — created by **Nicolas Chan**, Head of Digital &amp; Chief Strategist, AMEA.<br>[nchan@hoffman.com](https://www.neekchan.com) · [linkedin.com/in/nicolaschan](https://www.neekchan.com)</sub>
+<sub>The Hoffman Agency design system — created by **Nicolas Chan**, Head of Digital &amp; Chief Strategist, AMEA, until November 2026.<br>[neekchan.com](https://www.neekchan.com) · [linkedin.com/in/nicolaschan](https://www.neekchan.com)</sub>
