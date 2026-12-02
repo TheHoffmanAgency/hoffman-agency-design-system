@@ -24,6 +24,15 @@ really lives in the Claude Design project
 > If one rule landed in several files, list every file. Versioning rules:
 > `CONTRIBUTING.md` → Versioning.
 
+## 2026-12-02 — The maintainer's contact is an email and LinkedIn (v3.1.0 → v3.1.1)
+
+Takeo Apitzsch asked for a Hoffman email address and LinkedIn in place of the link to a GitHub profile.
+
+### Contact line — `README.md`, `HANDOVER.md`, `package.json`
+- The Ownership line and the footer in `README.md`, "Who to ask" in `HANDOVER.md` and the `maintainers` field in `package.json` now give `tapitzsch@hoffman.com` and `linkedin.com/in/takeoa`. The GitHub profile link is removed.
+
+Patch: contact details only.
+
 ## 2026-12-02 — A PowerPoint template ships, built from the system's own specification (v3.0.4 → v3.1.0)
 
 Takeo Apitzsch builds decks inside PowerPoint with the Claude add-in, and restyles existing decks there. An add-in builds from the open file's theme and layouts, and the system had the specification for a template (`POWERPOINT.md` Section 2, the two manifests) but no file. A blank deck with Office defaults is where the brand drifted.

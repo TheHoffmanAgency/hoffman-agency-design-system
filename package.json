@@ -1,9 +1,9 @@
 {
   "name": "hoffman-agency-design-system",
-  "version": "3.1.0",
+  "version": "3.1.1",
   "author": "Nicolas Chan <nchan@hoffman.com> (https://www.neekchan.com)",
   "maintainers": [
-    "Takeo Apitzsch (https://github.com/takeoap)"
+    "Takeo Apitzsch <tapitzsch@hoffman.com> (https://www.linkedin.com/in/takeoa/)"
   ],
   "private": true
 }
