@@ -5,7 +5,7 @@
   <img src="./assets/readme/hero.svg" width="100%" alt="The Hoffman Agency Design System — brand tokens, 56 slide layouts, and the rules an LLM needs to build on-brand.">
 </p>
 
-**Version 3.0.4** · [full history in `CHANGELOG.md`](CHANGELOG.md) · the agency's maintainer is named (below and in `HANDOVER.md`), and the colour-pairing example now passes its own contrast rule. The handover release (3.0) still stands: **the repository is the master from here**, it renders and checks on any machine with nothing installed (`vendor/`, `tools/`), the standalone Brand Tour boots, and the generated files are frozen. Start at `HANDOVER.md`.
+**Version 3.1.0** · [full history in `CHANGELOG.md`](CHANGELOG.md) · a native PowerPoint template ships: `templates/powerpoint/Hoffman.potx`, built from the `POWERPOINT.md` theme and the layout contracts, for decks made inside PowerPoint. The handover release (3.0) still stands: **the repository is the master from here**, it renders and checks on any machine with nothing installed (`vendor/`, `tools/`), the standalone Brand Tour boots, and the generated files are frozen. Start at `HANDOVER.md`.
 
 **Ownership** · Created by **Nicolas Chan**, who built this system for The Hoffman Agency and handed it over in November 2026. It is now owned and maintained by **Takeo Apitzsch** at The Hoffman Agency ([takeoap](https://github.com/takeoap)). For questions or changes, contact the maintainer or open a pull request; `HANDOVER.md` and `CONTRIBUTING.md` explain how the system is kept.
 
@@ -250,7 +250,7 @@ preview/                · Design System tab — one @dsCard per token/brand gro
 
 templates/              · reusable DC starting points consuming projects copy (each <slug>/<Slug>.dc.html + ds-base.js)
   deck/                 · Deck.dc.html — the 56-layout presentation library (L01–L59); the ONE deck template — carries the Presenter/Document Mode toggle + the balloon cover (+ deck-stage.js, ds-base.js, support.js)
-  powerpoint/           · layout-manifest.json — machine-readable contracts for all 56 layouts (slots, tiers, coords, surface/logo) for native-`.pptx` tools that can't consume Deck.dc.html. No binary `.potx`/`.pptx` ship here — build them from `POWERPOINT.md Section 2` + the manifests
+  powerpoint/           · layout-manifest.json — machine-readable contracts for all 56 layouts (slots, tiers, coords, surface/logo) for native-`.pptx` tools that can't consume Deck.dc.html. `Hoffman.potx` is the binary template built from `POWERPOINT.md Section 2` + the manifests by `tools/build_powerpoint_template.py` (38 named layouts for 20 of the codes, each with an example slide); `Hoffman-layouts.jpg` is its contact sheet, `potx-index.json` its placeholder index, `media/` the PNG renders it embeds
   one-pager/            · OnePager.dc.html — print, Letter
   social-tile/          · SocialTile.dc.html — ten square social tiles, every one inside the Section 20 budget
   brand-tour/           · BrandTour.dc.html — the "Interactive brand tour": a self-contained, clickable app-style walkthrough of the whole system (23 screens; explorer/presenter, nav, hints, motion tweaks). Self-contained (inlined tokens + slim font set) so it also exports to one standalone file — see `Hoffman Brand Tour.html` at the repo root

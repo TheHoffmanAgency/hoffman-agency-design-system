@@ -1,0 +1,1324 @@
+{
+  "template": "templates/powerpoint/Hoffman.potx",
+  "contracts": "templates/powerpoint/layout-manifest.json",
+  "canvas": "13.333in x 7.5in (1920x1080 px, 1pt = 2px)",
+  "fonts": [
+    "Poppins",
+    "Poppins SemiBold",
+    "Poppins ExtraBold",
+    "Libre Baskerville (italic only)"
+  ],
+  "theme_colors": {
+    "dk1": "#182D43",
+    "lt1": "#FFFFFF",
+    "dk2": "#182D43",
+    "lt2": "#FAFAF7",
+    "accent1": "#D2EB00",
+    "accent2": "#CB65FF",
+    "accent3": "#6103B9",
+    "accent4": "#86FFF1",
+    "accent5": "#145F7B",
+    "accent6": "#687600",
+    "hlink": "#145F7B",
+    "folHlink": "#6103B9"
+  },
+  "type_scale_pt": {
+    "label": 12,
+    "body": 18,
+    "subhead": 22,
+    "title": 40,
+    "statement": 62,
+    "divider": 66,
+    "cover": 88,
+    "giant": 180,
+    "stat": 76
+  },
+  "layouts": [
+    {
+      "name": "L01 Cover · navy",
+      "code": "L01",
+      "surface": "navy",
+      "use": "Open the deck. One idea, huge. No agenda, no body copy.",
+      "placeholders": [
+        {
+          "role": "Eyebrow",
+          "type": "body",
+          "idx": 13,
+          "prompt": "CLIENT · ENGAGEMENT · DATE",
+          "max_words": 4
+        },
+        {
+          "role": "Title",
+          "type": "ctrTitle",
+          "idx": null,
+          "prompt": "The deck’s one idea.",
+          "max_words": 8
+        },
+        {
+          "role": "Subtitle",
+          "type": "subTitle",
+          "idx": 1,
+          "prompt": "One line that frames the idea, max 14 words",
+          "max_words": 14
+        }
+      ]
+    },
+    {
+      "name": "L01 Cover · lime",
+      "code": "L01",
+      "surface": "lime",
+      "use": "Open the deck. One idea, huge. No agenda, no body copy.",
+      "placeholders": [
+        {
+          "role": "Emoji",
+          "type": "pic",
+          "idx": 20,
+          "prompt": "Fluent emoji (PNG from assets/emoji/3d)"
+        },
+        {
+          "role": "Eyebrow",
+          "type": "body",
+          "idx": 13,
+          "prompt": "CLIENT · ENGAGEMENT · DATE",
+          "max_words": 4
+        },
+        {
+          "role": "Title",
+          "type": "ctrTitle",
+          "idx": null,
+          "prompt": "The deck’s one idea.",
+          "max_words": 8
+        },
+        {
+          "role": "Subtitle",
+          "type": "subTitle",
+          "idx": 1,
+          "prompt": "One line that frames the idea, max 14 words",
+          "max_words": 14
+        }
+      ]
+    },
+    {
+      "name": "L02 Section · lime",
+      "code": "L02",
+      "surface": "lime",
+      "use": "Start a new part. One or two words. Rotate the colour from section to section.",
+      "placeholders": [
+        {
+          "role": "Emoji",
+          "type": "pic",
+          "idx": 20,
+          "prompt": "Fluent emoji (PNG from assets/emoji/3d)"
+        },
+        {
+          "role": "Part",
+          "type": "body",
+          "idx": 13,
+          "prompt": "PART 01",
+          "max_words": 2
+        },
+        {
+          "role": "Title",
+          "type": "title",
+          "idx": null,
+          "prompt": "Section name.",
+          "max_words": 8
+        }
+      ]
+    },
+    {
+      "name": "L02 Section · purple",
+      "code": "L02",
+      "surface": "purple",
+      "use": "Start a new part. One or two words. Rotate the colour from section to section.",
+      "placeholders": [
+        {
+          "role": "Emoji",
+          "type": "pic",
+          "idx": 20,
+          "prompt": "Fluent emoji (PNG from assets/emoji/3d)"
+        },
+        {
+          "role": "Part",
+          "type": "body",
+          "idx": 13,
+          "prompt": "PART 01",
+          "max_words": 2
+        },
+        {
+          "role": "Title",
+          "type": "title",
+          "idx": null,
+          "prompt": "Section name.",
+          "max_words": 8
+        }
+      ]
+    },
+    {
+      "name": "L02 Section · teal",
+      "code": "L02",
+      "surface": "teal",
+      "use": "Start a new part. One or two words. Rotate the colour from section to section.",
+      "placeholders": [
+        {
+          "role": "Emoji",
+          "type": "pic",
+          "idx": 20,
+          "prompt": "Fluent emoji (PNG from assets/emoji/3d)"
+        },
+        {
+          "role": "Part",
+          "type": "body",
+          "idx": 13,
+          "prompt": "PART 01",
+          "max_words": 2
+        },
+        {
+          "role": "Title",
+          "type": "title",
+          "idx": null,
+          "prompt": "Section name.",
+          "max_words": 8
+        }
+      ]
+    },
+    {
+      "name": "L02 Section · lavender",
+      "code": "L02",
+      "surface": "lavender",
+      "use": "Start a new part. One or two words. Rotate the colour from section to section.",
+      "placeholders": [
+        {
+          "role": "Emoji",
+          "type": "pic",
+          "idx": 20,
+          "prompt": "Fluent emoji (PNG from assets/emoji/3d)"
+        },
+        {
+          "role": "Part",
+          "type": "body",
+          "idx": 13,
+          "prompt": "PART 01",
+          "max_words": 2
+        },
+        {
+          "role": "Title",
+          "type": "title",
+          "idx": null,
+          "prompt": "Section name.",
+          "max_words": 8
+        }
+      ]
+    },
+    {
+      "name": "L02 Section · cyan",
+      "code": "L02",
+      "surface": "cyan",
+      "use": "Start a new part. One or two words. Rotate the colour from section to section.",
+      "placeholders": [
+        {
+          "role": "Emoji",
+          "type": "pic",
+          "idx": 20,
+          "prompt": "Fluent emoji (PNG from assets/emoji/3d)"
+        },
+        {
+          "role": "Part",
+          "type": "body",
+          "idx": 13,
+          "prompt": "PART 01",
+          "max_words": 2
+        },
+        {
+          "role": "Title",
+          "type": "title",
+          "idx": null,
+          "prompt": "Section name.",
+          "max_words": 8
+        }
+      ]
+    },
+    {
+      "name": "L32 Section · navy bar",
+      "code": "L32",
+      "surface": "navy",
+      "use": "Start a new part with the spectrum edge bar instead of a colour flood.",
+      "placeholders": [
+        {
+          "role": "Emoji",
+          "type": "pic",
+          "idx": 20,
+          "prompt": "Fluent emoji (PNG from assets/emoji/3d)"
+        },
+        {
+          "role": "Part",
+          "type": "body",
+          "idx": 13,
+          "prompt": "PART 01",
+          "max_words": 2
+        },
+        {
+          "role": "Title",
+          "type": "title",
+          "idx": null,
+          "prompt": "Section name.",
+          "max_words": 8
+        }
+      ]
+    },
+    {
+      "name": "L03 Agenda · paper",
+      "code": "L03",
+      "surface": "paper",
+      "use": "Table of contents. 3-5 items, titles only, no descriptions.",
+      "placeholders": [
+        {
+          "role": "Eyebrow",
+          "type": "body",
+          "idx": 13,
+          "prompt": "IN THIS DECK",
+          "max_words": 4
+        },
+        {
+          "role": "Agenda items",
+          "type": "body",
+          "idx": 1,
+          "prompt": "Agenda item, max 4 words",
+          "max_words": 20
+        },
+        {
+          "role": "Title",
+          "type": "title",
+          "idx": null,
+          "prompt": "Agenda",
+          "max_words": 8
+        }
+      ]
+    },
+    {
+      "name": "L08 Statement + image · paper",
+      "code": "L08",
+      "surface": "paper",
+      "use": "Land one point of view beside one emotive image. The support extends the claim, never restates it.",
+      "placeholders": [
+        {
+          "role": "Image",
+          "type": "pic",
+          "idx": 20,
+          "prompt": "Image · 4:5 · generate 1080×1350px — candid, natural light, warm grade, business-casual"
+        },
+        {
+          "role": "Eyebrow",
+          "type": "body",
+          "idx": 13,
+          "prompt": "EYEBROW · 2-4 WORDS",
+          "max_words": 4
+        },
+        {
+          "role": "Title",
+          "type": "title",
+          "idx": null,
+          "prompt": "One claim, one italic word.",
+          "max_words": 8
+        },
+        {
+          "role": "Support",
+          "type": "body",
+          "idx": 1,
+          "prompt": "Punchy support, max 14 words",
+          "max_words": 14
+        }
+      ]
+    },
+    {
+      "name": "L08 Statement · navy",
+      "code": "L08",
+      "surface": "navy",
+      "use": "One bold claim on a full colour surface. Type-led; one emoji can carry the feeling.",
+      "placeholders": [
+        {
+          "role": "Emoji",
+          "type": "pic",
+          "idx": 20,
+          "prompt": "Fluent emoji (PNG from assets/emoji/3d)"
+        },
+        {
+          "role": "Eyebrow",
+          "type": "body",
+          "idx": 13,
+          "prompt": "EYEBROW · 2-4 WORDS",
+          "max_words": 4
+        },
+        {
+          "role": "Title",
+          "type": "title",
+          "idx": null,
+          "prompt": "One bold claim.",
+          "max_words": 8
+        },
+        {
+          "role": "Support",
+          "type": "body",
+          "idx": 1,
+          "prompt": "Support line, max 14 words",
+          "max_words": 14
+        }
+      ]
+    },
+    {
+      "name": "L08 Statement · purple",
+      "code": "L08",
+      "surface": "purple",
+      "use": "One bold claim on a full colour surface. Type-led; one emoji can carry the feeling.",
+      "placeholders": [
+        {
+          "role": "Emoji",
+          "type": "pic",
+          "idx": 20,
+          "prompt": "Fluent emoji (PNG from assets/emoji/3d)"
+        },
+        {
+          "role": "Eyebrow",
+          "type": "body",
+          "idx": 13,
+          "prompt": "EYEBROW · 2-4 WORDS",
+          "max_words": 4
+        },
+        {
+          "role": "Title",
+          "type": "title",
+          "idx": null,
+          "prompt": "One bold claim.",
+          "max_words": 8
+        },
+        {
+          "role": "Support",
+          "type": "body",
+          "idx": 1,
+          "prompt": "Support line, max 14 words",
+          "max_words": 14
+        }
+      ]
+    },
+    {
+      "name": "L09 Big-idea split · paper",
+      "code": "L09",
+      "surface": "paper",
+      "use": "A campaign idea or strategic what-if, with a feeling beside it. One setup paragraph, one role line.",
+      "placeholders": [
+        {
+          "role": "Image",
+          "type": "pic",
+          "idx": 20,
+          "prompt": "Image · 3:4 · generate 1080×1440px — candid, natural light, warm grade, business-casual"
+        },
+        {
+          "role": "Eyebrow",
+          "type": "body",
+          "idx": 13,
+          "prompt": "EYEBROW · 2-4 WORDS",
+          "max_words": 4
+        },
+        {
+          "role": "Title",
+          "type": "title",
+          "idx": null,
+          "prompt": "A provocative question or claim?",
+          "max_words": 8
+        },
+        {
+          "role": "Setup",
+          "type": "body",
+          "idx": 1,
+          "prompt": "The setup, max 30 words",
+          "max_words": 30
+        },
+        {
+          "role": "Role box",
+          "type": "body",
+          "idx": 14,
+          "prompt": "Our role: one line",
+          "max_words": 14
+        }
+      ]
+    },
+    {
+      "name": "L47 Centered motif · navy",
+      "code": "L47",
+      "surface": "navy",
+      "use": "A light section opener or rally cry: one emoji centred above a huge line.",
+      "placeholders": [
+        {
+          "role": "Setup",
+          "type": "body",
+          "idx": 1,
+          "prompt": "Setup, max 6 words",
+          "max_words": 6
+        },
+        {
+          "role": "Motif",
+          "type": "pic",
+          "idx": 20,
+          "prompt": "Fluent emoji (PNG from assets/emoji/3d)"
+        },
+        {
+          "role": "Title",
+          "type": "title",
+          "idx": null,
+          "prompt": "Max 4 words",
+          "max_words": 8
+        }
+      ]
+    },
+    {
+      "name": "L28 Split · navy, image left",
+      "code": "L28",
+      "surface": "navy",
+      "use": "A claim and an image with equal weight. Keep air in the type half.",
+      "placeholders": [
+        {
+          "role": "Image",
+          "type": "pic",
+          "idx": 20,
+          "prompt": "Image · 1:1 · generate 1280×1280px — candid, natural light, warm grade, business-casual"
+        },
+        {
+          "role": "Eyebrow",
+          "type": "body",
+          "idx": 13,
+          "prompt": "EYEBROW · 2-4 WORDS",
+          "max_words": 4
+        },
+        {
+          "role": "Title",
+          "type": "title",
+          "idx": null,
+          "prompt": "A claim worth half the frame.",
+          "max_words": 8
+        },
+        {
+          "role": "Body",
+          "type": "body",
+          "idx": 1,
+          "prompt": "Lead with the punchline, max 30 words",
+          "max_words": 30
+        }
+      ]
+    },
+    {
+      "name": "L28 Split · paper, image right",
+      "code": "L28",
+      "surface": "paper",
+      "use": "A claim and an image with equal weight (mirrored, light).",
+      "placeholders": [
+        {
+          "role": "Image",
+          "type": "pic",
+          "idx": 20,
+          "prompt": "Image · 1:1 · generate 1280×1280px — candid, natural light, warm grade, business-casual"
+        },
+        {
+          "role": "Eyebrow",
+          "type": "body",
+          "idx": 13,
+          "prompt": "EYEBROW · 2-4 WORDS",
+          "max_words": 4
+        },
+        {
+          "role": "Title",
+          "type": "title",
+          "idx": null,
+          "prompt": "A claim worth half the frame.",
+          "max_words": 8
+        },
+        {
+          "role": "Body",
+          "type": "body",
+          "idx": 1,
+          "prompt": "Lead with the punchline, max 30 words",
+          "max_words": 30
+        }
+      ]
+    },
+    {
+      "name": "L46 Two-beat · purple",
+      "code": "L46",
+      "surface": "purple",
+      "use": "A setup and a turn on one surface. Two short beats, nothing between; set the hinge word in white.",
+      "placeholders": [
+        {
+          "role": "Beat 1",
+          "type": "body",
+          "idx": 1,
+          "prompt": "First beat, max 6 words",
+          "max_words": 6
+        },
+        {
+          "role": "Emoji 1",
+          "type": "pic",
+          "idx": 20,
+          "prompt": "Fluent emoji (PNG from assets/emoji/3d)"
+        },
+        {
+          "role": "Emoji 2",
+          "type": "pic",
+          "idx": 21,
+          "prompt": "Fluent emoji (PNG from assets/emoji/3d)"
+        },
+        {
+          "role": "Beat 2",
+          "type": "body",
+          "idx": 14,
+          "prompt": "Second beat, max 6 words",
+          "max_words": 6
+        }
+      ]
+    },
+    {
+      "name": "L46 Two-beat · teal",
+      "code": "L46",
+      "surface": "teal",
+      "use": "A setup and a turn on one surface. Two short beats, nothing between; set the hinge word in white.",
+      "placeholders": [
+        {
+          "role": "Beat 1",
+          "type": "body",
+          "idx": 1,
+          "prompt": "First beat, max 6 words",
+          "max_words": 6
+        },
+        {
+          "role": "Emoji 1",
+          "type": "pic",
+          "idx": 20,
+          "prompt": "Fluent emoji (PNG from assets/emoji/3d)"
+        },
+        {
+          "role": "Emoji 2",
+          "type": "pic",
+          "idx": 21,
+          "prompt": "Fluent emoji (PNG from assets/emoji/3d)"
+        },
+        {
+          "role": "Beat 2",
+          "type": "body",
+          "idx": 14,
+          "prompt": "Second beat, max 6 words",
+          "max_words": 6
+        }
+      ]
+    },
+    {
+      "name": "L27 Full-bleed image + panel",
+      "code": "L27",
+      "surface": "navy",
+      "use": "One emotive beat carried by a photo. One line of type on a navy panel.",
+      "placeholders": [
+        {
+          "role": "Image",
+          "type": "pic",
+          "idx": 20,
+          "prompt": "Image · 16:9 · generate 1920×1080px — candid, natural light, warm grade, business-casual"
+        },
+        {
+          "role": "Title",
+          "type": "title",
+          "idx": null,
+          "prompt": "One line over the image.",
+          "max_words": 8
+        },
+        {
+          "role": "Eyebrow",
+          "type": "body",
+          "idx": 13,
+          "prompt": "EYEBROW · 2-4 WORDS",
+          "max_words": 4
+        }
+      ]
+    },
+    {
+      "name": "L29 Pull quote · teal",
+      "code": "L29",
+      "surface": "teal",
+      "use": "A client voice that proves the work. One quote, max 20 words.",
+      "placeholders": [
+        {
+          "role": "Eyebrow",
+          "type": "body",
+          "idx": 13,
+          "prompt": "IN THEIR WORDS",
+          "max_words": 4
+        },
+        {
+          "role": "Quote",
+          "type": "body",
+          "idx": 1,
+          "prompt": "“The quote, in their words.”",
+          "max_words": 20
+        },
+        {
+          "role": "Attribution",
+          "type": "body",
+          "idx": 14,
+          "prompt": "NAME · ROLE, COMPANY",
+          "max_words": 8
+        }
+      ]
+    },
+    {
+      "name": "L29 Pull quote · purple",
+      "code": "L29",
+      "surface": "purple",
+      "use": "A client voice that proves the work. One quote, max 20 words.",
+      "placeholders": [
+        {
+          "role": "Eyebrow",
+          "type": "body",
+          "idx": 13,
+          "prompt": "IN THEIR WORDS",
+          "max_words": 4
+        },
+        {
+          "role": "Quote",
+          "type": "body",
+          "idx": 1,
+          "prompt": "“The quote, in their words.”",
+          "max_words": 20
+        },
+        {
+          "role": "Attribution",
+          "type": "body",
+          "idx": 14,
+          "prompt": "NAME · ROLE, COMPANY",
+          "max_words": 8
+        }
+      ]
+    },
+    {
+      "name": "L58 Numbered step · paper",
+      "code": "L58",
+      "surface": "paper",
+      "use": "The default content slide. A numbered rail, one heading, and the proof as short bullets.",
+      "placeholders": [
+        {
+          "role": "Step number",
+          "type": "body",
+          "idx": 16,
+          "prompt": "1.",
+          "max_words": 1
+        },
+        {
+          "role": "Title",
+          "type": "title",
+          "idx": null,
+          "prompt": "The heading carries the point, max 14 words",
+          "max_words": 8
+        },
+        {
+          "role": "Bullets",
+          "type": "body",
+          "idx": 1,
+          "prompt": "The proof, max 16 words a bullet. Tab for a supporting line.",
+          "max_words": 48
+        }
+      ]
+    },
+    {
+      "name": "L59 Principles pause · purple",
+      "code": "L59",
+      "surface": "purple",
+      "use": "A pause on the principles behind the process. Purple only, white type, no image, no emoji.",
+      "placeholders": [
+        {
+          "role": "Title",
+          "type": "title",
+          "idx": null,
+          "prompt": "Max 4 words",
+          "max_words": 8
+        },
+        {
+          "role": "Intro",
+          "type": "body",
+          "idx": 1,
+          "prompt": "One line of framing, max 24 words",
+          "max_words": 24
+        },
+        {
+          "role": "Principles",
+          "type": "body",
+          "idx": 14,
+          "prompt": "One principle per bullet, max 22 words",
+          "max_words": 88
+        }
+      ]
+    },
+    {
+      "name": "L11 Three columns + images · paper",
+      "code": "L11",
+      "surface": "paper",
+      "use": "Three parallel points, each with a picture. Equal weight; three columns at most.",
+      "placeholders": [
+        {
+          "role": "Eyebrow",
+          "type": "body",
+          "idx": 13,
+          "prompt": "EYEBROW · 2-4 WORDS",
+          "max_words": 4
+        },
+        {
+          "role": "Title",
+          "type": "title",
+          "idx": null,
+          "prompt": "Headline with a point of view, max 8 words",
+          "max_words": 8
+        },
+        {
+          "role": "Image 1",
+          "type": "pic",
+          "idx": 20,
+          "prompt": "Image · 16:9 · generate 1920×1080px — candid, natural light, warm grade, business-casual"
+        },
+        {
+          "role": "Column 1",
+          "type": "body",
+          "idx": 1,
+          "prompt": "Bold lead. Tab for one supporting line.",
+          "max_words": 24
+        },
+        {
+          "role": "Image 2",
+          "type": "pic",
+          "idx": 21,
+          "prompt": "Image · 16:9 · generate 1920×1080px — candid, natural light, warm grade, business-casual"
+        },
+        {
+          "role": "Column 2",
+          "type": "body",
+          "idx": 14,
+          "prompt": "Bold lead. Tab for one supporting line.",
+          "max_words": 24
+        },
+        {
+          "role": "Image 3",
+          "type": "pic",
+          "idx": 22,
+          "prompt": "Image · 16:9 · generate 1920×1080px — candid, natural light, warm grade, business-casual"
+        },
+        {
+          "role": "Column 3",
+          "type": "body",
+          "idx": 15,
+          "prompt": "Bold lead. Tab for one supporting line.",
+          "max_words": 24
+        }
+      ]
+    },
+    {
+      "name": "L37 Numbered points · paper",
+      "code": "L37",
+      "surface": "paper",
+      "use": "Three parallel points separated by thin rules, not boxes. One line per point.",
+      "placeholders": [
+        {
+          "role": "Eyebrow",
+          "type": "body",
+          "idx": 13,
+          "prompt": "EYEBROW · 2-4 WORDS",
+          "max_words": 4
+        },
+        {
+          "role": "Title",
+          "type": "title",
+          "idx": null,
+          "prompt": "Headline with a point of view, max 8 words",
+          "max_words": 8
+        },
+        {
+          "role": "Number 1",
+          "type": "body",
+          "idx": 16,
+          "prompt": "01",
+          "max_words": 1
+        },
+        {
+          "role": "Point 1",
+          "type": "body",
+          "idx": 1,
+          "prompt": "Point title. Tab for one line.",
+          "max_words": 18
+        },
+        {
+          "role": "Number 2",
+          "type": "body",
+          "idx": 17,
+          "prompt": "02",
+          "max_words": 1
+        },
+        {
+          "role": "Point 2",
+          "type": "body",
+          "idx": 14,
+          "prompt": "Point title. Tab for one line.",
+          "max_words": 18
+        },
+        {
+          "role": "Number 3",
+          "type": "body",
+          "idx": 18,
+          "prompt": "03",
+          "max_words": 1
+        },
+        {
+          "role": "Point 3",
+          "type": "body",
+          "idx": 15,
+          "prompt": "Point title. Tab for one line.",
+          "max_words": 18
+        }
+      ]
+    },
+    {
+      "name": "L37 Numbered points · navy",
+      "code": "L37",
+      "surface": "navy",
+      "use": "Three parallel points separated by thin rules, not boxes. One line per point.",
+      "placeholders": [
+        {
+          "role": "Eyebrow",
+          "type": "body",
+          "idx": 13,
+          "prompt": "EYEBROW · 2-4 WORDS",
+          "max_words": 4
+        },
+        {
+          "role": "Title",
+          "type": "title",
+          "idx": null,
+          "prompt": "Headline with a point of view, max 8 words",
+          "max_words": 8
+        },
+        {
+          "role": "Number 1",
+          "type": "body",
+          "idx": 16,
+          "prompt": "01",
+          "max_words": 1
+        },
+        {
+          "role": "Point 1",
+          "type": "body",
+          "idx": 1,
+          "prompt": "Point title. Tab for one line.",
+          "max_words": 18
+        },
+        {
+          "role": "Number 2",
+          "type": "body",
+          "idx": 17,
+          "prompt": "02",
+          "max_words": 1
+        },
+        {
+          "role": "Point 2",
+          "type": "body",
+          "idx": 14,
+          "prompt": "Point title. Tab for one line.",
+          "max_words": 18
+        },
+        {
+          "role": "Number 3",
+          "type": "body",
+          "idx": 18,
+          "prompt": "03",
+          "max_words": 1
+        },
+        {
+          "role": "Point 3",
+          "type": "body",
+          "idx": 15,
+          "prompt": "Point title. Tab for one line.",
+          "max_words": 18
+        }
+      ]
+    },
+    {
+      "name": "L35 Highlight box + arrows · paper",
+      "code": "L35",
+      "surface": "paper",
+      "use": "A shift or mechanism read left to right. Three boxes, one highlighted, arrows from edge to edge.",
+      "placeholders": [
+        {
+          "role": "Eyebrow",
+          "type": "body",
+          "idx": 13,
+          "prompt": "EYEBROW · 2-4 WORDS",
+          "max_words": 4
+        },
+        {
+          "role": "Title",
+          "type": "title",
+          "idx": null,
+          "prompt": "Headline with a point of view, max 8 words",
+          "max_words": 8
+        },
+        {
+          "role": "Start",
+          "type": "body",
+          "idx": 1,
+          "prompt": "Where it starts. Tab for one line.",
+          "max_words": 18
+        },
+        {
+          "role": "Highlight",
+          "type": "body",
+          "idx": 14,
+          "prompt": "The key concept. Tab for one line.",
+          "max_words": 18
+        },
+        {
+          "role": "End",
+          "type": "body",
+          "idx": 15,
+          "prompt": "Where it ends. Tab for one line.",
+          "max_words": 18
+        }
+      ]
+    },
+    {
+      "name": "L19 Stat strip · paper",
+      "code": "L19",
+      "surface": "paper",
+      "use": "Prove it with numbers. Max 3 stats; the biggest is the one that matters.",
+      "placeholders": [
+        {
+          "role": "Eyebrow",
+          "type": "body",
+          "idx": 13,
+          "prompt": "EYEBROW · 2-4 WORDS",
+          "max_words": 4
+        },
+        {
+          "role": "Title",
+          "type": "title",
+          "idx": null,
+          "prompt": "Headline with a point of view, max 8 words",
+          "max_words": 8
+        },
+        {
+          "role": "Stat 1",
+          "type": "body",
+          "idx": 16,
+          "prompt": "2.3×",
+          "max_words": 1
+        },
+        {
+          "role": "Label 1",
+          "type": "body",
+          "idx": 1,
+          "prompt": "STAT LABEL, MAX 4 WORDS",
+          "max_words": 4
+        },
+        {
+          "role": "Stat 2",
+          "type": "body",
+          "idx": 17,
+          "prompt": "2.3×",
+          "max_words": 1
+        },
+        {
+          "role": "Label 2",
+          "type": "body",
+          "idx": 14,
+          "prompt": "STAT LABEL, MAX 4 WORDS",
+          "max_words": 4
+        },
+        {
+          "role": "Stat 3",
+          "type": "body",
+          "idx": 18,
+          "prompt": "2.3×",
+          "max_words": 1
+        },
+        {
+          "role": "Label 3",
+          "type": "body",
+          "idx": 15,
+          "prompt": "STAT LABEL, MAX 4 WORDS",
+          "max_words": 4
+        }
+      ]
+    },
+    {
+      "name": "L19 Stat strip · navy",
+      "code": "L19",
+      "surface": "navy",
+      "use": "Prove it with numbers. Max 3 stats; the biggest is the one that matters.",
+      "placeholders": [
+        {
+          "role": "Eyebrow",
+          "type": "body",
+          "idx": 13,
+          "prompt": "EYEBROW · 2-4 WORDS",
+          "max_words": 4
+        },
+        {
+          "role": "Title",
+          "type": "title",
+          "idx": null,
+          "prompt": "Headline with a point of view, max 8 words",
+          "max_words": 8
+        },
+        {
+          "role": "Stat 1",
+          "type": "body",
+          "idx": 16,
+          "prompt": "2.3×",
+          "max_words": 1
+        },
+        {
+          "role": "Label 1",
+          "type": "body",
+          "idx": 1,
+          "prompt": "STAT LABEL, MAX 4 WORDS",
+          "max_words": 4
+        },
+        {
+          "role": "Stat 2",
+          "type": "body",
+          "idx": 17,
+          "prompt": "2.3×",
+          "max_words": 1
+        },
+        {
+          "role": "Label 2",
+          "type": "body",
+          "idx": 14,
+          "prompt": "STAT LABEL, MAX 4 WORDS",
+          "max_words": 4
+        },
+        {
+          "role": "Stat 3",
+          "type": "body",
+          "idx": 18,
+          "prompt": "2.3×",
+          "max_words": 1
+        },
+        {
+          "role": "Label 3",
+          "type": "body",
+          "idx": 15,
+          "prompt": "STAT LABEL, MAX 4 WORDS",
+          "max_words": 4
+        }
+      ]
+    },
+    {
+      "name": "L24 Scope table · paper",
+      "code": "L24",
+      "surface": "paper",
+      "use": "A true reference table: deliverables by market. Document mode; the one place dense text is correct.",
+      "placeholders": [
+        {
+          "role": "Eyebrow",
+          "type": "body",
+          "idx": 13,
+          "prompt": "EYEBROW · 2-4 WORDS",
+          "max_words": 4
+        },
+        {
+          "role": "Title",
+          "type": "title",
+          "idx": null,
+          "prompt": "Headline with a point of view, max 8 words",
+          "max_words": 8
+        },
+        {
+          "role": "Table",
+          "type": "obj",
+          "idx": 1,
+          "prompt": "Insert a native table"
+        }
+      ]
+    },
+    {
+      "name": "L45 Punchline · navy",
+      "code": "L45",
+      "surface": "navy",
+      "use": "One hinge word, set enormous. The loudest moment in the deck; once per deck.",
+      "placeholders": [
+        {
+          "role": "Emoji",
+          "type": "pic",
+          "idx": 20,
+          "prompt": "Fluent emoji (PNG from assets/emoji/3d)"
+        },
+        {
+          "role": "Setup",
+          "type": "body",
+          "idx": 1,
+          "prompt": "The setup, max 5 words",
+          "max_words": 5
+        },
+        {
+          "role": "Title",
+          "type": "title",
+          "idx": null,
+          "prompt": "BUT",
+          "max_words": 8
+        }
+      ]
+    },
+    {
+      "name": "L30 Closing · navy",
+      "code": "L30",
+      "surface": "navy",
+      "use": "Sign off with a verb and a way to reach you. No recap, no bullets.",
+      "placeholders": [
+        {
+          "role": "Title",
+          "type": "title",
+          "idx": null,
+          "prompt": "Let’s tell your story.",
+          "max_words": 8
+        },
+        {
+          "role": "Contact",
+          "type": "body",
+          "idx": 1,
+          "prompt": "name@hoffman.com · hoffman.com",
+          "max_words": 10
+        }
+      ]
+    },
+    {
+      "name": "L30 Closing · navy, Storyline",
+      "code": "L30",
+      "surface": "navy",
+      "use": "Sign off with a verb and a way to reach you. No recap, no bullets.",
+      "placeholders": [
+        {
+          "role": "Title",
+          "type": "title",
+          "idx": null,
+          "prompt": "Let’s tell your story.",
+          "max_words": 8
+        },
+        {
+          "role": "Contact",
+          "type": "body",
+          "idx": 1,
+          "prompt": "name@hoffman.com · hoffman.com",
+          "max_words": 10
+        }
+      ]
+    },
+    {
+      "name": "L30 Closing · lime",
+      "code": "L30",
+      "surface": "lime",
+      "use": "Sign off with a verb and a way to reach you. No recap, no bullets.",
+      "placeholders": [
+        {
+          "role": "Title",
+          "type": "title",
+          "idx": null,
+          "prompt": "Let’s tell your story.",
+          "max_words": 8
+        },
+        {
+          "role": "Contact",
+          "type": "body",
+          "idx": 1,
+          "prompt": "name@hoffman.com · hoffman.com",
+          "max_words": 10
+        }
+      ]
+    },
+    {
+      "name": "Chart + takeaway · paper",
+      "code": null,
+      "surface": "paper",
+      "use": "One native chart or table and the finding it proves. Not a coded layout.",
+      "placeholders": [
+        {
+          "role": "Eyebrow",
+          "type": "body",
+          "idx": 13,
+          "prompt": "EYEBROW · 2-4 WORDS",
+          "max_words": 4
+        },
+        {
+          "role": "Title",
+          "type": "title",
+          "idx": null,
+          "prompt": "The finding, not the chart title",
+          "max_words": 8
+        },
+        {
+          "role": "Chart or table",
+          "type": "obj",
+          "idx": 1,
+          "prompt": "Insert a native chart or table"
+        },
+        {
+          "role": "Takeaway",
+          "type": "body",
+          "idx": 14,
+          "prompt": "What this means. Tab for up to 3 short points.",
+          "max_words": 40
+        }
+      ]
+    },
+    {
+      "name": "Title only · paper",
+      "code": null,
+      "surface": "paper",
+      "use": "A headline over a diagram or composition you build by hand.",
+      "placeholders": [
+        {
+          "role": "Eyebrow",
+          "type": "body",
+          "idx": 13,
+          "prompt": "EYEBROW · 2-4 WORDS",
+          "max_words": 4
+        },
+        {
+          "role": "Title",
+          "type": "title",
+          "idx": null,
+          "prompt": "Headline with a point of view, max 8 words",
+          "max_words": 8
+        }
+      ]
+    },
+    {
+      "name": "Title only · navy",
+      "code": null,
+      "surface": "navy",
+      "use": "A headline over a diagram or composition you build by hand.",
+      "placeholders": [
+        {
+          "role": "Eyebrow",
+          "type": "body",
+          "idx": 13,
+          "prompt": "EYEBROW · 2-4 WORDS",
+          "max_words": 4
+        },
+        {
+          "role": "Title",
+          "type": "title",
+          "idx": null,
+          "prompt": "Headline with a point of view, max 8 words",
+          "max_words": 8
+        }
+      ]
+    },
+    {
+      "name": "Blank · paper",
+      "code": null,
+      "surface": "paper",
+      "use": "Empty canvas with page number only.",
+      "placeholders": []
+    }
+  ]
+}

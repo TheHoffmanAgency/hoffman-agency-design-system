@@ -42,6 +42,23 @@ with nothing installed: open the changed template or page in a browser and look;
 `AGENTS.md`, `README.md`, `SKILL.md`, `POWERPOINT.md` and
 `templates/powerpoint/layout-manifest.json` in step by hand.
 
+## PowerPoint Template
+
+`templates/powerpoint/Hoffman.potx`, `potx-index.json` and `Hoffman-layouts.jpg`
+are built, never edited by hand:
+
+```bash
+python3 tools/build_powerpoint_template.py
+```
+
+The package needs only the Python standard library; the example slides need
+`python-pptx` (`tools/requirements.txt`). Layout geometry is authored in px on
+the 1920x1080 canvas, the same as the HTML deck, and each layout implements the
+contract of the same code in `layout-manifest.json`. After a rebuild, open the
+template in PowerPoint once and run the hard checks in `POWERPOINT.md` Section 9.
+A layout added to the HTML deck does not appear in the template until it is
+added to the build script.
+
 ## Adding A Preview Card
 
 1. Create a static HTML file under `preview/`, `slides/`, or another cataloged

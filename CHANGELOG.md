@@ -24,6 +24,31 @@ really lives in the Claude Design project
 > If one rule landed in several files, list every file. Versioning rules:
 > `CONTRIBUTING.md` → Versioning.
 
+## 2026-12-02 — A PowerPoint template ships, built from the system's own specification (v3.0.4 → v3.1.0)
+
+Takeo Apitzsch builds decks inside PowerPoint with the Claude add-in, and restyles existing decks there. An add-in builds from the open file's theme and layouts, and the system had the specification for a template (`POWERPOINT.md` Section 2, the two manifests) but no file. A blank deck with Office defaults is where the brand drifted.
+
+### The template — `templates/powerpoint/Hoffman.potx`, `potx-index.json`, `Hoffman-layouts.jpg`, `media/`
+- Theme colours and fonts exactly as the `POWERPOINT.md` Section 2 table; slide size 13.333in × 7.5in.
+- One master and 38 named layouts covering 20 of the 56 codes: the eleven in `coreForKnowledgeWorkers` (L01, L02, L03, L08, L19, L28, L30, L35, L37, L46, L47), plus L09, L11, L24, L27, L29, L32, L45, L58 and L59, with surface variants (five section colours, light and dark splits, stats and numbered points), and three uncoded utilities.
+- Placeholders sit at the slide type tiers, at most three sizes per layout; display type is set in Poppins ExtraBold and SemiBold as real weights. Text boxes do not shrink to fit.
+- Logos: the horizontal wordmark at 240px wide, height derived from the manifest ratio, variant by surface. The full-strength Storyline is on the navy cover; the navy closing carries it faded to 12%, with a full-strength variant for decks whose cover does not use it.
+- Each layout has an example slide, including mixed-font headlines with authored line breaks, a native chart and a native table. Emoji are the embedded 3D PNGs from `assets/emoji/3d/`.
+- `media/` holds PNG renders of the approved logo and Storyline SVGs, which the template embeds.
+
+### The builder — `tools/build_powerpoint_template.py`, `tools/requirements.txt`
+- Generates the template from one layout specification. The package needs only the Python standard library; the example slides need `python-pptx`.
+
+### Docs — `POWERPOINT.md`, `README.md`, `CONTRIBUTING.md`
+- `POWERPOINT.md` Section 1 gains "Inside PowerPoint — open the shipped template": when to use it, how to restyle an existing deck with it, and what it does not cover. Paths A and B are unchanged.
+- `README.md` file map and `CONTRIBUTING.md` describe the template and how to rebuild it.
+
+### Checked
+- The package passes an OOXML schema validator. Every example slide was rendered with LibreOffice with Poppins (including ExtraBold) and Libre Baskerville Italic installed, and inspected.
+- Not yet opened in PowerPoint itself. Do that before relying on it, and run the hard checks in `POWERPOINT.md` Section 9.
+
+Minor: a new template and tool; no rule changes.
+
 ## 2026-12-02 — The agency's maintainer is named, and the pairing example passes its own rule (v3.0.3 → v3.0.4)
 
 Takeo Apitzsch, who now owns and maintains the system for The Hoffman Agency, asked for the README to say who built it and who looks after it now. The colour fix came out of a review of the rules the same week: the docs' own example of an allowed pairing failed the contrast rule stated in the same sentence.
