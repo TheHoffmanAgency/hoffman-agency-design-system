@@ -33,6 +33,7 @@ Takeo Apitzsch asked for the maintainer's title on the credit lines, and for the
 - Every contact line that showed `nchan@hoffman.com` as its link text now shows `neekchan.com`, the address the link already went to: the Markdown footers, the gallery page, the emoji library, both brand-guideline slide decks and the Brand Tour (template and standalone). The LinkedIn link is unchanged.
 - `package.json` author and the `colors_and_type.css` header drop the Hoffman address and keep the site.
 - Every mention of his name stays. Left as written: the worked example in `LAYOUTS.md` (the L16 bio slot) and the earlier entries in this log.
+- The hidden note above "Who to ask" in `HANDOVER.md` said the author's line was as he wrote it. It now says both lines were edited after the handover.
 
 ### The maintainer's title — `README.md`, `HANDOVER.md`
 - The Ownership line and footer in `README.md` and "Who to ask" in `HANDOVER.md` give the title: Chief Digital + AI Officer, APAC.

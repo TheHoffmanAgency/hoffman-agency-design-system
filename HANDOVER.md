@@ -54,7 +54,7 @@ Audited on 5 November 2026 so nobody discovers these on a deadline.
 
 ## Who to ask
 
-<!-- Maintainer line added 2 December 2026, after the handover. The author's line is as he wrote it. -->
+<!-- Both lines edited 2 December 2026, after the handover: the maintainer added, the author's role dated and his link text changed to his own site (v3.0.4, v3.1.2). -->
 **Now:** Takeo Apitzsch, Chief Digital + AI Officer, APAC, owner and maintainer at The Hoffman Agency · [tapitzsch@hoffman.com](mailto:tapitzsch@hoffman.com) · [linkedin.com/in/takeoa](https://www.linkedin.com/in/takeoa/)
 
 **The author:** Nicolas Chan, at The Hoffman Agency until November 2026 · [neekchan.com](https://www.neekchan.com) · [linkedin.com/in/nicolaschan](https://www.neekchan.com)
