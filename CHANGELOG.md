@@ -1,5 +1,4 @@
 # Changelog
-<!-- Kept by hand by Nicolas Chan. Every entry says who asked and why, because a rule without its reason gets deleted. -->
 
 Everything that's changed in the Hoffman design system, newest first. The system
 really lives in the Claude Design project
