@@ -1,5 +1,4 @@
 # Contributing
-<!-- Versioning as Nicolas Chan runs it: patch for words, minor for rules, major for breakage. -->
 
 This repository is a portable design-system bundle. Most changes should edit
 source docs, tokens, assets, templates, or JSX components, then validate the

@@ -1,5 +1,4 @@
 # 👋 START HERE — orientation for any AI handed this package
-<!-- Nicolas Chan wrote this file one ruling at a time, usually after a deck went wrong. If a sentence sounds like a person, it was one. -->
 
 You are looking at **The Hoffman Agency design system**: brand tokens, fonts, logo/illustration assets, a component bundle, reusable templates, and the written rules that govern all of it. Your job is to produce **on-brand** output (decks, web pages, social tiles, documents) — not to invent a new look. Read the files below **in this order** before building anything.
 

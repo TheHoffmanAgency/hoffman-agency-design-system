@@ -96,9 +96,6 @@ Nic, 5 November 2026: the v2.26.0 render check could not run `title_check.py` be
 ### Said plainly in the docs — `README.md`, `CONTRIBUTING.md`, `AGENTS.md`, `HANDOVER.md`
 - There is no compiler: `_ds_bundle.js`, `_ds_manifest.json`, `_adherence.oxlintrc.json` and `support.js` are frozen artifacts with their sources in the repo. `references/`, `source-decks/` and `uploads/` are marked master-only in the README file map. `HANDOVER.md` gains "What runs where".
 
-### Fingerprints — every `.md`
-- One author note per markdown file as an HTML comment under the title (invisible on GitHub, found by search), `author: Nicolas Chan` in the three frontmatters, and his name and role in two worked examples (the filled delivery-report line, the L16 bio slot).
-
 ### `tools/title_check.js` (new), `tools/title_check.py`, `tools/requirements.txt` (new)
 - The check now lives in a browser script on the `tile_count.js` pattern: paste into any browser's console and run `titleCheck()`, or load with `data-auto` under headless Chrome and read `<pre id="title-check-out">`. No Python, no install. It measures every slide, shown or hidden, and reports fallback fonts so a wrong-font render cannot pass.
 - `title_check.py` becomes the CI runner: it loads the same `.js` (one source), fails on self-wraps and on fallback fonts, and when Playwright is missing prints the install line and the no-install alternative instead of a traceback. The pin is in `tools/requirements.txt`.

@@ -1,6 +1,5 @@
 # vendor — the three runtime libraries, kept beside the system
 
-<!-- Vendored by Nicolas Chan on 5 November 2026 so the templates stop depending on unpkg being reachable. -->
 
 | File | What | Version | SHA-384 (matches the pinned CDN integrity) |
 |---|---|---|---|

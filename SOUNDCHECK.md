@@ -5,7 +5,6 @@ metadata:
   short-description: Arguments and action titles for presentations
   author: Nicolas Chan
 ---
-<!-- Seven principles, distilled by Nicolas Chan from the titles that survived the room. -->
 # Soundcheck
 
 **Build the argument. Make every title say its part. Read the whole thing aloud.**
