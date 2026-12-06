@@ -1,8 +1,6 @@
 # Changelog
 
-Everything that's changed in the Hoffman design system, newest first. The system
-really lives in the Claude Design project
-(`d10f7f7f-3158-4438-9664-46d071bea8ff`) — this repo is the public copy of it.
+Everything that's changed in the Hoffman design system, newest first.
 
 > **Adding an entry (people and agents alike).** Every change to the system gets one,
 > in the same commit as the change. Prepend it above the newest entry:
