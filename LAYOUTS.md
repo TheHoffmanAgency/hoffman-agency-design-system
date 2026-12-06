@@ -1,5 +1,4 @@
 # Deck Layout Library — selection & best-practice guide
-<!-- Layout codes run in the order Nicolas Chan ported them, which is why they skip. -->
 
 > **MEDIUM:** This guide governs **slides / office documents** (fixed 1920×1080 canvas), NOT web. On slides, the **slide type scale and "fill the frame" rules in `AGENTS.md` override** DESIGN.md's web type scale, "generous negative space," "sparse imagery," and reading-measure caps. DESIGN.md still owns color, fonts, the italic-word move, the Storyline motif, annotations, and voice (brand-wide). See `AGENTS.md Section 0` for the full precedence rule.
 

@@ -1,5 +1,4 @@
 # PowerPoint route — building a native, editable Hoffman `.pptx`
-<!-- The native route exists because whoever receives a Hoffman deck edits it in PowerPoint; Nicolas Chan wrote it so the brand survives that. -->
 
 > **Read this whenever the requested output is `.pptx` / `.potx` / PowerPoint / Keynote-for-Office.** It sits on top of the slide rules (`AGENTS.md` Sections 0–18, `LAYOUTS.md`) and adds the PowerPoint-native reliability layer the HTML system doesn't cover by itself. The two machine-readable companions to this file are `assets/asset-manifest.json` (logo geometry + protected zones) and `templates/powerpoint/layout-manifest.json` (the 56 layout contracts).
 

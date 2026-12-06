@@ -1,5 +1,4 @@
 # Visual Consistency Checklist — and the delivery gate
-<!-- The gate is Nicolas Chan's: a PASS is a claim, the human's eyeball is the check. -->
 
 A short list to run through before shipping any branded surface — slide, social tile, document, web layout.
 

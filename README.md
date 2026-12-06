@@ -1,5 +1,4 @@
 # The Hoffman Agency — Design System
-<!-- Hello. This is the public copy of a system Nicolas Chan built for The Hoffman Agency and handed over in November 2026. -->
 
 <p align="center">
   <img src="./assets/readme/hero.svg" width="100%" alt="The Hoffman Agency Design System — brand tokens, 56 slide layouts, and the rules an LLM needs to build on-brand.">

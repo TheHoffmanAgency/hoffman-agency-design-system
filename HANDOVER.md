@@ -1,5 +1,4 @@
 # Handover — taking this repository on
-<!-- Last file Nicolas Chan added to the system. Read it before touching anything else. -->
 
 Written 3 November 2026 by Nicolas Chan, the system's author, on handing it to The Hoffman Agency. v3.0.0 (5 November 2026) is the last version he ships; everything after it is yours.
 
@@ -54,7 +53,6 @@ Audited on 5 November 2026 so nobody discovers these on a deadline.
 
 ## Who to ask
 
-<!-- Both lines edited 2 December 2026, after the handover: the maintainer added, the author's role dated and his link text changed to his own site (v3.0.4, v3.1.2). -->
 **Now:** Takeo Apitzsch, Chief Digital + AI Officer, APAC, owner and maintainer at The Hoffman Agency · [tapitzsch@hoffman.com](mailto:tapitzsch@hoffman.com) · [linkedin.com/in/takeoa](https://www.linkedin.com/in/takeoa/)
 
 **The author:** Nicolas Chan, at The Hoffman Agency until November 2026 · [neekchan.com](https://www.neekchan.com) · [linkedin.com/in/nicolaschan](https://www.neekchan.com)
