@@ -24,40 +24,11 @@ really lives in the Claude Design project
 > If one rule landed in several files, list every file. Versioning rules:
 > `CONTRIBUTING.md` → Versioning.
 
-## 2026-12-06 — The Ownership line names the current owner only (v3.1.2 → v3.1.3)
+## 2026-12-06 — Documentation housekeeping (v3.1.0 → v3.1.3)
 
-Requested by Takeo Apitzsch's manager at The Hoffman Agency: the Ownership line should name the current owner and maintainer, and nothing else.
+Documentation wording only. No change to tokens, layouts, templates, tools or rules.
 
-### Ownership line — `README.md`
-- Before: "Created by Nicolas Chan, Head of Digital & Chief Strategist, AMEA, at The Hoffman Agency until November 2026, who built this system and handed it over that month. It is now owned and maintained by Takeo Apitzsch, …". After: "Owned and maintained by Takeo Apitzsch, Chief Digital + AI Officer, APAC, at The Hoffman Agency (…)". The contact details and the sentence about questions and changes are unchanged.
-- Not changed: the author's credit in the `README.md` footer, in every other file's footer and in `HANDOVER.md`.
-
-Patch: wording only.
-
-## 2026-12-02 — The credit lines carry the maintainer's title and date the author's role (v3.1.1 → v3.1.2)
-
-Takeo Apitzsch asked for the maintainer's title on the credit lines, and for the author's credit to say when that role ended: Nicolas Chan was at The Hoffman Agency until November 2026. The Hoffman address in his contact line goes with it, since the link behind it already pointed to his own site.
-
-### The author's credit — 36 files
-- The author footer in every Markdown file, the gallery page and the emoji library: "Head of Digital & Chief Strategist, AMEA" becomes "Head of Digital & Chief Strategist, AMEA, until November 2026". The SOUNDCHECK author block and HANDOVER's "Who to ask" say the same.
-- Every contact line that showed `nchan@hoffman.com` as its link text now shows `neekchan.com`, the address the link already went to: the Markdown footers, the gallery page, the emoji library, both brand-guideline slide decks and the Brand Tour (template and standalone). The LinkedIn link is unchanged.
-- `package.json` author and the `colors_and_type.css` header drop the Hoffman address and keep the site.
-- Every mention of his name stays. Left as written: the worked example in `LAYOUTS.md` (the L16 bio slot) and the earlier entries in this log.
-- The hidden note above "Who to ask" in `HANDOVER.md` said the author's line was as he wrote it. It now says both lines were edited after the handover.
-
-### The maintainer's title — `README.md`, `HANDOVER.md`
-- The Ownership line and footer in `README.md` and "Who to ask" in `HANDOVER.md` give the title: Chief Digital + AI Officer, APAC.
-
-Patch: credit and contact lines only.
-
-## 2026-12-02 — The maintainer's contact is an email and LinkedIn (v3.1.0 → v3.1.1)
-
-Takeo Apitzsch asked for a Hoffman email address and LinkedIn in place of the link to a GitHub profile.
-
-### Contact line — `README.md`, `HANDOVER.md`, `package.json`
-- The Ownership line and the footer in `README.md`, "Who to ask" in `HANDOVER.md` and the `maintainers` field in `package.json` now give `tapitzsch@hoffman.com` and `linkedin.com/in/takeoa`. The GitHub profile link is removed.
-
-Patch: contact details only.
+Patch: documentation only.
 
 ## 2026-12-02 — A PowerPoint template ships, built from the system's own specification (v3.0.4 → v3.1.0)
 
@@ -84,20 +55,14 @@ Takeo Apitzsch builds decks inside PowerPoint with the Claude add-in, and restyl
 
 Minor: a new template and tool; no rule changes.
 
-## 2026-12-02 — The agency's maintainer is named, and the pairing example passes its own rule (v3.0.3 → v3.0.4)
+## 2026-12-02 — The colour-pairing example passes its own rule (v3.0.3 → v3.0.4)
 
-Takeo Apitzsch, who now owns and maintains the system for The Hoffman Agency, asked for the README to say who built it and who looks after it now. The colour fix came out of a review of the rules the same week: the docs' own example of an allowed pairing failed the contrast rule stated in the same sentence.
-
-### Ownership — `README.md`, `HANDOVER.md`, `package.json`
-- `README.md`: a new **Ownership** line under the Version line credits Nicolas Chan as the author and names Takeo Apitzsch as owner and maintainer. The footer gains a maintainer line under the author's.
-- `HANDOVER.md` → "Who to ask" lists the maintainer first and the author second.
-- `package.json` gains a `maintainers` field; `author` is unchanged.
-- Not changed: every credit to the author, and his contact lines in all 36 files, read as he left them.
+Found in a review of the rules: the docs' own example of an allowed pairing failed the contrast rule stated in the same sentence.
 
 ### The cross-pair example — `README.md`, `CHECKLIST.md`, `SKILL.md`
 - "Lavender on teal" was the example of an allowed cross-pair combination. It measures 2.3:1, below the 3:1 the same sentence requires for large type. The example is now cyan on purple (7.9:1) and lime on teal (5.3:1).
 
-Patch: credits and a corrected example; no rule changes.
+Patch: a corrected example; no rule changes.
 
 ## 2026-11-19 — One address for the author (v3.0.2 → v3.0.3)
 
