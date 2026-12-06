@@ -318,4 +318,4 @@ The finished shots are in `assets/photography/cities/`, one per office.
 
 ---
 
-<sub>The Hoffman Agency design system — created by **Nicolas Chan**, Head of Digital &amp; Chief Strategist, AMEA, until November 2026.<br>[neekchan.com](https://www.neekchan.com) · [linkedin.com/in/nicolaschan](https://www.neekchan.com)</sub>
+<sub>The Hoffman Agency design system.<br>Owned and maintained by **Takeo Apitzsch**, Chief Digital + AI Officer, APAC.<br>[tapitzsch@hoffman.com](mailto:tapitzsch@hoffman.com) · [linkedin.com/in/takeoa](https://www.linkedin.com/in/takeoa/)</sub>
