@@ -55,7 +55,7 @@ Takeo Apitzsch builds decks inside PowerPoint with the Claude add-in, and restyl
 
 Minor: a new template and tool; no rule changes.
 
-## 2026-12-02 — The colour-pairing example passes its own rule (v3.0.3 → v3.0.4)
+## 2026-12-02 — The colour-pairing example passes its own rule (v3.0.2 → v3.0.4)
 
 Found in a review of the rules: the docs' own example of an allowed pairing failed the contrast rule stated in the same sentence.
 
@@ -64,52 +64,25 @@ Found in a review of the rules: the docs' own example of an allowed pairing fail
 
 Patch: a corrected example; no rule changes.
 
-## 2026-11-19 — One address for the author (v3.0.2 → v3.0.3)
+## 2026-11-19 — Every link points at the new Pages address (v3.0.0 → v3.0.2)
 
-Nicolas Chan's contact lines now show his Hoffman email and LinkedIn, and both link to www.neekchan.com, which carries his current contact details. His personal Gmail address is removed from the repository.
-
-### Contact lines — 36 files
-- The author footer in every Markdown file, the SOUNDCHECK author block, HANDOVER's "Who to ask", the gallery page, the emoji library, both brand-guideline slide decks and the Brand Tour (template and standalone): `nchan@hoffman.com · linkedin.com/in/nicolaschan`, each linked to `https://www.neekchan.com`. The slide and tour lines, which were plain text, become links styled to look unchanged.
-- `package.json` author and the `colors_and_type.css` header carry the same, with the site as the URL.
-- Every mention of his name stays (76 before, 76 after). Rendered the tour, guidelines and gallery afterwards: links in place, no console errors.
-
-Patch: contact details only.
-
-## 2026-11-19 — Every link points at the new home (v3.0.1 → v3.0.2)
-
-<!-- The last push Nicolas Chan makes to this repository. -->
-
-GitHub Pages moved with the repository and serves from `thehoffmanagency.github.io/hoffman-agency-design-system`, but Pages does not redirect, so every link to the old `neekchan.github.io` address had started returning 404: the gallery, the brand guidelines, the Brand Tour, the Brand Mark Studio and every preview card in the README.
+GitHub Pages now serves from `thehoffmanagency.github.io/hoffman-agency-design-system`, and Pages does not redirect, so every link to the old `neekchan.github.io` address had started returning 404: the gallery, the brand guidelines, the Brand Tour, the Brand Mark Studio and every preview card in the README.
 
 ### Links — `README.md`, `AGENTS.md`, `IMAGERY.md`, `CHANGELOG.md`
 - All 41 links to the old Pages address now use the new one. The 33 distinct URLs were each fetched after the change: all return 200.
 - A once-over of the rest: every relative link and image path in the 73 Markdown and HTML files resolves; the 53 external URLs answer, except two CDN folder prefixes that the emoji runtime appends filenames to (real emoji under both load).
-- Left as written on purpose: the 2026 entry that records the repository being created under `neekchan`, and `HANDOVER.md`'s note that the old repository address redirects.
 
-### `HANDOVER.md`
-- The ownership steps no longer ask the author to leave: removing his accounts is the agency's call.
+Patch: links only.
 
-Patch: links and documentation only.
-
-## 2026-11-19 — The system moves to its new home (v3.0.0 → v3.0.1)
-
-The repository is transferred from `neekchan` to the `TheHoffmanAgency` organisation; the old address redirects. `HANDOVER.md` and the gallery's source link point at the new address, and the ownership section now records the move and the two steps left: the agency's owners join, then the author steps out.
-
-Patch: links and documentation only.
-
-## 2026-11-05 — 3.0: the Brand Tour boots, and the author signs off (v2.26.2 → v3.0.0)
-
-<!-- Last entry Nicolas Chan writes in this log. -->
-
-The send-off release. Nicolas Chan built this system for The Hoffman Agency and hands it over with this version; from here the log is the agency's.
+## 2026-11-05 — 3.0: the standalone Brand Tour boots (v2.26.2 → v3.0.0)
 
 ### The standalone Brand Tour renders — `Hoffman Brand Tour.html`, `templates/brand-tour/export_standalone.py`
 - Every export since the first (v2.18.1) showed a slice of runtime source on the boot screen. Cause: the dc-runtime finds its template with a regex for the `<x-dc>` open tag over the page source, and in the standalone the inlined runtime's own error string (`has no <x-dc> block`) matched first, so the "template" became the rest of the runtime. The literal is now split in the inlined copy; the exporter's docstring records both rules (this one and the v2.26.2 script-placement rule) and the donor carries them forward. Rendered over `file://` and `http://`: the boot screen, the dock, no console errors.
 
 ### Why 3.0
-- Nothing on-brand breaks. The major bump marks the handover: the repository is the master from here (the Claude Design project that compiled it stays with the author and standalone Claude Design closes on 14 December 2026), the generated files are frozen, and the system renders and checks on any machine with nothing installed. `HANDOVER.md` is the door in.
+- Nothing on-brand breaks. The major bump marks a change in how the system is kept: the repository is the master from here, the generated files are frozen (there is no compiler in this repository, and standalone Claude Design closes on 14 December 2026), and the system renders and checks on any machine with nothing installed.
 
-## 2026-11-05 — The system renders and checks with nothing installed (v2.26.1 → v2.26.2)
+## 2026-11-05 — The system renders and checks with nothing installed (v2.26.0 → v2.26.2)
 
 Nic, 5 November 2026: the v2.26.0 render check could not run `title_check.py` because this Mac has no Playwright, and whoever clones the repo next will not have it either. Make the check portable, then audit the whole system for anything else that needs an install, a network or one person's machine, and fix it before the handover.
 
@@ -124,7 +97,7 @@ Nic, 5 November 2026: the v2.26.0 render check could not run `title_check.py` be
 - `.impeccable/` joins `.gitignore` (it held one machine's cache paths).
 
 ### Said plainly in the docs — `README.md`, `CONTRIBUTING.md`, `AGENTS.md`, `HANDOVER.md`
-- There is no compiler after the handover: `_ds_bundle.js`, `_ds_manifest.json`, `_adherence.oxlintrc.json` and `support.js` are frozen artifacts with their sources in the repo. `references/`, `source-decks/` and `uploads/` are marked master-only in the README file map. `HANDOVER.md` gains "What runs where".
+- There is no compiler: `_ds_bundle.js`, `_ds_manifest.json`, `_adherence.oxlintrc.json` and `support.js` are frozen artifacts with their sources in the repo. `references/`, `source-decks/` and `uploads/` are marked master-only in the README file map. `HANDOVER.md` gains "What runs where".
 
 ### Fingerprints — every `.md`
 - One author note per markdown file as an HTML comment under the title (invisible on GitHub, found by search), `author: Nicolas Chan` in the three frontmatters, and his name and role in two worked examples (the filled delivery-report line, the L16 bio slot).
@@ -138,16 +111,9 @@ Nic, 5 November 2026: the v2.26.0 render check could not run `title_check.py` be
 
 Patch: tooling and documentation; no rule changes.
 
-## 2026-11-03 — A handover note for whoever takes the repository on (v2.26.0 → v2.26.1)
-
-### `HANDOVER.md`, `README.md`
-- How to clone, the three ways to take ownership (transfer, admin collaborator, fork), the Claude Design project versus this repository as master, the upkeep rules. Listed in the README file map.
-
-Patch: documentation only.
-
 ## 2026-11-03 — The numbered step becomes the default content slide, with a purple pause and the pitch questions (v2.25.2 → v2.26.0)
 
-Nicolas Chan's last update before handing the system to Hoffman. Source: the Global RFP process deck (The Hoffman Agency, Creative Teams US, October 2026), which lays out an eleven-step method one step per slide. Nic's ruling, 3 November 2026: strip the process, keep the slide; the numbered step should surface on most decks, so it is the new default content slide. The process itself stays with the agency; the repo is public.
+Source: the Global RFP process deck (The Hoffman Agency, Creative Teams US, October 2026), which lays out an eleven-step method one step per slide. Nic's ruling, 3 November 2026: strip the process, keep the slide; the numbered step should surface on most decks, so it is the new default content slide. The process itself stays with the agency; the repo is public.
 
 ### Two layouts — `LAYOUTS.md`, `templates/deck/Deck.dc.html`, `templates/powerpoint/layout-manifest.json`
 - **L58 · Numbered step**, the default content slide: navy rail with one lime numeral, heading written as the step, ≤5 bullets as proof, tick-mark sub-bullets where the reader could tick. Short form (heading plus one lime italic word) is the Presenter rendering. New category "Steps & principles" in Part 3; two rows at the top of the Part 2 router; L48 re-described as the photo-led alternative.
