@@ -31,7 +31,7 @@ Do not create a new repository named `hoffman-agency-design-system` under `neekc
 
 ## Two masters, one truth
 
-Until now the system has been edited in a Claude Design project and mirrored here (`CHANGELOG.md`, top). That project is tied to the author's account and does not transfer with git. From the handover, **this repository is the master**: edit the sources here, follow `CONTRIBUTING.md` for versioning, and add a `CHANGELOG.md` entry with every change. If the Claude Design project is shared with you as well, treat it as a working copy and push the result here.
+Until now the system has been edited in a Claude Design project and mirrored here. That project is tied to the author's account and does not transfer with git. From the handover, **this repository is the master**: edit the sources here, follow `CONTRIBUTING.md` for versioning, and add a `CHANGELOG.md` entry with every change. If the Claude Design project is shared with you as well, treat it as a working copy and push the result here.
 
 ## What runs where
 
