@@ -24,6 +24,16 @@ really lives in the Claude Design project
 > If one rule landed in several files, list every file. Versioning rules:
 > `CONTRIBUTING.md` → Versioning.
 
+## 2026-12-06 — The Ownership line names the current owner only (v3.1.2 → v3.1.3)
+
+Requested by Takeo Apitzsch's manager at The Hoffman Agency: the Ownership line should name the current owner and maintainer, and nothing else.
+
+### Ownership line — `README.md`
+- Before: "Created by Nicolas Chan, Head of Digital & Chief Strategist, AMEA, at The Hoffman Agency until November 2026, who built this system and handed it over that month. It is now owned and maintained by Takeo Apitzsch, …". After: "Owned and maintained by Takeo Apitzsch, Chief Digital + AI Officer, APAC, at The Hoffman Agency (…)". The contact details and the sentence about questions and changes are unchanged.
+- Not changed: the author's credit in the `README.md` footer, in every other file's footer and in `HANDOVER.md`.
+
+Patch: wording only.
+
 ## 2026-12-02 — The credit lines carry the maintainer's title and date the author's role (v3.1.1 → v3.1.2)
 
 Takeo Apitzsch asked for the maintainer's title on the credit lines, and for the author's credit to say when that role ended: Nicolas Chan was at The Hoffman Agency until November 2026. The Hoffman address in his contact line goes with it, since the link behind it already pointed to his own site.
