@@ -5,7 +5,7 @@
   <img src="./assets/readme/hero.svg" width="100%" alt="The Hoffman Agency Design System — brand tokens, 56 slide layouts, and the rules an LLM needs to build on-brand.">
 </p>
 
-**Version 3.1.3** · [full history in `CHANGELOG.md`](CHANGELOG.md) · the Ownership line names the current owner and maintainer. Since 3.1 a native PowerPoint template ships: `templates/powerpoint/Hoffman.potx`, built from the `POWERPOINT.md` theme and the layout contracts, for decks made inside PowerPoint. The handover release (3.0) still stands: **the repository is the master from here**, it renders and checks on any machine with nothing installed (`vendor/`, `tools/`), the standalone Brand Tour boots, and the generated files are frozen. Start at `HANDOVER.md`.
+**Version 3.1.3** · [full history in `CHANGELOG.md`](CHANGELOG.md) · a native PowerPoint template ships: `templates/powerpoint/Hoffman.potx`, built from the `POWERPOINT.md` theme and the layout contracts, for decks made inside PowerPoint. The handover release (3.0) still stands: **the repository is the master from here**, it renders and checks on any machine with nothing installed (`vendor/`, `tools/`), the standalone Brand Tour boots, and the generated files are frozen. Start at `HANDOVER.md`.
 
 **Ownership** · Owned and maintained by **Takeo Apitzsch**, Chief Digital + AI Officer, APAC, at The Hoffman Agency ([tapitzsch@hoffman.com](mailto:tapitzsch@hoffman.com) · [linkedin.com/in/takeoa](https://www.linkedin.com/in/takeoa/)). For questions or changes, contact the maintainer or open a pull request; `HANDOVER.md` and `CONTRIBUTING.md` explain how the system is kept.
 
