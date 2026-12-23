@@ -1,4 +1,4 @@
-export function Button({ variant = 'primary', children, onClick, size = 'md', style }) {
+export function Button({ variant = 'primary', children, onClick, size = 'md', className, style, ...props }) {
   const base = {
     font: '600 15px/1 var(--font-sans)',
     padding: size === 'lg' ? '18px 28px' : size === 'sm' ? '10px 18px' : '14px 22px',
@@ -12,16 +12,23 @@ export function Button({ variant = 'primary', children, onClick, size = 'md', st
     gap: 10,
     borderRadius: 0,
     letterSpacing: '-.005em',
-    transition: 'background var(--dur-fast) var(--ease-out), color var(--dur-fast)',
+    transition: 'background var(--dur-fast) var(--ease-out), color var(--dur-fast), box-shadow var(--dur-fast) var(--ease-out)',
   };
+  /* --btn-bg is set by the hover and press rules in colors_and_type.css */
   const variants = {
-    primary: { background: 'var(--tha-navy)', color: 'var(--tha-lime)' },
-    lime: { background: 'var(--tha-lime)', color: 'var(--tha-navy)' },
-    ghost: { background: 'transparent', color: 'var(--tha-navy)', border: '1.5px solid var(--tha-navy)' },
-    ghostLight: { background: 'transparent', color: 'var(--tha-paper)', border: '1.5px solid var(--tha-paper)' },
+    primary: { background: 'var(--btn-bg, var(--tha-navy))', color: 'var(--tha-lime)' },
+    lime: { background: 'var(--btn-bg, var(--tha-lime))', color: 'var(--tha-navy)' },
+    ghost: { background: 'var(--btn-bg, transparent)', color: 'var(--tha-navy)', border: '1.5px solid var(--tha-navy)' },
+    ghostLight: { background: 'var(--btn-bg, transparent)', color: 'var(--tha-paper)', border: '1.5px solid var(--tha-paper)' },
   };
   return (
-    <button type="button" onClick={onClick} style={{ ...base, ...variants[variant], ...style }}>
+    <button
+      type="button"
+      onClick={onClick}
+      className={['tha-btn', `tha-btn--${variant}`, className].filter(Boolean).join(' ')}
+      style={{ ...base, ...variants[variant], ...style }}
+      {...props}
+    >
       {children}
     </button>
   );

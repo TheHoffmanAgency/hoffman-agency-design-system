@@ -2,7 +2,8 @@ import { Button } from './Button.jsx';
 import { Eyebrow } from './Eyebrow.jsx';
 import { Em } from './Em.jsx';
 
-// Case-study grid — each card gets a secondary-color tag + rule.
+// Case-study grid — each card gets a secondary-color rule, image wash and dot.
+// The accent colours shapes only: as tag text on navy, purple is 1.5:1 and teal 2.0:1.
 export function CaseStudyGrid() {
   const cases = [
     {
@@ -62,12 +63,12 @@ export function CaseStudyGrid() {
               display: 'block', textDecoration: 'none', color: 'inherit',
               borderTop: `2.5px solid ${c.accent}`, paddingTop: 20,
             }}>
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: 16 }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', flexWrap: 'wrap', gap: '8px 16px', marginBottom: 16 }}>
                 <span style={{
                   font: '700 11px/1 var(--font-sans)',
                   letterSpacing: '.14em',
                   textTransform: 'uppercase',
-                  color: c.accent,
+                  color: 'var(--fg-on-dark)',
                   padding: '6px 10px',
                   background: 'var(--tha-navy)',
                 }}>{c.tag}</span>
@@ -84,7 +85,7 @@ export function CaseStudyGrid() {
                 margin: '0 0 12px', maxWidth: '18ch',
               }}>{c.headline}</h3>
               <div style={{ font: '500 13px/1 var(--font-mono)', color: 'var(--fg-2)' }}>
-                <span style={{ color: c.accent }}>●</span>  {c.stat}  →
+                <span aria-hidden="true" style={{ color: c.accent }}>●</span>  {c.stat}  →
               </div>
             </a>
           ))}

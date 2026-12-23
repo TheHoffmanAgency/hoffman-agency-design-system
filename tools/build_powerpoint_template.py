@@ -319,7 +319,7 @@ def build_layouts():
     y = add('L08 Statement + image · paper', 'paper', 'Land one point of view beside one emotive image. The support extends the claim, never restates it.')
     y.picture('Image', 20, 1075, 0, 845, H, IMG['tall'])
     y.eyebrow(y=170, w=900)
-    y.title(M, 218, 940, 500, 50, prompt='One claim, one italic word.')
+    y.title(M, 218, 940, 500, STATEMENT, prompt='One claim, one italic word.')
     y.text('Support', 'body', M, 790, 800, 160, level(1, SUBHEAD, NAVY500, ln=95), 'Punchy support, max 14 words', idx=1, anchor='b', words=14)
     y.page_number(x=M, align='l')
     for surface in ('navy', 'purple'):
@@ -636,7 +636,7 @@ def write_package(path, layouts, template):
 # mixed-font headline. Keys are placeholder roles; "\n" starts a paragraph, a leading "\t"
 # indents one level, "|" is an authored line break, *word* is the Baskerville-italic emphasis.
 COPY = {
-    'L01': {'Eyebrow': 'Client · engagement · 2026', 'Title': 'Complexity in.|*Clarity* out.', 'Subtitle': 'A short, confident line that frames the single idea of this deck.', 'Emoji': 'sparkles'},
+    'L01': {'Eyebrow': 'Client · engagement · 2026', 'Title': 'Complexity out.|*Clarity* in.', 'Subtitle': 'A short, confident line that frames the single idea of this deck.', 'Emoji': 'sparkles'},
     'L02': {'Part': 'Part 01', 'Title': 'The *situation.*', 'Emoji': 'compass'},
     'L32': {'Part': 'Part 02', 'Title': 'The *opportunity.*', 'Emoji': 'rocket'},
     'L03': {'Eyebrow': 'In this deck', 'Agenda items': 'The landscape\nYour audience\nOur ideas\nWhat success looks like', 'Title': 'Agenda'},

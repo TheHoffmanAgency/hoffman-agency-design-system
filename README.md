@@ -4,7 +4,7 @@
   <img src="./assets/readme/hero.svg" width="100%" alt="The Hoffman Agency Design System — brand tokens, 56 slide layouts, and the rules an LLM needs to build on-brand.">
 </p>
 
-**Version 3.1.3** · [full history in `CHANGELOG.md`](CHANGELOG.md) · a native PowerPoint template ships: `templates/powerpoint/Hoffman.potx`, built from the `POWERPOINT.md` theme and the layout contracts, for decks made inside PowerPoint. The handover release (3.0) still stands: **the repository is the master from here**, it renders and checks on any machine with nothing installed (`vendor/`, `tools/`), the standalone Brand Tour boots, and the generated files are frozen. Start at `HANDOVER.md`.
+**Version 3.2.0** · [full history in `CHANGELOG.md`](CHANGELOG.md) · components work by keyboard and reflow on phones, and `node tools/sync_bundle.js` rebuilds them in the bundle. Since 3.1 a native PowerPoint template ships: `templates/powerpoint/Hoffman.potx`, built from the `POWERPOINT.md` theme and the layout contracts, for decks made inside PowerPoint. The handover release (3.0) still stands: **the repository is the master from here**, it renders and checks on any machine with nothing installed (`vendor/`, `tools/`), the standalone Brand Tour boots, and the other generated files are frozen. Start at `HANDOVER.md`.
 
 **Ownership** · Owned and maintained by **Takeo Apitzsch**, Chief Digital + AI Officer, APAC, at The Hoffman Agency ([tapitzsch@hoffman.com](mailto:tapitzsch@hoffman.com) · [linkedin.com/in/takeoa](https://www.linkedin.com/in/takeoa/)). For questions or changes, contact the maintainer or open a pull request; `HANDOVER.md` and `CONTRIBUTING.md` explain how the system is kept.
 
@@ -195,7 +195,7 @@ CONTRIBUTING.md         · repo maintenance rules: what to edit, how to validate
 CHANGELOG.md            · dated record of repo maintenance and system changes
 package.json            · package name + canonical SemVer version number
 colors_and_type.css     · all color + type tokens as CSS variables (the compiled token source)
-_ds_bundle.js · _ds_manifest.json · _adherence.oxlintrc.json   · COMPILER-GENERATED — do not hand-edit unless mechanically syncing an export when the compiler is unavailable
+_ds_bundle.js · _ds_manifest.json · _adherence.oxlintrc.json   · GENERATED — do not hand-edit. `node tools/sync_bundle.js` rebuilds the component part of the bundle from the JSX; the rest is frozen
 
 docs/                   · portable exports + demos — self-contained, NOT part of the compiled system
   portable-brand-brief-social.md      · paste-anywhere brand brief for social tiles (Lovart, ChatGPT, Gemini) — carries the per-tile budget
@@ -211,8 +211,8 @@ assets/
   mark-square-lime.png · mark-square-lime-alt.png   · favicon / app icon / social avatar
   storyline-navy-lime.svg           · Storyline — boxed corner monogram, on light/non-navy bg (Use 1)
   storyline-line-lime.svg           · Storyline — line as background layer on navy/dark fields (Use 2)
-  storyline-navy-white.svg          · Storyline — NAVY mark in a white box, for LIGHT bg (not a dark-field variant)
-  storyline-mark.svg                · Storyline — box-less mono mark, currentColor-driven, any surface (Use 3)
+  storyline-navy-white.svg          · Storyline — NAVY box with a see-through line, for LIGHT bg (not a dark-field variant)
+  storyline-mark.svg                · Storyline — one-colour square with the line cut out, currentColor-driven, any surface (Use 3)
   icons/                            · 1,595 Fluent Flat icons — THE icon set for functional symbols (see icons/README.md)
   emoji/                            · Fluent-emoji injector (visual storytelling — see AGENTS.md Section 8)
     fluent-emoji.js                 · <fluent-emoji> web component; local-first, CDN fallback
@@ -255,6 +255,7 @@ templates/              · reusable DC starting points consuming projects copy (
   brand-tour/           · BrandTour.dc.html — the "Interactive brand tour": a self-contained, clickable app-style walkthrough of the whole system (23 screens; explorer/presenter, nav, hints, motion tweaks). Self-contained (inlined tokens + slim font set) so it also exports to one standalone file — see `Hoffman Brand Tour.html` at the repo root
 
 tools/                  · checks you run, not files you load
+  sync_bundle.js        · rebuilds the components in _ds_bundle.js from ui_kits/**/*.jsx; --check reports drift. Needs Node, no install
   title_check.js        · title line-break check (AGENTS.md Section 2.5) — paste into any browser console or run under headless Chrome; no install
   title_check.py        · the same check as a CI runner through Playwright (the one tool with an install: requirements.txt)
   requirements.txt      · Playwright pin for title_check.py only
@@ -281,11 +282,11 @@ uploads/                · scratch · master-only, not in this repository — tr
 vendor/                 · React 18.3.1, ReactDOM 18.3.1, Babel standalone 7.29.0 — the three runtime libraries, kept local so every template renders with no network (vendor/README.md has the hashes)
 ```
 
-**What needs the network, and what does not.** Nothing in the system needs a connection to render: fonts (`fonts/`), emoji (`assets/emoji/`), photography (`assets/photography/`) and the three runtime libraries (`vendor/`) all ship in the repo, and every loader tries the local copy first and the pinned CDN second. The exceptions are deliberate: the Google Fonts `@import` in `colors_and_type.css` for the mono and CJK fallbacks (a system font stands in offline), `preview/fluent-emoji-library.html` (browses all 1,595 upstream emoji; only the curated 75 are vendored), and a standalone Brand Tour mailed on its own (it inlines everything except React, which it fetches from unpkg). Nothing needs Node, and Python is used only by three helper scripts (`tools/requirements.txt`).
+**What needs the network, and what does not.** Nothing in the system needs a connection to render: fonts (`fonts/`), emoji (`assets/emoji/`), photography (`assets/photography/`) and the three runtime libraries (`vendor/`) all ship in the repo, and every loader tries the local copy first and the pinned CDN second. The exceptions are deliberate: the Google Fonts `@import` in `colors_and_type.css` for the mono and CJK fallbacks (a system font stands in offline), `preview/fluent-emoji-library.html` (browses all 1,595 upstream emoji; only the curated 75 are vendored), and a standalone Brand Tour mailed on its own (it inlines everything except React, which it fetches from unpkg). Using the system needs no Node; only `tools/sync_bundle.js`, for people changing components, does. Python is used only by three helper scripts (`tools/requirements.txt`).
 
 ## Validation
 
-**Since the November 2026 handover there is no compiler.** The Claude Design master that compiled `_ds_bundle.js`, `_ds_manifest.json` and `_adherence.oxlintrc.json` stayed with the author's account, so those three files and `templates/*/support.js` are frozen artifacts: edit them only mechanically (a path, a pin, a documented repair) and say so in the changelog. The sources they were built from (`ui_kits/**/*.jsx`, `colors_and_type.css`, the `@dsCard`/`@template` comments) are all here if someone later writes a builder. Historical note on how validation used to work: this system was compiled and validated by the design-system compiler, which ran on the Claude Design master: it regenerates `_ds_bundle.js`, `_ds_manifest.json`, and `_adherence.oxlintrc.json` and reports catalog, manifest, and metadata issues on every change. The repo has no validator of its own (the Node tooling was removed in v2.3.2), so a repo-side change is checked when it reaches the master. Before shipping anything visual, run the `CHECKLIST.md` gate. The generated files should always come from the compiler; if it is unavailable and a generated export must be synced manually, keep the change mechanical.
+**Since the November 2026 handover there is no compiler.** The Claude Design master that compiled `_ds_bundle.js`, `_ds_manifest.json` and `_adherence.oxlintrc.json` stayed with the author's account, so those three files and `templates/*/support.js` are frozen artifacts: edit them only mechanically (a path, a pin, a documented repair) and say so in the changelog. The one part with a rebuild is the components in `_ds_bundle.js`: after any change to `ui_kits/**/*.jsx`, run `node tools/sync_bundle.js`, which compiles them with the Babel in `vendor/`. The sources they were built from (`ui_kits/**/*.jsx`, `colors_and_type.css`, the `@dsCard`/`@template` comments) are all here if someone later writes a builder. Historical note on how validation used to work: this system was compiled and validated by the design-system compiler, which ran on the Claude Design master: it regenerates `_ds_bundle.js`, `_ds_manifest.json`, and `_adherence.oxlintrc.json` and reports catalog, manifest, and metadata issues on every change. The repo has no validator of its own (the Node tooling was removed in v2.3.2), so a repo-side change is checked when it reaches the master. Before shipping anything visual, run the `CHECKLIST.md` gate. The generated files should always come from the compiler; if it is unavailable and a generated export must be synced manually, keep the change mechanical.
 
 ---
 
@@ -362,7 +363,7 @@ The brand has three distinct copy moves used to keep slides feeling distinctivel
 ### Color
 - **Primary:** Navy `#182D43` and Lime `#D2EB00`. Navy does the structural work (backgrounds, type, rules). Lime is the accent — used in short bursts: underlines, highlights, the storyline squiggle, a single CTA button, an eyebrow dot.
 - **Secondary:** Lavender `#CB65FF`, Purple `#6103B9`, Cyan `#86FFF1`, Teal `#145F7B`. Lead each layout with **one dominant secondary as its "mood"**, then bring a second color in as accent or type. **Cross-pollination is now allowed** — any two brand colors may be combined, *including across the warm/cool pairs* (e.g. cyan type on purple, lime on teal) — **so long as the combination clears WCAG** (≥ 4.5 for body, ≥ 3 for large/bold). The old "never cross the pairs" ban was a taste rule; it's retired — **contrast is the gate, not pairing.** See `preview/brand-color-pairings.html` for every validated combination. Token names remain `--tha-violet` / `--tha-aqua` for stability; display names are Lavender and Cyan.
-- **Color as a surface:** the whole palette can carry a section as a **bold color block**, not just navy and paper. Set a brand color as the background and a WCAG-passing brand color as the headline (white or navy do the heavy lifting; cross-pollinated accents like cyan-on-purple are encouraged). The pairings card lists, for each surface, exactly which colors work as type and at what size. Lime and cyan are *light* surfaces — pair them with navy/dark type, never white.
+- **Color as a surface:** the whole palette can carry a section as a **bold color block**, not just navy and paper. Set a brand color as the background and a WCAG-passing brand color as the headline (white or navy do the heavy lifting; cross-pollinated accents like cyan-on-purple are encouraged). The pairings card lists, for each surface, exactly which colors work as type and at what size. Lime and cyan are *light* surfaces — pair them with navy/dark type, never white. Lavender takes navy type at any size (4.58:1); white on it is large and bold only (3.07:1).
 - **Neutrals & surfaces:** two valid light models. **Default** — a warm **paper page** (`--bg-1` `#FAFAF7`) with **white cards** (`--bg-2`). **Alternative** — a **pure-white page** with **warm sand cards** (`--tha-sand` `#F1EFE7`): add `class="tha-theme-white"` to a section and its cards remap automatically. Always step page → card one notch; never paper-on-paper or white-on-white (the ~1.5% delta is too faint to read as elevation). See `preview/brand-surfaces.html`.
 - **Contrast rule:** lime is an *accent*, not a text color on white (fails WCAG). For text/accent-on-light use `--fg-accent` (#687600, lime-600) or navy. Lime text is fine on navy. The full pair-by-pair scoring lives in `preview/brand-contrast-matrix.html` — reliable text pairs are navy/lime, navy/cyan, navy/paper, white/navy, white/purple; lime and cyan are background colors only.
 - No gradients. If a "gradient" is needed, use a 2-color split or a hand-drawn overlay instead. Two sanctioned exceptions, and only these two: the L12 textured icon cards (`.tex-a/-b/-c`) and the Brand Mark Studio's flowing colour blend (`DESIGN.md` → Colors → Rules).
@@ -372,7 +373,7 @@ The brand has three distinct copy moves used to keep slides feeling distinctivel
 - **Serif:** **Libre Baskerville — italic only.** Never set upright. Used strictly to mark the **emphasis** inside an otherwise Poppins headline — the key word *or* the short phrase that carries the meaning, chosen by sense and sound rather than a fixed count (one emphasis per line, never scattered) — and for pull-quotes. This is where Hoffman gets expressive. In CSS, use `<em>` or the `.tha-em-serif` utility — both resolve to Baskerville italic.
 - **Japanese:** **M PLUS 2** — ホフマンジャパン. Same weight range as Poppins.
 - **Other CJK / multilingual:** **Noto Sans** family (Noto Sans KR for Korean, Noto Sans SC for Simplified Chinese, Noto Sans TC for Traditional Chinese). Use the CSS vars `--font-jp` and `--font-cjk` so the stack falls back gracefully.
-- **Mono:** JetBrains Mono — captions, tiny metadata, case-study stats.
+- **Mono:** JetBrains Mono — code, tiny metadata, case-study stats. Captions are Poppins 500 (`--caption`).
 - **Hierarchy rule:** one hero idea per screen, set huge (up to 120px Poppins). Everything else shrinks hard. Generous vertical space between blocks (80–128px section padding on desktop).
 - **Signature move:** `Bold Poppins headline with the <em>emphasis</em> in italic` → the `<em>` wraps the key word *or* short phrase (whatever carries the point) and renders in Baskerville italic. One emphasis per line, chosen by meaning not count — never italicize word after word. Contrast does the heavy lifting. Do NOT use Baskerville upright as a text serif.
 - **Playful flourishes:** Repeated-letter emphasis on headers ("hellllllo 2025", "goooodbye APAC") is *part* of the brand voice — used on cover/section slides, never in body copy. Strikethrough as humor ("~~doubling~~ tripling down") is also a recognised pattern — see the cross-out annotation.
@@ -412,13 +413,13 @@ When you do fall back, **never leave a bare grey box** — reserve a *labelled* 
 ### The Storyline squiggle
 This is the brand's signature graphic device — a hand-drawn waveform that peaks up to the right. It's a *story arc*, not a chart. **Which version you use is decided by the background.** Two uses, two assets:
 
-1. **Corner monogram — on light / non-navy backgrounds.** `assets/storyline-navy-lime.svg`: the boxed square version (lime square with navy squiggle). It carries its own navy + lime, so it's a *self-contained lockup* — fix it to a corner on white, paper, or a light surface, like a logo. This is the version you reach for when the background **isn't** navy.
+1. **Corner monogram — on light / non-navy backgrounds.** `assets/storyline-navy-lime.svg`: the boxed square version (navy square with a lime squiggle). It carries its own navy + lime, so it's a *self-contained lockup* — fix it to a corner on white, paper, or a light surface, like a logo. This is the version you reach for when the background **isn't** navy.
 2. **Line as a background layer — on navy / dark fields.** `assets/storyline-line-lime.svg`: the inverted line variant only (just the squiggle, no box). The line is **part of the dark field**, not a foreground object: it sits as the **bottom layer, directly above the navy fill and behind your content** (stack order: navy fill → storyline line → headline/content). Always lime, and only on navy or a dark secondary (purple, teal) — never on lime, cyan or another light surface (`assets/asset-manifest.json`: navy / dark full-frame only).
    **Edge-lock it to the frame.** The line is drawn inside a 1920×1080 artboard so its two sharp terminals sit *exactly on the artboard's top and bottom edges*. Scale it to the **full height** of the panel and anchor it **flush to the top, right and bottom edges with no bleed** — the angled ends are absorbed by the frame and the line reads as continuous, the way it did when it was enclosed in the square. (Left alignment is free; the waveform lives on the right.) Implementation: `position:absolute; top:0; right:0; bottom:0; height:100%; width:auto; z-index:0` with content above it.
 
-3. **Mono mark — a small persistent corner mark on any field, light or dark.** `assets/storyline-mark.svg`: the box-less mark, painted `fill="currentColor"` exactly like the annotation library, so **one file serves every surface** — set CSS `color` and it takes any brand colour. A deck that wants the same small mark in the corner of *every* slide needs this: use 1 and it disappears on navy; use 2 and the full-frame line is not a corner device. Tint it to the surface's contrast colour — `#FAFAF7` or `#D2EB00` on navy / navy-900 / purple / teal, `#182D43` on paper / white / sand / lime / aqua / violet.
+3. **Mono mark — a small persistent corner mark on any field, light or dark.** `assets/storyline-mark.svg`: a square in one colour with the line cut out of it, painted `fill="currentColor"` exactly like the annotation library, so **one file serves every surface** — set CSS `color` and it takes any brand colour. A deck that wants the same small mark in the corner of *every* slide needs this: use 1 and its box merges into a navy field and strands the line; use 2 and the full-frame line is not a corner device. Tint it to the surface's contrast colour — `#FAFAF7` or `#D2EB00` on navy / navy-900 / purple / teal, `#182D43` on paper / white / sand / lime / aqua / violet.
 
-> ⚠️ **`storyline-navy-white.svg` is not the dark-surface variant.** Its name describes the mark and its box, not the field it belongs on: all three of its paths are `fill="#182D43"`, so it is a **navy** mark for **light** backgrounds. Put it on navy, purple or teal and it renders navy-on-navy and vanishes silently — which is exactly what happened across five slides of a shipped deck before anyone noticed. On a dark field use `storyline-mark.svg` and colour it. The old file stays for compatibility; `assets/asset-manifest.json` now spells out the surface → variant mapping.
+> ⚠️ **`storyline-navy-white.svg` is not the dark-surface variant.** Its name describes the mark and its box, not the field it belongs on: all three of its paths are `fill="#182D43"` and the line is a gap that shows the background through, so it is a **navy** mark for **light** backgrounds. Put it on navy, purple or teal and it renders navy-on-navy and vanishes silently — which is exactly what happened across five slides of a shipped deck before anyone noticed. On a dark field use `storyline-mark.svg` and colour it. The old file stays for compatibility; `assets/asset-manifest.json` now spells out the surface → variant mapping.
 
 **Never** float the boxed monogram adrift in the middle of a navy field — on a dark field the line-as-background is what belongs. **Never** float the line as an object or shrink it into a corner — that strands its two sharp diagonal cut-ends in open space (the original misuse). And never use the square as a hero, recolor the line away from lime, place the line on a lime background, use it as an inline divider, tile or rotate it, or replace the wordmark with it.
 
@@ -473,13 +474,19 @@ Italicize the line's emphasis — the key word *or* the short phrase that carrie
 ### Hover states
 - **Buttons (solid navy):** background shifts to navy-600 (lighter), lime "underline" bar animates in beneath.
 - **Buttons (lime):** background shifts to lime-400, navy text stays.
-- **Links:** color shifts from purple → lavender; underline thickens from 1.5px to 2px.
+- **Links:** the text stays purple; the underline turns lavender and thickens from 1.5px to 2px. (Lavender *text* is under 3.1:1 on every light ground, so it fails the system's own 4.5:1 rule.)
 - **Cards:** no lift, no shadow bump. Instead, the card's internal accent rule (lime or lavender) extends 8px to the right. Understated.
 - **Tappable cards (interactive decks):** the card still never lifts. Quiet at rest — one ~30px glyph at ~40% opacity, never a labelled pill on every card — and on hover the *glyph* rises and grows ~30% while the accent rule above extends along the edge. One mark per card: a card that already owns a state glyph uses that one. See `AGENTS.md Section 15`.
 
 ### Press states
 - Buttons darken one step and take a 2px inset shadow (`--shadow-press`).
 - No scale-down. No bounce.
+
+`Button` and `AppButton` ship these hover and press states (`colors_and_type.css` → `.tha-btn`).
+
+### Focus states
+- **Every control shows a 2px ring, 2px off its edge**, on keyboard focus: navy on light grounds, lime on navy, purple and teal. `colors_and_type.css` draws it for everything inside `body.tha` or `.tha-scope`; a dark section sets `--focus-ring: var(--tha-lime)` and everything inside follows.
+- Never remove the ring without putting something as visible in its place.
 
 ### Borders
 - **Rules are hairlines**, 1px, in `--border-2` (navy-200) — or 1.5px solid navy for intentional division.
@@ -504,7 +511,7 @@ Italicize the line's emphasis — the key word *or* the short phrase that carrie
 
 ### Transparency & blur
 - Almost never. No frosted glass, no translucent nav bars.
-- One exception: a semi-transparent navy overlay (60–75%) on hero photography, to guarantee type legibility.
+- One exception: a semi-transparent navy overlay (60–75%; 75% whenever small or lime type sits on it) on hero photography, to guarantee type legibility.
 
 ### Imagery direction
 - Candid, natural-light, **business-casual** — the lean, because we work in tech, not a ban. A suit is fine when the subject or sector calls for one. Diverse, collaborative, human.
@@ -551,7 +558,8 @@ The brand's *real* iconographic language is the library of **76 hand-drawn annot
   - Recolor beyond the supplied variants.
   - Stretch, skew, or rotate.
   - Place on busy photography without a navy overlay.
-  - Reproduce smaller than 24 px tall (horizontal) or 32 px (stacked).
+  - Reproduce smaller than 24 px tall (horizontal) or 32 px tall (stacked).
+  - Crowd it: keep at least the cap height of the "H" clear on all four sides (38% of the horizontal logo's height).
 
 ---
 

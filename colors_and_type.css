@@ -201,18 +201,33 @@
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
 }
+body.tha { margin: 0; }
+/* The components are sized for border-box: without it Badge, Spinner and the Services grid render too large. */
+:where(.tha-scope, body.tha),
+:where(.tha-scope, body.tha) *,
+:where(.tha-scope, body.tha) *::before,
+:where(.tha-scope, body.tha) *::after { box-sizing: border-box; }
 
-.tha-scope h1 { font: var(--h1); letter-spacing: var(--track-tight); margin: 0 0 var(--s-4); }
-.tha-scope h2 { font: var(--h2); letter-spacing: var(--track-tight); margin: 0 0 var(--s-4); }
-.tha-scope h3 { font: var(--h3); letter-spacing: var(--track-snug); margin: 0 0 var(--s-3); }
-.tha-scope h4 { font: var(--h4); margin: 0 0 var(--s-2); }
-.tha-scope p  { font: var(--body); margin: 0 0 var(--s-4); max-width: 68ch; }
-.tha-scope a  { color: var(--fg-link); text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
-.tha-scope a:hover { color: var(--tha-violet); }
-.tha-scope code { font: var(--code); background: var(--bg-3); padding: 2px 6px; border-radius: var(--radius-1); }
-.tha-scope blockquote { font: var(--quote); color: var(--fg-1); margin: var(--s-8) 0; border: 0; }
+/* One focus ring for every control. It is navy; a dark section sets --focus-ring to lime
+   (Sidebar, CTABand and Footer do) and everything inside follows. Zero specificity, so a page
+   can still override it. */
+:where(.tha-scope, body.tha) :where(a[href], button, input, select, textarea, summary, [tabindex]:not([tabindex="-1"])):focus-visible {
+  outline: 2px solid var(--focus-ring, var(--tha-navy));
+  outline-offset: 2px;
+}
+
+:where(.tha-scope) h1 { font: var(--h1); letter-spacing: var(--track-tight); margin: 0 0 var(--s-4); }
+:where(.tha-scope) h2 { font: var(--h2); letter-spacing: var(--track-tight); margin: 0 0 var(--s-4); }
+:where(.tha-scope) h3 { font: var(--h3); letter-spacing: var(--track-snug); margin: 0 0 var(--s-3); }
+:where(.tha-scope) h4 { font: var(--h4); margin: 0 0 var(--s-2); }
+:where(.tha-scope) p  { font: var(--body); margin: 0 0 var(--s-4); max-width: 68ch; }
+:where(.tha-scope) a  { color: var(--fg-link); text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
+/* Hover moves the underline, not the text: lavender text is under 3.1:1 on every light ground. */
+:where(.tha-scope) a:hover { text-decoration-color: var(--tha-violet); text-decoration-thickness: 2px; }
+:where(.tha-scope) code { font: var(--code); background: var(--bg-3); padding: 2px 6px; border-radius: var(--radius-1); }
+:where(.tha-scope) blockquote { font: var(--quote); color: var(--fg-1); margin: var(--s-8) 0; border: 0; }
 /* Inline emphasis: <em> inside any heading/body becomes Baskerville italic. */
-.tha-scope em, .tha-scope .tha-em {
+:where(.tha-scope) em, :where(.tha-scope) .tha-em {
   font-family: var(--font-serif);
   font-style: italic;
   font-weight: 400;
@@ -248,8 +263,8 @@ body.tha.tha-theme-white {
   --bg-1: var(--tha-white);      /* page: pure white */
   --bg-2: var(--tha-sand);       /* raised: warm sand panel (cards, tables, wells) */
   --bg-3: var(--tha-stone-100);  /* deeper muted fill */
-  --border-2: var(--tha-stone-200);
-  --border-3: var(--tha-stone-300);
+  --border-2: var(--tha-stone-300);  /* frame */
+  --border-3: var(--tha-stone-200);  /* inner hairline, fainter than the frame, as on paper */
 }
 .tha-theme-white { background: var(--bg-1); }
 
@@ -280,7 +295,7 @@ body.tha.tha-theme-white {
 }
 .tha-placeholder__icon { width: 38px; height: 38px; flex: none; color: var(--fg-3); opacity: .85; }
 .tha-placeholder__label { font: var(--label); color: var(--fg-1); letter-spacing: var(--track-snug); }
-.tha-placeholder__hint  { font: var(--caption); color: var(--fg-3); max-width: 34ch; }
+.tha-placeholder__hint  { font: var(--caption); color: var(--fg-2); max-width: 34ch; }
 /* Aspect ratios */
 .tha-placeholder--16x9 { aspect-ratio: 16 / 9; }
 .tha-placeholder--4x3  { aspect-ratio: 4 / 3; }
@@ -395,11 +410,13 @@ body.tha.tha-theme-white {
 .tha-display-3 .tha-emoji { font-size: 0.86em; vertical-align: -0.04em; }
 
 /* ==========================================================================
-   Website UI Kit — responsive (Nav, Hero, CaseStudyGrid, StatsStrip).
+   Website UI Kit — responsive (every section component).
    The deck/one-pager/social-tile templates are intentionally fixed-canvas
    and are NOT part of this section — see AGENTS.md Section 0.
    ========================================================================== */
 .tha-section { padding: 120px 48px; }
+.tha-ctaband { padding: 100px 48px; }
+.tha-footer { padding: 100px 48px 40px; }
 .tha-statsstrip__section { padding: 80px 48px; }
 .tha-hero { padding: 120px 48px 100px; }
 
@@ -414,16 +431,57 @@ body.tha.tha-theme-white {
 .tha-casegrid__head { align-items: flex-end; }
 
 .tha-statsstrip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; }
-.tha-statsstrip__item { border-right: 1px solid var(--border-2); }
+.tha-statsstrip__item { padding: 0 28px; border-right: 1px solid var(--border-2); }
 .tha-statsstrip__item:last-child { border-right: none; }
+
+.tha-services__grid { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid rgba(255,255,255,.12); }
+.tha-services__item {
+  padding: 36px 32px 44px; min-height: 220px;
+  border-right: 1px solid rgba(255,255,255,.12); border-bottom: 1px solid rgba(255,255,255,.12);
+}
+.tha-services__item:nth-child(3n) { border-right: none; }
+
+.tha-ctaband__grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 64px; }
+
+.tha-footer__grid { display: grid; grid-template-columns: 1.4fr repeat(4, 1fr); gap: 48px; margin-bottom: 100px; }
+
+/* Widths carry the 30/30/10/10/10/10 split; below 900px the same split runs down the page. */
+.tha-palettestrip { display: flex; height: 72px; }
 
 .tha-nav__toggle { display: none; }
 .tha-nav__links { display: flex; }
 
+/* Button and AppButton states (README -> Hover states, Press states). The components read --btn-bg and
+   fall back to their resting colour, so an inline style={{ background }} still wins. */
+@media (hover: hover) {
+  .tha-btn--primary:hover:not(:disabled) { --btn-bg: var(--tha-navy-600); box-shadow: inset 0 -3px 0 var(--tha-lime); }
+  .tha-btn--lime:hover:not(:disabled),
+  .tha-btn--secondary:hover:not(:disabled) { --btn-bg: var(--tha-lime-400); }
+  .tha-btn--ghost:hover:not(:disabled),
+  .tha-btn--neutral:hover:not(:disabled) { --btn-bg: var(--tha-navy-050); }
+  .tha-btn--ghostLight:hover:not(:disabled) { --btn-bg: rgba(255,255,255,.1); }
+  .tha-btn--danger:hover:not(:disabled) { filter: brightness(.92); }
+}
+.tha-btn:active:not(:disabled) { box-shadow: var(--shadow-press); }
+.tha-btn--primary:active:not(:disabled) { --btn-bg: var(--tha-navy-900); }
+.tha-btn--lime:active:not(:disabled),
+.tha-btn--secondary:active:not(:disabled) { --btn-bg: var(--tha-lime); }
+.tha-btn--ghost:active:not(:disabled),
+.tha-btn--neutral:active:not(:disabled) { --btn-bg: var(--tha-navy-100); }
+
+@keyframes tha-spin { to { transform: rotate(360deg); } }  /* Spinner */
+
+/* AGENTS.md Section 16: state still changes, it just changes instantly. Spinner rests as a static ring. */
+@media (prefers-reduced-motion: reduce) {
+  :where(.tha-scope, body.tha) *,
+  :where(.tha-scope, body.tha) *::before,
+  :where(.tha-scope, body.tha) *::after { animation: none !important; transition: none !important; }
+}
+
 /* Toggle's real <input> is opacity:0 to hide native chrome behind the custom
    track; restore a visible keyboard-focus indicator on the track it hides. */
 .tha-toggle-input:focus-visible + .tha-toggle-track {
-  outline: 2px solid var(--tha-navy);
+  outline: 2px solid var(--focus-ring, var(--tha-navy));
   outline-offset: 2px;
 }
 
@@ -440,21 +498,38 @@ body.tha.tha-theme-white {
   }
 }
 
+/* StatsStrip needs about 860px for four columns and 510px for two; Services and Footer about 900px. */
+@media (max-width: 900px) {
+  .tha-services__grid { grid-template-columns: repeat(2, 1fr); }
+  .tha-services__item:nth-child(3n) { border-right: 1px solid rgba(255,255,255,.12); }
+  .tha-services__item:nth-child(2n) { border-right: none; }
+  .tha-footer__grid { grid-template-columns: repeat(4, 1fr); gap: 48px 32px; margin-bottom: 72px; }
+  .tha-footer__brand { grid-column: 1 / -1; }
+  .tha-statsstrip { grid-template-columns: repeat(2, 1fr); gap: 32px 24px; }
+  .tha-statsstrip__item { padding: 0 0 24px; border-right: none; border-bottom: 1px solid var(--border-2); }
+  .tha-statsstrip__item:nth-last-child(-n+2) { padding-bottom: 0; border-bottom: none; }
+  .tha-palettestrip { flex-direction: column; height: 380px; }
+}
+
 @media (max-width: 720px) {
   .tha-section { padding: 72px 24px; }
+  .tha-ctaband { padding: 72px 24px; }
+  .tha-ctaband__grid { grid-template-columns: 1fr; gap: 32px; }
+  .tha-footer { padding: 72px 24px 32px; }
+  .tha-footer__grid { grid-template-columns: repeat(2, 1fr); gap: 40px 24px; margin-bottom: 56px; }
+  .tha-services__grid { grid-template-columns: 1fr; }
+  .tha-services__item, .tha-services__item:nth-child(3n) { min-height: 0; padding: 28px 0 32px; border-right: none; }
   .tha-statsstrip__section { padding: 56px 24px; }
   .tha-hero { padding: 72px 24px 56px; }
   .tha-hero__grid { grid-template-columns: 1fr; gap: 40px; }
   .tha-hero__title { white-space: normal; }
   .tha-casegrid { grid-template-columns: 1fr; }
   .tha-casegrid__head { flex-direction: column; align-items: flex-start; gap: 24px; }
-  .tha-statsstrip { grid-template-columns: repeat(2, 1fr); gap: 32px 24px; }
-  .tha-statsstrip__item { border-right: none; border-bottom: 1px solid var(--border-2); padding-bottom: 24px; }
-  .tha-statsstrip__item:last-child { border-bottom: none; }
 }
 
-@media (max-width: 480px) {
+@media (max-width: 560px) {
   .tha-statsstrip { grid-template-columns: 1fr; }
+  .tha-statsstrip__item:nth-last-child(2) { padding-bottom: 24px; border-bottom: 1px solid var(--border-2); }
 }
 
 /* ==========================================================================
@@ -465,13 +540,23 @@ body.tha.tha-theme-white {
    effectively disappears: a low-contrast outline on a loud field. These four
    solid fills are the answer, and they are the DEFAULT on a saturated surface.
    Ghost is for calm grounds only.
+   Markup: <span class="tha-chip tha-chip--navy">Label</span>. .tha-chip alone is the ghost.
    ========================================================================== */
+.tha-chip {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 6px 12px;
+  border: 1.5px solid var(--tha-navy-400);
+  border-radius: var(--radius-pill);
+  background: transparent; color: var(--tha-navy);
+  font: var(--eyebrow); letter-spacing: var(--track-eyebrow); text-transform: uppercase;
+}
 .tha-chip--navy   { background: var(--tha-navy);   border-color: var(--tha-navy);   color: var(--tha-paper); }
 .tha-chip--white  { background: var(--tha-white);  border-color: var(--tha-white);  color: var(--tha-navy);  }
 .tha-chip--teal   { background: var(--tha-teal);   border-color: var(--tha-teal);   color: var(--tha-paper); }
 .tha-chip--purple { background: var(--tha-purple); border-color: var(--tha-purple); color: var(--tha-paper); }
 /* Picking a fill for a ground (measured, not guessed):
-     lime / aqua / violet  -> navy (10.4:1 / 11.8:1), purple (7.0 / 7.9) or teal (5.3 / 6.0)
+     lime / aqua           -> navy (10.4:1 / 11.8:1), purple (7.0 / 7.9) or teal (5.3 / 6.0)
+     violet                -> navy (4.6:1) or purple (3.1); teal is 2.3 and loses its edge
      navy / navy-900 / purple / teal -> white (14.0:1)
    Caveat: the WHITE fill separates from lime by only 1.3:1 and from aqua by 1.2:1
    in luminance — it holds by hue, not by value, so it goes grey in a greyscale

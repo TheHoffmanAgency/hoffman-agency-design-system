@@ -135,7 +135,7 @@ Run against the **exported file**, not the source that made it (`POWERPOINT.md S
 
 - [ ] Logo variant matches background: paper/white/sand → 2-color; lime and cyan → 1-color navy; navy, purple, teal or lavender → 1-color pure white (`assets/asset-manifest.json` → `surfaceToLogo`)
 - [ ] Logo on a fixed corner, clearspace ≥ cap-height of "H" on all four sides
-- [ ] Not rotated, stretched, recolored, or below min size (24px horizontal / 32px stacked)
+- [ ] Not rotated, stretched, recolored, or below min size (24px tall horizontal / 32px tall stacked)
 - [ ] On social carousels: logo on cover + closing tiles only is acceptable; on internal decks/docs, every page can carry the chrome logo
 
 ## Storyline squiggle
@@ -166,8 +166,8 @@ Run against the **exported file**, not the source that made it (`POWERPOINT.md S
 
 ## Series numbering (for carousels & multi-part decks)
 
-- [ ] Number top-left, **80px from edges**, **48pt Poppins Bold**
-- [ ] Color flips with background: white on dark surfaces, navy on lime
+- [ ] Series marker top-left, **80px from the edges**, in **JetBrains Mono**, 48px on a 2160 tile (24px on 1080): `Name · n/N`, 3 words at most (`AGENTS.md` Section 20)
+- [ ] Color flips with background: white on navy, purple and teal; navy on lime, cyan and lavender
 - [ ] Plain numerals (1, 2, 3 …) — never emoji or stylized digits
 - [ ] Identical position and size across every tile/slide in the series
 

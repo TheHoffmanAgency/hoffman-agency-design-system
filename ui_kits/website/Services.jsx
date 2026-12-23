@@ -1,7 +1,8 @@
 import { Eyebrow } from './Eyebrow.jsx';
 import { Em } from './Em.jsx';
 
-// Services — each discipline gets a secondary color accent.
+// Services — each discipline gets a secondary color accent, on the dot only: as number
+// text on navy, purple is 1.5:1 and teal 2.0:1.
 // Palette rotates through: lavender, purple, cyan, teal, plus two lime.
 export function Services() {
   const services = [
@@ -13,7 +14,7 @@ export function Services() {
     { name: 'Research + strategy', desc: 'The argument, before the asset.',                      accent: 'var(--tha-lime)' },
   ];
   return (
-    <section style={{ background: 'var(--tha-navy)', color: 'var(--fg-on-dark)', padding: '120px 48px' }}>
+    <section className="tha-section" style={{ background: 'var(--tha-navy)', color: 'var(--fg-on-dark)' }}>
       <div style={{ maxWidth: 1240, margin: '0 auto' }}>
         <Eyebrow color="var(--tha-lime)">What we do</Eyebrow>
         <h2 style={{
@@ -26,21 +27,18 @@ export function Services() {
           Six disciplines.<br /><Em color="var(--tha-lime)">One</Em> story.
         </h2>
 
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 0, borderTop: '1px solid rgba(255,255,255,.12)' }}>
+        <div className="tha-services__grid">
           {services.map((s, i) => (
-            <div key={s.name} style={{
-              padding: '36px 32px 44px',
-              borderBottom: '1px solid rgba(255,255,255,.12)',
-              borderRight: (i + 1) % 3 !== 0 ? '1px solid rgba(255,255,255,.12)' : 'none',
+            <div key={s.name} className="tha-services__item" style={{
               display: 'flex', flexDirection: 'column', gap: 10,
-              minHeight: 220, position: 'relative',
+              position: 'relative',
             }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: 14, marginBottom: 6 }}>
                 <span style={{
                   display: 'inline-block', width: 14, height: 14,
                   background: s.accent, borderRadius: 999,
                 }} />
-                <span style={{ font: '500 13px/1 var(--font-mono)', color: s.accent }}>
+                <span style={{ font: '500 13px/1 var(--font-mono)', color: 'var(--fg-on-dark-2)' }}>
                   0{i + 1}
                 </span>
               </div>

@@ -92,13 +92,13 @@
         "black": "logo-horizontal-black.svg"
       },
       "minDisplay": {
-        "width": 24,
+        "height": 24,
         "unit": "px",
-        "note": "24px wide floor"
+        "note": "24px tall floor"
       },
       "clearspace": {
-        "allSides": "0.25 * displayHeight",
-        "note": "\u2265 cap-height of the 'H' on all four sides"
+        "allSides": "0.385 * displayHeight",
+        "note": "\u2265 cap-height of the 'H' on all four sides (the H is 34.5 of the 89.8 viewBox height)"
       },
       "crop": false,
       "stretch": false,
@@ -138,9 +138,9 @@
         "black": "logo-stacked-black.svg"
       },
       "minDisplay": {
-        "width": 32,
+        "height": 32,
         "unit": "px",
-        "note": "32px wide floor"
+        "note": "32px tall floor"
       },
       "clearspace": {
         "allSides": "0.25 * displayWidth"
@@ -194,14 +194,14 @@
       },
       "placementMath": "square \u2014 width === height always.",
       "variantNotes": {
-        "_warning": "The variant names describe the MARK AND ITS BOX, not the surface it belongs on. Both 'navy-lime' and 'navy-white' draw a NAVY mark - they are for LIGHT surfaces. Putting either on navy, navy-900, purple or teal renders navy-on-navy and the mark disappears with no error. This happened across five slides of a shipped deck before anyone noticed.",
-        "navy-lime": "Navy mark in a lime box. Light surfaces.",
-        "navy-white": "Navy mark in a white box. Light surfaces. NOT a dark-surface variant despite the name.",
-        "mark": "Box-less mono mark painted with fill=\"currentColor\" - the same mechanism as assets/annotations/*.svg. Set CSS color and it takes any brand colour, so ONE file serves every surface. This is the correct pick for a small persistent corner mark, and the only correct pick on a dark surface."
+        "_warning": "The variant names describe the MARK AND ITS BOX, not the surface it belongs on. Both 'navy-lime' and 'navy-white' have a NAVY box - they are for LIGHT surfaces. On navy, navy-900, purple or teal, 'navy-white' disappears with no error, and 'navy-lime' loses its box and strands the lime line. The first happened across five slides of a shipped deck before anyone noticed.",
+        "navy-lime": "Navy box with a lime line. Light surfaces.",
+        "navy-white": "Navy box with a see-through line (there is no white in the file). Light surfaces. NOT a dark-surface variant despite the name.",
+        "mark": "One-colour square with the line cut out, painted with fill=\"currentColor\" - the same mechanism as assets/annotations/*.svg. Set CSS color and it takes any brand colour, so ONE file serves every surface. This is the correct pick for a small persistent corner mark, and the only correct pick on a dark surface."
       },
       "surfaceToVariant": {
         "paper|white|sand|lime|aqua|violet": "navy-lime or navy-white (boxed), or mark with color:#182D43",
-        "navy|navy-900|purple|teal": "mark with color:#FAFAF7 or #D2EB00 - the boxed navy variants are INVISIBLE here"
+        "navy|navy-900|purple|teal": "mark with color:#FAFAF7 or #D2EB00 - navy-white is INVISIBLE here, and navy-lime loses its box and strands the line"
       }
     },
     {

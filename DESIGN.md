@@ -56,9 +56,9 @@ typography:
   display-1:
     fontFamily: "Poppins"
     fontSize: 7.5rem        # 120px
-    fontWeight: 800
-    lineHeight: 0.95
-    letterSpacing: "-0.03em"
+    fontWeight: 700
+    lineHeight: 0.98
+    letterSpacing: "-0.02em"
   display-2:
     fontFamily: "Poppins"
     fontSize: 5rem          # 80px
@@ -128,7 +128,7 @@ typography:
   mono:
     fontFamily: "JetBrains Mono"
     fontSize: 0.875rem      # 14px
-    fontWeight: 500
+    fontWeight: 400
     lineHeight: 1.5
 
 rounded:
@@ -136,7 +136,7 @@ rounded:
   xs:   2px
   sm:   6px
   md:   10px
-  pill: 9999px
+  pill: 999px
 
 spacing:
   xs:  4px
@@ -346,7 +346,7 @@ Two decision rules sit **above** the tokens:
 - **Presenter** — presented live. ≤1 idea, ≤15 words/slide, image-led; **the detail lives in speaker notes.**
 - **Document** — a stand-alone leave-behind / read-ahead. Denser, hierarchical, short bullets allowed, a fuller argument per slide; still no paragraphs.
 - Never mix the two in one deck. Both modes keep the full Hoffman visual system (fill-the-frame, slide type scale, whole palette, 72px, imagery) — **mode changes *depth*, not appearance.**
-- **The agent infers the mode from context, states its assumption, and asks only if genuinely ambiguous.** The 48-layout `templates/deck/` library carries the **Mode** tweak (Presenter/Document) as the reference mechanism, and the worked full-deck demonstration of the whole system is `slides/Hoffman Brand Guidelines.html`. See `AGENTS.md Section 12`. (One-pagers are inherently Document-mode. Social tiles are their own medium: self-contained like a Document page, sparser than a Presenter slide — `AGENTS.md` Section 20.)
+- **The agent infers the mode from context, states its assumption, and asks only if genuinely ambiguous.** The 56-layout `templates/deck/` library carries the **Mode** tweak (Presenter/Document) as the reference mechanism, and the worked full-deck demonstration of the whole system is `slides/Hoffman Brand Guidelines.html`. See `AGENTS.md Section 12`. (One-pagers are inherently Document-mode. Social tiles are their own medium: self-contained like a Document page, sparser than a Presenter slide — `AGENTS.md` Section 20.)
 
 ## Colors
 
@@ -406,7 +406,7 @@ The layout system is **asymmetric, generous, and square-cornered.**
 - **Section padding** is the primary rhythm: `{spacing.4xl}` (80px) minimum, `{spacing.6xl}` (128px) on hero blocks. Inside a section, content blocks gap by `{spacing.2xl}` (48px) or `{spacing.5xl}` (96px) for editorial pauses.
 - **Asymmetric grid.** A 12-column grid with content biased to 7–8 columns and intentional negative space in the rest. Centered symmetrical compositions are reserved for quote blocks and CTAs.
 - **Hairline borders.** `1px` in `{colors.border}` for soft division, `1.5px` solid `{colors.border-strong}` for intentional rules. No dashed, no double, no rounded-rectangle card syndrome.
-- **No frosted glass.** No translucent nav bars. The one exception is a 60–75% navy overlay on hero photography for legibility.
+- **No frosted glass.** No translucent nav bars. The one exception is a 60–75% navy overlay on hero photography for legibility (75% whenever small or lime type sits on it).
 
 The **Storyline squiggle** has two uses, chosen by background: the boxed square **monogram** on light / non-navy backgrounds (self-contained corner lockup), and the **line** on navy / dark fields. The line is *part of the dark field* — the bottom layer above the navy fill, behind content, edge-locked to the top/right/bottom (full frame height, no bleed). Never float the monogram adrift on navy; never float the line as an object. It is *not* a divider. **Frequency — one full-strength use per deck.** The bold lime line on navy is a once-per-deck signature: use it at full strength on the **cover OR the closing — not both.** It may still sit behind other slides, but only as a **faded, low-opacity background texture** (≈8–15%, so it recedes well behind content), never the solid full-strength line. A plain navy field with no line is always fine. See `AGENTS.md` Section 7.
 
@@ -442,7 +442,7 @@ Tokens above define the strict component values. A few application notes:
 - **Buttons** are square (`{rounded.none}`). Primary is **navy with lime type** — that lime-on-navy combination is the brand's most-recognised affordance. Lime button (navy type) is the same energy inverted, used as a destination CTA. Ghost is for secondary actions. Link buttons use purple (`{colors.tertiary}`) with a 1.5px purple underline.
 - **CTAs** use direct verbs: *See the work*, *Tell us your story*, *Start a conversation*. Never *Learn more*.
 - **Cards** are flat on paper with a hairline border. The dark variant (`card-dark`) sits on navy with lime eyebrow tags. A card may carry a single hand-drawn annotation (an underline, circle, arrow, tick, or cross) from `assets/annotations/` sitting outside its bounds — overflow is encouraged.
-- **Inputs** use `{rounded.sm}` (6px) — the one place softness is allowed, to read as inviting. Focus state is a 1.5px solid navy border (no glow).
+- **Inputs** use `{rounded.sm}` (6px) — the one place softness is allowed, to read as inviting. Focus is the system ring: 2px solid navy, 2px off the edge (lime on dark grounds), no glow.
 - **Tags** are pill-shaped. `tag-filled` uses lime for the active/selected state; `tag` is an outlined version with a navy hairline.
 - **Eyebrow** is the system's category label: 12px / 700 / UPPERCASE / `0.14em` tracking. Often prefixed with a small lime dot.
 - **Images are not optional.** If a layout calls for an image, it gets one. Priority order: (1) a **real image** — project assets, user uploads, anything actually placeable — always wins; (2) no asset available? use a **curated stock stand-in** (`images.unsplash.com`, chosen to match the imagery direction: candid, natural light, bright high-key, neutral white balance) and flag it for swap with campaign photography; (3) only when neither is possible, a **media placeholder** holds the space. Never design the image out of a layout, and never ship an empty placeholder when a usable image exists. Exception: layout *templates* that teach the placeholder mechanism keep their placeholders on purpose.
@@ -461,12 +461,12 @@ Still banned: **raw unicode emoji** as icons/bullets (platform-inconsistent — 
 
 `DESIGN.md` defines the tokens and rules; two collections *apply* them, and both are indexed here so nothing built is invisible to this file.
 
-**Website UI kit** (`ui_kits/website/`) — 15 production React components, compiled into `_ds_bundle.js` and exposed on `window.HoffmanAgencyDesignSystem_d10f7f`: `Button`, `Nav`, `Hero`, `Services`, `StatsStrip`, `CaseStudyGrid`, `QuoteBlock`, `CTABand`, `Footer`, `Eyebrow`, `Em`, `Circle`, `Scribble`, `PaletteStrip`, `StorylineDivider` *(deprecated — the Storyline is never a divider, and its dark variant renders an invisible mark; don't use it)*. These are **marketing-site** components.
+**Website UI kit** (`ui_kits/website/`) — 15 production React components, compiled into `_ds_bundle.js` and exposed on `window.HoffmanAgencyDesignSystem_d10f7f`: `Button`, `Nav`, `Hero`, `Services`, `StatsStrip`, `CaseStudyGrid`, `QuoteBlock`, `CTABand`, `Footer`, `Eyebrow`, `Em`, `Circle`, `Scribble`, `PaletteStrip`, `StorylineDivider` *(deprecated: the Storyline is never a divider; don't use it)*. These are **marketing-site** components.
 
 **App UI kit** (`ui_kits/app/`) — product-interface primitives for dashboards, admin tools, workflow surfaces, client portals, and campaign trackers. The app kit is compiled into `_ds_bundle.js` and exposed on `window.HoffmanAgencyDesignSystem_d10f7f`: `AppButton`, `TextField`, `TextareaField`, `SelectField`, `DateField`, `FileField`, `SliderField`, `Checkbox`, `RadioGroup`, `Toggle`, `Tabs`, `Breadcrumbs`, `Pagination`, `Sidebar`, `MobileMenu`, `AlertBanner`, `Toast`, `Modal`, `Tooltip`, `Popover`, `DataTable`, `DataList`, `Avatar`, `Badge`, `Divider`, `Accordion`, `Drawer`, `Menu`, `ProgressBar`, `Spinner`, `Skeleton`. These are **product/app** components: quiet, dense, scannable, token-driven, and built around native controls wherever possible. Use them for operational UI; use the website kit for editorial marketing pages.
 
 **Templates** (`templates/`) — starting points a consuming project copies:
-- `deck/` — the **48-layout** presentation library (codes L01–L51) — the ONE deck template; carries the Presenter/Document **Mode** toggle + the balloon cover. Slide medium — governed by `AGENTS.md` + `LAYOUTS.md`, not the web rules above.
+- `deck/` — the **56-layout** presentation library (codes L01–L59) — the ONE deck template; carries the Presenter/Document **Mode** toggle + the balloon cover. Slide medium — governed by `AGENTS.md` + `LAYOUTS.md`, not the web rules above.
 - `one-pager/` — print, US Letter.
 - `social-tile/` — square social post.
 
@@ -528,7 +528,7 @@ The following areas are **acknowledged but not yet defined**. Placeholders are k
 - [ ] **Forms anatomy** — label, helper, required indicator, error message, validation states, character count, autocomplete, success confirmation.
 - [ ] **Empty / error / loading state patterns** — empty data, no search results, 404 / 500 / network error, skeleton vs. spinner vs. progress.
 - [ ] **Imagery / illustration library** — rules exist; a curated DAM of approved photos does not. Plus: a rule on whether bespoke illustration is allowed at all.
-- [ ] **Collateral templates** *(shipped: `templates/deck/` 48-layout deck with Presenter/Document modes, `templates/one-pager/` print Letter, `templates/social-tile/` square — see "Component library & templates")* — still undefined: email (newsletter, transactional, signature), business card, letterhead, other social formats (LinkedIn carousel, IG story/portrait), document templates (proposal, case study, report cover), staff portfolio template, video bumpers + end cards.
+- [ ] **Collateral templates** *(shipped: `templates/deck/` 56-layout deck with Presenter/Document modes, `templates/one-pager/` print Letter, `templates/social-tile/` square — see "Component library & templates")* — still undefined: email (newsletter, transactional, signature), business card, letterhead, other social formats (LinkedIn carousel, IG story/portrait), document templates (proposal, case study, report cover), staff portfolio template, video bumpers + end cards.
 
 ### Tier 3 · Governance & operations
 

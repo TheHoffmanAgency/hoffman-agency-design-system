@@ -12,9 +12,7 @@
   body { font-family: var(--font-sans); color: var(--fg-1); }
   * { box-sizing: border-box; }
   button, input, textarea, select { font-family: inherit; }
-  button:hover { filter: brightness(1.03); }
   a:hover { opacity: .78; }
-  @keyframes tha-spin { to { transform: rotate(360deg); } }
   .app-shell { min-height: 100vh; display: grid; grid-template-columns: 232px minmax(0, 1fr); background: var(--bg-1); }
   .app-main { min-width: 0; display: grid; grid-template-rows: auto 1fr; }
   .topbar { min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 0 28px; background: var(--tha-white); border-bottom: 1px solid var(--border-2); }
@@ -27,11 +25,12 @@
   .stat b { display: block; font: 800 34px/1 var(--font-sans); letter-spacing: var(--track-tight); color: var(--tha-navy); }
   .stat span { display: block; margin-top: 8px; font: 500 12px/1.3 var(--font-sans); color: var(--fg-2); }
   @media (max-width: 920px) {
-    .app-shell { grid-template-columns: 1fr; }
-    .app-shell aside { display: none !important; }
-    .grid-2, .grid-3 { grid-template-columns: 1fr; }
-    .content { padding: 18px; }
-    .topbar { padding: 0 18px; }
+    .app-shell { grid-template-columns: minmax(0, 1fr); }
+    .app-shell > aside { display: none !important; }
+    .grid-2, .grid-3 { grid-template-columns: minmax(0, 1fr); }
+    .content { grid-template-columns: minmax(0, 1fr); padding: 18px; }
+    .topbar { flex-wrap: wrap; padding: 14px 18px; }
+    .topbar > div:last-child { flex-wrap: wrap; }
   }
 </style>
 <!-- React, ReactDOM and Babel from the repo's own vendor/ folder, so this page works with no network.
@@ -171,7 +170,7 @@ function App() {
 
             <section className="panel">
               <h2 className="panel-title">Status and loading states</h2>
-              <div style={{ display: 'grid', gap: 16 }}>
+              <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: 16 }}>
                 <Toast tone="success" title="Saved">The client brief is synced to the campaign workspace.</Toast>
                 <ProgressBar label="Launch readiness" value={74} />
                 <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>

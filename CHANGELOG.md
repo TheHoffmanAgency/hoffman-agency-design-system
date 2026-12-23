@@ -21,6 +21,58 @@ Everything that's changed in the Hoffman design system, newest first.
 > If one rule landed in several files, list every file. Versioning rules:
 > `CONTRIBUTING.md` → Versioning.
 
+## 2026-12-23 — Components work by keyboard and on phones, and the rules agree with each other (v3.1.3 → v3.2.0)
+
+Takeo Apitzsch asked for a review of the design system, then: "Yes fix it and push to main." The review found components that broke under real use, seven annotation marks that could not be recoloured, and rules that gave two answers to one question.
+
+### App components — `ui_kits/app/AppUI.jsx`, `ui_kits/app/COMPONENTS.md`, `ui_kits/app/index.html`
+- Fields: every field has its own id, so repeated or non-Latin labels no longer share one. Errors mark the field invalid and are announced. Empty-string options in `SelectField` and `RadioGroup` work. Inputs no longer overflow their column.
+- `Modal` and `Drawer`: typing in a field no longer moves focus on every keystroke; a tall one scrolls inside itself; focus is trapped, and returns to the button that opened it. With one open over the other, Tab and Escape belong to the top one.
+- `Menu`, `MobileMenu` and `Popover` close on Escape, on an outside press and when focus leaves, and stay whole inside the window, including from inside a scrolling `Modal` or `Drawer`. The two menus take arrow keys. `Tooltip` closes on Escape and is linked to its trigger.
+- `Tabs`: arrow keys, Home and End; new `id` and `label` props tie each tab to its panel. The active tab is marked in navy with a lime edge, not lime alone (1.3:1 on paper).
+- `SliderField` and `RadioGroup` work uncontrolled (`defaultValue`). `ProgressBar` takes `aria-label`, and its fill is navy, not lime on grey. `AppButton` takes `className`.
+- Helper text, prefixes and divider labels moved from `--fg-3` to `--fg-2` for contrast. Control borders moved to navy-400 (3:1).
+
+### Website components — `ui_kits/website/*.jsx`, `ui_kits/website/README.md`, `ui_kits/website/index.html`
+- `Services`, `CTABand`, `Footer`, `PaletteStrip` and `StatsStrip` reflow on tablets and phones: no sideways scroll from 320px up.
+- `PaletteStrip` draws its 30/30/10/10/10/10 split to scale, on desktop and in the phone column. Between about 900 and 1200px the Lavender label needs a little more than its 10%.
+- `Button` passes extra props through. `Nav` works without `onNavigate`. Tags in `CaseStudyGrid` wrap and pass contrast.
+- `StorylineDivider` (still deprecated) draws the navy-and-lime mark; the old dark version was navy on navy.
+
+### Stylesheet — `colors_and_type.css`
+- Hover and press states from `README.md` are now real, as `.tha-btn` classes. Link hover keeps purple text and turns the underline lavender: lavender text is under 3.1:1 on every light ground.
+- One focus ring for every control, navy by default; a dark section sets `--focus-ring` to lime. `border-box` sizing and reduced motion now ship too. All three apply only inside `body.tha` or `.tha-scope`.
+- `.tha-theme-white`: `--border-2` and `--border-3` swap values, so the frame is again stronger than the inner hairline (stone-300 and stone-200).
+- `.tha-chip` works on its own as the ghost chip.
+- The base type rules in `.tha-scope` (`h1`–`h4`, `p`, `a`, `em`, `code`, `blockquote`) no longer outrank a class, so `.tha-display-1` on an `h1`, or your own class, now applies.
+
+### The component bundle can be rebuilt — `tools/sync_bundle.js`, `_ds_bundle.js`, `CONTRIBUTING.md`, `HANDOVER.md`, `AGENTS.md`, `README.md`
+- New: `node tools/sync_bundle.js` compiles `ui_kits/**/*.jsx` with the Babel already in `vendor/` and replaces that part of `_ds_bundle.js`. `--check` reports drift and changes nothing.
+- `_ds_bundle.js` was rebuilt with it: a mechanical sync from source. Everything before the components is untouched, and the `sourceHashes` in its header still describe the last compiler run.
+
+### Generated manifest — `_ds_manifest.json`
+- Mechanical sync of three stale token values from `colors_and_type.css`: `--tha-lime-600` (`#A7BC00` → `#687600`) and the two white-theme borders.
+
+### Annotation marks — `assets/annotations/`
+- `accent-01`, `accent-09`, `accent-10`, `accent-11`, `arrow-10`, `arrow-11` and `circle-13` had fixed stroke colours. All 76 marks now take `currentColor`, as `README.md` says. The copies inside `Hoffman Brand Tour.html` match.
+
+### The PowerPoint template — `tools/build_powerpoint_template.py`, `templates/powerpoint/Hoffman.potx`, `Hoffman-layouts.jpg`
+- "Complexity in. Clarity out." → "Complexity out. Clarity in." on both cover examples; template rebuilt.
+- `L08 Statement + image · paper` sets its title at 62pt, like the other two L08 layouts (was 50pt). The three changed thumbnails are replaced on the contact sheet. Nothing else moved.
+
+### Rules that disagreed — `README.md`, `DESIGN.md`, `AGENTS.md`, `LAYOUTS.md`, `CHECKLIST.md`, `PROMPTS.md`, `SKILL.md`, `ANTI_PATTERNS.md`, `docs/portable-brand-brief-social.md`, `assets/asset-manifest.json`, `preview/brand-storyline.html`, `preview/components-chips.html`, `preview/components-forms.html`, `slides/Hoffman Brand Guidelines.html`, `slides/Hoffman Brand Guidelines-print.html`, `templates/deck/Deck.dc.html`, `templates/brand-tour/BrandTour.dc.html`, `Hoffman Brand Tour.html`, `templates/powerpoint/layout-manifest.json`, `assets/readme/hero.svg`, `index.html`, `CLAUDE.md`
+- Lavender is a surface for navy type (4.58:1); white on it is large and bold only (3.07:1). `LAYOUTS.md` had it as a dark surface.
+- The boxed Storyline is a navy square with a lime line, and `storyline-navy-white.svg` has a see-through line, not a white box. Six files said otherwise.
+- Logo minimum: 24px and 32px **tall**. The manifest said wide. Its clear space is now the cap height of the "H" it already named (0.385 of the height, measured; was 0.25).
+- Series marker: JetBrains Mono, `Name · n/N`, as `AGENTS.md` Section 20. The checklist asked for a bare 48pt Poppins number.
+- L08 is set at the statement size, 120–132px (was 72–100px), in the rule, the deck template and the PowerPoint template. Image overlays are 75% whenever small or lime type sits on them, and the L27 and L48 slides, the guidelines decks and the Brand Tour now follow that. One mark per social tile (was "1–2" in one place).
+- Captions are Poppins 500, matching `--caption`; `README.md` had them in mono. `display-1` weight, line height and tracking, mono weight and the pill radius in `DESIGN.md` match the stylesheet.
+- Layout count is 56 everywhere (was 48 or 54 in eleven places, three of them in the README banner).
+- Focus on a field is the 2px ring in `DESIGN.md` (it described a 1.5px border), the forms preview and the Brand Tour, where the email field showed none.
+- `README.md` gains a Focus states section.
+
+Minor: a new tool, new props and new states. No token or component was removed. Expect small visual changes: white-theme borders, link and button hover, the focus ring, control borders, helper text, the active tab, the `ProgressBar` fill and the overlays on L27 and L48.
+
 ## 2026-12-06 — Documentation housekeeping (v3.1.0 → v3.1.3)
 
 Documentation wording only. No change to tokens, layouts, templates, tools or rules.

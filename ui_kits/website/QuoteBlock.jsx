@@ -3,7 +3,7 @@ import { Eyebrow } from './Eyebrow.jsx';
 // Teal-background quote band. Gives teal its 10% share.
 export function QuoteBlock() {
   return (
-    <section style={{ background: 'var(--tha-teal)', padding: '120px 48px' }}>
+    <section className="tha-section" style={{ background: 'var(--tha-teal)' }}>
       <div style={{ maxWidth: 1040, margin: '0 auto' }}>
         <Eyebrow color="var(--tha-aqua)">Client · VP Communications, Fortune 500 tech</Eyebrow>
         <blockquote style={{
@@ -27,9 +27,9 @@ export function QuoteBlock() {
 }
 
 export function StorylineDivider({ variant = 'light' }) {
-  const src = variant === 'dark'
-    ? '../../assets/storyline-navy-white.svg'
-    : '../../assets/storyline-navy-lime.svg';
+  /* one file serves both: on navy its box merges with the ground and the lime line carries it.
+     storyline-navy-white.svg has no white in it, so on navy it disappeared. */
+  const src = '../../assets/storyline-navy-lime.svg';
   const bg = variant === 'dark' ? 'var(--tha-navy)' : 'var(--bg-1)';
   return (
     <div style={{ background: bg, padding: '40px 0', display: 'flex', justifyContent: 'center' }}>

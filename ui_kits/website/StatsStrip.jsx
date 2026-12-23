@@ -10,7 +10,6 @@ export function StatsStrip() {
       <div className="tha-statsstrip" style={{ maxWidth: 1240, margin: '0 auto' }}>
         {stats.map((s) => (
           <div key={s.unit} className="tha-statsstrip__item" style={{
-            padding: '0 28px',
             display: 'flex', flexDirection: 'column', gap: 12,
           }}>
             <div style={{
@@ -24,7 +23,7 @@ export function StatsStrip() {
               }}>{s.num}</span>
               <span style={{
                 font: '500 14px/1 var(--font-mono)',
-                color: s.color,
+                color: 'var(--fg-2)',  /* the accent stays on the rule above: as text on paper it is 1.1 to 2.9:1 */
                 textTransform: 'uppercase', letterSpacing: '.1em',
               }}>{s.unit}</span>
             </div>

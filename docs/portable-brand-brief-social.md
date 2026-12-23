@@ -60,7 +60,7 @@ Combination rules: one dominant surface color per tile, plus at most one accent 
 - Emphasis: Libre Baskerville, ITALIC ONLY. Never upright. Exactly one word or short phrase per headline renders in Baskerville italic, usually in the accent color. Choose the word with the most meaning or sound: trust, influence, clarity, judgment, attention, people.
 - Small labels ("eyebrows"): Poppins Bold, small, UPPERCASE, letter-spacing about +14%, often with a small lime dot before them.
 - Numbers/stats/metadata: JetBrains Mono (or any clean monospace).
-- Scale on a 2160×2160 tile: hero headline 140–260px; supporting line 48–64px; eyebrow 36–44px. One hero idea per tile — if everything is big, nothing is.
+- Scale on a 2160×2160 tile: hero headline 140–260px; supporting line 48–64px; eyebrow and series marker 44–48px. One hero idea per tile — if everything is big, nothing is.
 
 Signature voice-as-type moves (use one per carousel, not per tile):
 - Stretched letters on cover tiles: "hellllllo 2026", "gooooodbye noise". Casual confidence. Never in body copy.
@@ -76,27 +76,27 @@ Brand-true sample lines: "Complexity out. Clarity in." · "Less noise. Sharper s
 ## 7 · Signature graphics
 THE STORYLINE SQUIGGLE — the brand's only "wavy" element. A single hand-drawn waveform line that rises left-to-right with small bumps building to one tall peak near the right, then dropping off. It is a story arc, not a chart. Two legal uses:
 1. On dark/colored surfaces (navy, purple, teal): draw the line in Lime #D2EB00, thick stroke, as a BACKGROUND layer behind the type, scaled to full tile height and anchored flush to the top, right and bottom edges. Content sits on top of it.
-2. On light surfaces: a small square lime badge in a corner containing the squiggle in navy — like a logo mark.
+2. On light surfaces: a small square navy badge in a corner with the squiggle in lime — like a logo mark.
 Never: recolor the line away from lime, put it on a lime background, use it as a divider, tile it, rotate it, or float it small in the middle of the canvas.
 
-HAND-DRAWN ANNOTATIONS — marker-pen marks drawn over/under the type, slightly imperfect, 3–6px stroke, round caps: single/double underlines, loose ellipses circling a word, curved arrows, ticks, cross-outs, small scribble accents, and a marker HIGHLIGHT (solid color bar painted behind a word, e.g. lime behind navy text). Pick the mark color for maximum contrast against both the background and the word it touches. Max 1–2 marks per tile.
+HAND-DRAWN ANNOTATIONS — marker-pen marks drawn over/under the type, slightly imperfect, 3–6px stroke, round caps: single/double underlines, loose ellipses circling a word, curved arrows, ticks, cross-outs, small scribble accents, and a marker HIGHLIGHT (solid color bar painted behind a word, e.g. lime behind navy text). Pick the mark color for maximum contrast against both the background and the word it touches. Max 1 mark per tile.
 
 NO other decorative linework: no extra wavy lines, no squiggly arrows beyond the annotation set, no geometric pattern fills.
 
 ## 8 · Composition for social formats
-- Square tile 2160×2160 (LinkedIn/IG): full-bleed color surface; asymmetric layout — type biased to the left or top ~60–70%, deliberate negative space in the rest. Carousel series number small in the top-left in mono or Poppins Bold.
+- Square tile 2160×2160 (LinkedIn/IG): full-bleed color surface; asymmetric layout — type biased to the left or top ~60–70%, deliberate negative space in the rest. Series marker small in the top-left in JetBrains Mono: "Name · n/N".
 - Story 1080×1920: same rules, hero statement in the vertical center third, eyebrow top-left, CTA near bottom.
 - Carousel logic: rotate surfaces tile-to-tile (e.g. navy → lavender → teal → lime → purple), keep the type system identical so the set reads as one voice. Cover and closing tiles may carry the squiggle and the logo; middle tiles carry NO logo.
 - Logo (when used): the wordmark "Hoffman Agency" — white version on navy/purple/teal/lavender, navy version on lime/cyan, the two-colour (navy + lime) version on paper/white. Bottom-left, small. Never stretched, never recolored beyond these.
 
 ## 9 · Photography (when a tile uses an image)
-Unposed, documentary, natural light, business-casual people in saturated colours, bright high-key with a clean neutral white balance, eye-level. Never staged stock poses, or a dark or amber grade. If type sits on a photo, flood it with a 60–75% Deep Navy overlay first — type never sits on a raw image. Black-and-white is allowed for portrait gravitas only.
+Unposed, documentary, natural light, business-casual people in saturated colours, bright high-key with a clean neutral white balance, eye-level. Never staged stock poses, or a dark or amber grade. If type sits on a photo, flood it with a 60–75% Deep Navy overlay first (75% whenever small or lime type sits on it) — type never sits on a raw image. Black-and-white is allowed for portrait gravitas only.
 
 ## 10 · Hard bans (repeat in every generation)
 NO mastheads, header or footer bands, divider rules or issue numbers repeated on every tile. NO torn paper, clippings or grain textures. NO text the brief didn't supply. NO gradients. NO drop shadows or glows. NO rounded cards. NO frosted glass. NO 3D chrome or meshes. NO decorative icons. NO wavy lines except the one Storyline squiggle. NO lime or cyan text on white. NO white text on cyan or lime. NO more than 1 annotation mark. NO logo on mid-carousel tiles. NO all-caps paragraphs. NO stock-photo clichés.
 
 ## 11 · Quick-start recipes
-A) Statement tile: Full-bleed Deep Navy #182D43. Eyebrow top-left: small lime dot + "POINT OF VIEW" in white Poppins Bold, uppercase, wide tracking. Center-left hero: "Trust matters more than *attention*." — Poppins ExtraBold white ~200px, the word "attention" in Libre Baskerville italic in Lime #D2EB00, with a hand-drawn white underline beneath it (the mark takes a different colour from the lime word). Bottom-right: tile number "03" in mono, white at 85% (not a second accent colour; 70% fails contrast on teal). Big margins, square corners, flat color.
+A) Statement tile: Full-bleed Deep Navy #182D43. Series marker top-left: small lime dot + "Point of view · 3/5" in JetBrains Mono, white at 85% (not a second accent colour; 70% fails contrast on teal). Center-left hero: "Trust matters more than *attention*." — Poppins ExtraBold white ~200px, the word "attention" in Libre Baskerville italic in Lime #D2EB00, with a hand-drawn white underline beneath it (the mark takes a different colour from the lime word). Big margins, square corners, flat color.
 B) Stat tile: Full-bleed Cyan #86FFF1. Giant navy number "2.3×" in Poppins ExtraBold ~400px, top-left. Below: "tier-1 pickup, same budget" in navy, with "same budget" circled in a loose hand-drawn Teal #145F7B ellipse. No logo. (6 words, 1 mark, 3 elements.)
 C) Cover tile: Full-bleed Purple #6103B9. The lime Storyline squiggle as a background layer flush to top/right/bottom edges. Headline "hellllllo, *Techfluence*." in white Poppins ExtraBold, "Techfluence" in Baskerville italic in Cyan #86FFF1. Small white Hoffman wordmark bottom-left.
 

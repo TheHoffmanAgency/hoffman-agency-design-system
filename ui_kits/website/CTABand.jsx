@@ -4,13 +4,13 @@ import { Em } from './Em.jsx';
 
 export function CTABand() {
   return (
-    <section style={{
+    <section className="tha-ctaband" style={{
+      '--focus-ring': 'var(--tha-lime)',
       background: 'var(--tha-purple)',
       color: 'var(--fg-on-dark)',
-      padding: '100px 48px',
       position: 'relative', overflow: 'hidden',
     }}>
-      <div style={{ maxWidth: 1240, margin: '0 auto', display: 'grid', gridTemplateColumns: '1.3fr 1fr', gap: 64, alignItems: 'center' }}>
+      <div className="tha-ctaband__grid" style={{ maxWidth: 1240, margin: '0 auto', alignItems: 'center' }}>
         <div>
           <Eyebrow color="var(--tha-aqua)">For companies with something to prove</Eyebrow>
           <h2 style={{

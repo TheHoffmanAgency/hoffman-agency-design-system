@@ -22,8 +22,8 @@ catalog.
 compiler-generated, and so is every `templates/*/support.js` (from a
 `dc-runtime` that is not in this repository). **After the November 2026
 handover the compiler is gone with the author's Claude Design account**, so
-treat all of them as frozen artifacts: no regenerator exists here, and oxlint
-is neither installed nor required. Their sources (`ui_kits/**/*.jsx`,
+treat all of them as frozen artifacts, with one exception below; oxlint is
+neither installed nor required. Their sources (`ui_kits/**/*.jsx`,
 `colors_and_type.css`, the `@dsCard`/`@template` comments) are in the repo for
 whoever writes a builder later.
 
@@ -31,13 +31,25 @@ If the compiler is not available and the current export must be repaired, keep
 the generated-file change mechanical: update only stale paths or metadata that
 can be derived from source files.
 
+**The components in `_ds_bundle.js` can be rebuilt.** After any change to
+`ui_kits/**/*.jsx`, run this and commit the result with the change:
+
+```bash
+node tools/sync_bundle.js
+```
+
+It compiles the JSX with the Babel in `vendor/` and replaces only that part of
+the bundle. `node tools/sync_bundle.js --check` changes nothing and fails if the
+bundle has fallen behind its sources.
+
 ## Validate
 
 The repo has no compiler or validator of its own (the Node tooling was removed
 in v2.3.2; the Claude Design compiler left with the author). What you can run,
 with nothing installed: open the changed template or page in a browser and look;
-`tools/title_check.js` for headings; `tools/tile_count.js` for tiles; then the
-`CHECKLIST.md` gate on anything visual you changed. Keep the layout counts in
+`tools/title_check.js` for headings; `tools/tile_count.js` for tiles. If you
+touched a component, also run `node tools/sync_bundle.js --check` (needs Node, no
+packages). Then the `CHECKLIST.md` gate on anything visual you changed. Keep the layout counts in
 `AGENTS.md`, `README.md`, `SKILL.md`, `POWERPOINT.md` and
 `templates/powerpoint/layout-manifest.json` in step by hand.
 

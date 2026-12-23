@@ -3004,17 +3004,23 @@ try { (() => {
 
 // ui_kits/website/Button.jsx
 try { (() => {
+function _extends() { return _extends = Object.assign ? Object.assign.bind() : function (n) { for (var e = 1; e < arguments.length; e++) { var t = arguments[e]; for (var r in t) ({}).hasOwnProperty.call(t, r) && (n[r] = t[r]); } return n; }, _extends.apply(null, arguments); }
 function Button({
   variant = 'primary',
   children,
   onClick,
   size = 'md',
-  style
+  className,
+  style,
+  ...props
 }) {
   const base = {
     font: '600 15px/1 var(--font-sans)',
-    padding: size === 'lg' ? '18px 28px' : size === 'sm' ? '10px 16px' : '14px 22px',
+    padding: size === 'lg' ? '18px 28px' : size === 'sm' ? '10px 18px' : '14px 22px',
     fontSize: size === 'lg' ? 17 : size === 'sm' ? 13 : 15,
+    minHeight: size === 'lg' ? 53 : size === 'sm' ? 44 : 46,
+    /* WCAG 2.5.5 44x44 touch target floor */
+    boxSizing: 'border-box',
     border: 0,
     cursor: 'pointer',
     display: 'inline-flex',
@@ -3022,36 +3028,39 @@ function Button({
     gap: 10,
     borderRadius: 0,
     letterSpacing: '-.005em',
-    transition: 'background var(--dur-fast) var(--ease-out), color var(--dur-fast)'
+    transition: 'background var(--dur-fast) var(--ease-out), color var(--dur-fast), box-shadow var(--dur-fast) var(--ease-out)'
   };
+  /* --btn-bg is set by the hover and press rules in colors_and_type.css */
   const variants = {
     primary: {
-      background: 'var(--tha-navy)',
+      background: 'var(--btn-bg, var(--tha-navy))',
       color: 'var(--tha-lime)'
     },
     lime: {
-      background: 'var(--tha-lime)',
+      background: 'var(--btn-bg, var(--tha-lime))',
       color: 'var(--tha-navy)'
     },
     ghost: {
-      background: 'transparent',
+      background: 'var(--btn-bg, transparent)',
       color: 'var(--tha-navy)',
       border: '1.5px solid var(--tha-navy)'
     },
     ghostLight: {
-      background: 'transparent',
+      background: 'var(--btn-bg, transparent)',
       color: 'var(--tha-paper)',
       border: '1.5px solid var(--tha-paper)'
     }
   };
-  return /*#__PURE__*/React.createElement("button", {
+  return /*#__PURE__*/React.createElement("button", _extends({
+    type: "button",
     onClick: onClick,
+    className: ['tha-btn', `tha-btn--${variant}`, className].filter(Boolean).join(' '),
     style: {
       ...base,
       ...variants[variant],
       ...style
     }
-  }, children);
+  }, props), children);
 }
 Object.assign(__ds_scope, { Button });
 })(); } catch (e) { __ds_ns.__errors.push({ path: "ui_kits/website/Button.jsx", error: String((e && e.message) || e) }); }
@@ -3073,6 +3082,7 @@ function Circle({
   }, children, /*#__PURE__*/React.createElement("svg", {
     viewBox: "0 0 200 60",
     preserveAspectRatio: "none",
+    "aria-hidden": "true",
     style: {
       position: 'absolute',
       inset: '-14% -4%',
@@ -3138,20 +3148,19 @@ Object.assign(__ds_scope, { Eyebrow });
 try { (() => {
 function CTABand() {
   return /*#__PURE__*/React.createElement("section", {
+    className: "tha-ctaband",
     style: {
+      '--focus-ring': 'var(--tha-lime)',
       background: 'var(--tha-purple)',
       color: 'var(--fg-on-dark)',
-      padding: '100px 48px',
       position: 'relative',
       overflow: 'hidden'
     }
   }, /*#__PURE__*/React.createElement("div", {
+    className: "tha-ctaband__grid",
     style: {
       maxWidth: 1240,
       margin: '0 auto',
-      display: 'grid',
-      gridTemplateColumns: '1.3fr 1fr',
-      gap: 64,
       alignItems: 'center'
     }
   }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement(__ds_scope.Eyebrow, {
@@ -3191,7 +3200,8 @@ Object.assign(__ds_scope, { CTABand });
 
 // ui_kits/website/CaseStudyGrid.jsx
 try { (() => {
-// Case-study grid — each card gets a secondary-color tag + rule.
+// Case-study grid — each card gets a secondary-color rule, image wash and dot.
+// The accent colours shapes only: as tag text on navy, purple is 1.5:1 and teal 2.0:1.
 function CaseStudyGrid() {
   const cases = [{
     client: 'Enterprise AI startup',
@@ -3223,9 +3233,9 @@ function CaseStudyGrid() {
     img: '../../assets/photography/product-in-context.jpg'
   }];
   return /*#__PURE__*/React.createElement("section", {
+    className: "tha-section",
     style: {
-      background: 'var(--bg-1)',
-      padding: '120px 48px'
+      background: 'var(--bg-1)'
     }
   }, /*#__PURE__*/React.createElement("div", {
     style: {
@@ -3233,10 +3243,10 @@ function CaseStudyGrid() {
       margin: '0 auto'
     }
   }, /*#__PURE__*/React.createElement("div", {
+    className: "tha-casegrid__head",
     style: {
       display: 'flex',
       justifyContent: 'space-between',
-      alignItems: 'flex-end',
       marginBottom: 64
     }
   }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement(__ds_scope.Eyebrow, null, "Selected work"), /*#__PURE__*/React.createElement("h2", {
@@ -3253,9 +3263,9 @@ function CaseStudyGrid() {
   }, "moved"), " something.")), /*#__PURE__*/React.createElement(__ds_scope.Button, {
     variant: "ghost"
   }, "All case studies \u2192")), /*#__PURE__*/React.createElement("div", {
+    className: "tha-casegrid",
     style: {
       display: 'grid',
-      gridTemplateColumns: 'repeat(2, 1fr)',
       gap: 48
     }
   }, cases.map(c => /*#__PURE__*/React.createElement("a", {
@@ -3273,6 +3283,8 @@ function CaseStudyGrid() {
       display: 'flex',
       justifyContent: 'space-between',
       alignItems: 'baseline',
+      flexWrap: 'wrap',
+      gap: '8px 16px',
       marginBottom: 16
     }
   }, /*#__PURE__*/React.createElement("span", {
@@ -3280,7 +3292,7 @@ function CaseStudyGrid() {
       font: '700 11px/1 var(--font-sans)',
       letterSpacing: '.14em',
       textTransform: 'uppercase',
-      color: c.accent,
+      color: 'var(--fg-on-dark)',
       padding: '6px 10px',
       background: 'var(--tha-navy)'
     }
@@ -3328,6 +3340,7 @@ function CaseStudyGrid() {
       color: 'var(--fg-2)'
     }
   }, /*#__PURE__*/React.createElement("span", {
+    "aria-hidden": "true",
     style: {
       color: c.accent
     }
@@ -3346,10 +3359,11 @@ function Footer() {
     Offices: ['San Jose', 'London', 'Singapore', 'Taipei', 'Tokyo', 'Beijing']
   };
   return /*#__PURE__*/React.createElement("footer", {
+    className: "tha-footer",
     style: {
+      '--focus-ring': 'var(--tha-lime)',
       background: 'var(--tha-navy-900)',
-      color: 'var(--fg-on-dark)',
-      padding: '100px 48px 40px'
+      color: 'var(--fg-on-dark)'
     }
   }, /*#__PURE__*/React.createElement("div", {
     style: {
@@ -3357,13 +3371,10 @@ function Footer() {
       margin: '0 auto'
     }
   }, /*#__PURE__*/React.createElement("div", {
-    style: {
-      display: 'grid',
-      gridTemplateColumns: '1.4fr repeat(4, 1fr)',
-      gap: 48,
-      marginBottom: 100
-    }
-  }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("img", {
+    className: "tha-footer__grid"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "tha-footer__brand"
+  }, /*#__PURE__*/React.createElement("img", {
     src: "../../assets/logo-horizontal-white-lime.svg",
     alt: "The Hoffman Agency",
     style: {
@@ -3419,8 +3430,10 @@ function Footer() {
       borderTop: '1px solid rgba(255,255,255,.1)',
       paddingTop: 28,
       display: 'flex',
+      flexWrap: 'wrap',
       justifyContent: 'space-between',
       alignItems: 'center',
+      gap: '16px 24px',
       font: '400 13px/1 var(--font-sans)',
       color: 'var(--tha-navy-300)'
     }
@@ -3456,20 +3469,18 @@ Object.assign(__ds_scope, { Footer });
 try { (() => {
 function Hero() {
   return /*#__PURE__*/React.createElement("section", {
+    className: "tha-hero",
     style: {
       background: 'var(--bg-1)',
-      padding: '120px 48px 100px',
       position: 'relative',
       overflow: 'hidden'
     }
   }, /*#__PURE__*/React.createElement("div", {
+    className: "tha-hero__grid",
     style: {
       maxWidth: 1240,
       margin: '0 auto',
       position: 'relative',
-      display: 'grid',
-      gridTemplateColumns: 'minmax(0, 1.45fr) minmax(0, 1fr)',
-      gap: 56,
       alignItems: 'center'
     }
   }, /*#__PURE__*/React.createElement("div", {
@@ -3492,16 +3503,16 @@ function Hero() {
       verticalAlign: 'middle'
     }
   }), "Integrated communications for tech"), /*#__PURE__*/React.createElement("h1", {
+    className: "tha-hero__title",
     style: {
       font: '800 clamp(44px, 5.6vw, 84px)/1.02 var(--font-sans)',
       letterSpacing: '-.03em',
       color: 'var(--tha-navy)',
-      margin: 0,
-      whiteSpace: 'nowrap'
+      margin: 0
     }
-  }, "Complexity in.", /*#__PURE__*/React.createElement("br", null), /*#__PURE__*/React.createElement(__ds_scope.Em, {
+  }, "Complexity out.", /*#__PURE__*/React.createElement("br", null), /*#__PURE__*/React.createElement(__ds_scope.Em, {
     color: "var(--tha-purple)"
-  }, "Clarity"), " out."), /*#__PURE__*/React.createElement("p", {
+  }, "Clarity"), " in."), /*#__PURE__*/React.createElement("p", {
     style: {
       font: '400 20px/1.5 var(--font-sans)',
       color: 'var(--fg-2)',
@@ -3559,7 +3570,12 @@ function Nav({
 }) {
   const [open, setOpen] = useNavState(false);
   const links = ['Work', 'Services', 'Thinking', 'About', 'Careers'];
+  const go = dest => {
+    if (onNavigate) onNavigate(dest);
+    setOpen(false);
+  };
   return /*#__PURE__*/React.createElement("nav", {
+    className: "tha-nav",
     style: {
       display: 'flex',
       alignItems: 'center',
@@ -3575,7 +3591,7 @@ function Nav({
     href: "#",
     onClick: e => {
       e.preventDefault();
-      onNavigate('home');
+      go('home');
     },
     style: {
       display: 'flex',
@@ -3589,31 +3605,59 @@ function Nav({
       height: 38,
       display: 'block'
     }
-  })), /*#__PURE__*/React.createElement("div", {
+  })), /*#__PURE__*/React.createElement("button", {
+    type: "button",
+    className: "tha-nav__toggle",
+    "aria-expanded": open,
+    "aria-controls": "tha-nav-links",
+    "aria-label": open ? 'Close menu' : 'Open menu',
+    onClick: () => setOpen(o => !o),
     style: {
-      display: 'flex',
+      background: 'none',
+      border: '1px solid var(--tha-navy-400)',
+      borderRadius: 6,
+      width: 44,
+      height: 44,
+      cursor: 'pointer',
+      color: 'var(--tha-navy)'
+    }
+  }, /*#__PURE__*/React.createElement("span", {
+    "aria-hidden": "true",
+    style: {
+      font: '400 20px/1 var(--font-sans)'
+    }
+  }, open ? '✕' : '☰')), /*#__PURE__*/React.createElement("div", {
+    id: "tha-nav-links",
+    className: `tha-nav__links${open ? ' is-open' : ''}`,
+    style: {
       gap: 40,
       alignItems: 'center'
     }
-  }, links.map(l => /*#__PURE__*/React.createElement("a", {
+  }, links.map(l => /*#__PURE__*/React.createElement("button", {
     key: l,
-    href: "#",
-    onClick: e => {
-      e.preventDefault();
-      onNavigate(l.toLowerCase());
-    },
+    type: "button",
+    onClick: () => go(l.toLowerCase()),
+    "aria-current": active === l.toLowerCase() ? 'page' : undefined,
     style: {
+      display: 'inline-flex',
+      alignItems: 'flex-end',
+      minHeight: 44,
+      /* 44px hit area; text stays bottom-aligned so the underline sits snug beneath it */
+      background: 'none',
+      border: 0,
+      cursor: 'pointer',
       font: '500 14px/1 var(--font-sans)',
       color: active === l.toLowerCase() ? 'var(--tha-navy)' : 'var(--fg-2)',
-      textDecoration: 'none',
       letterSpacing: '-.005em',
-      paddingBottom: 6,
-      borderBottom: active === l.toLowerCase() ? '2px solid var(--tha-lime)' : '2px solid transparent'
+      padding: '0 6px 6px',
+      /* the lime rule alone is 1.3:1 on paper; the navy edge under it carries the state */
+      borderBottom: active === l.toLowerCase() ? '2px solid var(--tha-navy)' : '2px solid transparent',
+      boxShadow: active === l.toLowerCase() ? 'inset 0 -3px 0 var(--tha-lime)' : 'none'
     }
   }, l)), /*#__PURE__*/React.createElement(__ds_scope.Button, {
     variant: "primary",
     size: "sm",
-    onClick: () => onNavigate('contact')
+    onClick: () => go('contact')
   }, "Start a conversation ", /*#__PURE__*/React.createElement("span", {
     style: {
       fontSize: 16
@@ -3658,27 +3702,23 @@ function PaletteStrip() {
     fg: 'var(--tha-aqua)'
   }];
   return /*#__PURE__*/React.createElement("div", {
-    style: {
-      display: 'flex',
-      height: 72
-    }
+    className: "tha-palettestrip"
   }, stops.map(s => /*#__PURE__*/React.createElement("div", {
     key: s.label,
     style: {
-      flex: `${s.w} 1 0`,
+      flex: `${s.w} ${s.w} ${s.w}%`,
       background: s.bg,
       color: s.fg,
       display: 'flex',
       alignItems: 'center',
       justifyContent: 'space-between',
-      padding: '0 22px',
+      padding: '0 12px',
       font: '700 12px/1 var(--font-sans)',
       letterSpacing: '.14em',
       textTransform: 'uppercase'
     }
   }, /*#__PURE__*/React.createElement("span", null, s.label), /*#__PURE__*/React.createElement("span", {
     style: {
-      opacity: .7,
       font: '500 11px/1 var(--font-mono)',
       letterSpacing: '.06em'
     }
@@ -3692,9 +3732,9 @@ try { (() => {
 // Teal-background quote band. Gives teal its 10% share.
 function QuoteBlock() {
   return /*#__PURE__*/React.createElement("section", {
+    className: "tha-section",
     style: {
-      background: 'var(--tha-teal)',
-      padding: '120px 48px'
+      background: 'var(--tha-teal)'
     }
   }, /*#__PURE__*/React.createElement("div", {
     style: {
@@ -3740,7 +3780,9 @@ function QuoteBlock() {
 function StorylineDivider({
   variant = 'light'
 }) {
-  const src = variant === 'dark' ? '../../assets/storyline-navy-white.svg' : '../../assets/storyline-navy-lime.svg';
+  /* one file serves both: on navy its box merges with the ground and the lime line carries it.
+     storyline-navy-white.svg has no white in it, so on navy it disappeared. */
+  const src = '../../assets/storyline-navy-lime.svg';
   const bg = variant === 'dark' ? 'var(--tha-navy)' : 'var(--bg-1)';
   return /*#__PURE__*/React.createElement("div", {
     style: {
@@ -3777,13 +3819,15 @@ function Scribble({
   }, children, /*#__PURE__*/React.createElement("svg", {
     viewBox: "0 0 200 30",
     preserveAspectRatio: "none",
+    "aria-hidden": "true",
     style: {
       position: 'absolute',
       left: '-2%',
       bottom: '-0.15em',
       width: '104%',
       height: '0.35em',
-      overflow: 'visible'
+      overflow: 'visible',
+      pointerEvents: 'none'
     }
   }, /*#__PURE__*/React.createElement("path", {
     d: "M 4 20 Q 50 4, 100 18 T 196 12",
@@ -3798,7 +3842,8 @@ Object.assign(__ds_scope, { Scribble });
 
 // ui_kits/website/Services.jsx
 try { (() => {
-// Services — each discipline gets a secondary color accent.
+// Services — each discipline gets a secondary color accent, on the dot only: as number
+// text on navy, purple is 1.5:1 and teal 2.0:1.
 // Palette rotates through: lavender, purple, cyan, teal, plus two lime.
 function Services() {
   const services = [{
@@ -3827,10 +3872,10 @@ function Services() {
     accent: 'var(--tha-lime)'
   }];
   return /*#__PURE__*/React.createElement("section", {
+    className: "tha-section",
     style: {
       background: 'var(--tha-navy)',
-      color: 'var(--fg-on-dark)',
-      padding: '120px 48px'
+      color: 'var(--fg-on-dark)'
     }
   }, /*#__PURE__*/React.createElement("div", {
     style: {
@@ -3851,22 +3896,14 @@ function Services() {
   }, "Six disciplines.", /*#__PURE__*/React.createElement("br", null), /*#__PURE__*/React.createElement(__ds_scope.Em, {
     color: "var(--tha-lime)"
   }, "One"), " story."), /*#__PURE__*/React.createElement("div", {
-    style: {
-      display: 'grid',
-      gridTemplateColumns: 'repeat(3, 1fr)',
-      gap: 0,
-      borderTop: '1px solid rgba(255,255,255,.12)'
-    }
+    className: "tha-services__grid"
   }, services.map((s, i) => /*#__PURE__*/React.createElement("div", {
     key: s.name,
+    className: "tha-services__item",
     style: {
-      padding: '36px 32px 44px',
-      borderBottom: '1px solid rgba(255,255,255,.12)',
-      borderRight: (i + 1) % 3 !== 0 ? '1px solid rgba(255,255,255,.12)' : 'none',
       display: 'flex',
       flexDirection: 'column',
       gap: 10,
-      minHeight: 220,
       position: 'relative'
     }
   }, /*#__PURE__*/React.createElement("div", {
@@ -3887,7 +3924,7 @@ function Services() {
   }), /*#__PURE__*/React.createElement("span", {
     style: {
       font: '500 13px/1 var(--font-mono)',
-      color: s.accent
+      color: 'var(--fg-on-dark-2)'
     }
   }, "0", i + 1)), /*#__PURE__*/React.createElement("h3", {
     style: {
@@ -3932,24 +3969,21 @@ function StatsStrip() {
     color: 'var(--tha-teal)'
   }];
   return /*#__PURE__*/React.createElement("section", {
+    className: "tha-statsstrip__section",
     style: {
       background: 'var(--bg-1)',
-      padding: '80px 48px',
       borderTop: '1.5px solid var(--tha-navy)'
     }
   }, /*#__PURE__*/React.createElement("div", {
+    className: "tha-statsstrip",
     style: {
       maxWidth: 1240,
-      margin: '0 auto',
-      display: 'grid',
-      gridTemplateColumns: 'repeat(4, 1fr)',
-      gap: 0
+      margin: '0 auto'
     }
-  }, stats.map((s, i) => /*#__PURE__*/React.createElement("div", {
+  }, stats.map(s => /*#__PURE__*/React.createElement("div", {
     key: s.unit,
+    className: "tha-statsstrip__item",
     style: {
-      padding: '0 28px',
-      borderRight: i < 3 ? '1px solid var(--border-2)' : 'none',
       display: 'flex',
       flexDirection: 'column',
       gap: 12
@@ -3976,7 +4010,8 @@ function StatsStrip() {
   }, s.num), /*#__PURE__*/React.createElement("span", {
     style: {
       font: '500 14px/1 var(--font-mono)',
-      color: s.color,
+      color: 'var(--fg-2)',
+      /* the accent stays on the rule above: as text on paper it is 1.1 to 2.9:1 */
       textTransform: 'uppercase',
       letterSpacing: '.1em'
     }
@@ -3992,51 +4027,155 @@ Object.assign(__ds_scope, { StatsStrip });
 
 // ui_kits/app/AppUI.jsx
 try { (() => {
-const h = React.createElement;
-const Fragment = React.Fragment;
-const mergeStyle = (...styles) => Object.assign({}, ...styles.filter(Boolean));
-const fieldId = (label, id) => id || String(label || 'field').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-const metaText = ({ helper, error }) => !helper && !error ? null : h("div", {
-  style: {
-    font: '400 12px/1.45 var(--font-sans)',
-    color: error ? 'var(--danger)' : 'var(--fg-3)',
-    marginTop: 6
-  }
-}, error || helper);
+function _extends() { return _extends = Object.assign ? Object.assign.bind() : function (n) { for (var e = 1; e < arguments.length; e++) { var t = arguments[e]; for (var r in t) ({}).hasOwnProperty.call(t, r) && (n[r] = t[r]); } return n; }, _extends.apply(null, arguments); }
+const ReactRef = typeof React !== 'undefined' ? React : null;
+function mergeStyle(...styles) {
+  return Object.assign({}, ...styles.filter(Boolean));
+}
+
+/* One id per field. The label's Latin letters keep it readable and useId keeps it unique,
+   so a Japanese label, a repeated label or a JSX label still links to its own control. */
+function useFieldId(label, id) {
+  const unique = ReactRef.useId().replace(/:/g, '');
+  const slug = typeof label === 'string' ? label.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') : '';
+  return id || `${slug || 'field'}-${unique}`;
+}
+
+/* An option is a plain value or { label, value }. An empty string is a real value. */
+function readOption(option) {
+  if (option === null || typeof option !== 'object') return {
+    value: option,
+    label: option
+  };
+  const value = option.value !== undefined ? option.value : option.label;
+  return {
+    value,
+    label: option.label !== undefined ? option.label : value
+  };
+}
+const ERROR_TEXT = '#B83434'; /* darkened from --danger (4.47:1 on sand) to clear 4.5:1 as small text on every light ground */
+
+/* Label, control, message. The message sits outside the label so it does not become part of the
+   control's name; the control points at it, and an error is announced when it appears. */
+function Field({
+  id,
+  label,
+  aside,
+  helper,
+  error,
+  style,
+  children
+}) {
+  return /*#__PURE__*/React.createElement("div", {
+    style: mergeStyle({
+      font: '600 13px/1.25 var(--font-sans)',
+      color: 'var(--fg-1)',
+      minWidth: 0
+    }, style)
+  }, aside ? /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: 'flex',
+      justifyContent: 'space-between',
+      gap: 16
+    }
+  }, /*#__PURE__*/React.createElement("label", {
+    htmlFor: id
+  }, label), aside) : /*#__PURE__*/React.createElement("label", {
+    htmlFor: id,
+    style: {
+      display: 'block'
+    }
+  }, label), children, error || helper ? /*#__PURE__*/React.createElement("div", {
+    key: error ? 'error' : 'helper',
+    id: `${id}-message`,
+    role: error ? 'alert' : undefined,
+    style: {
+      font: '400 12px/1.45 var(--font-sans)',
+      color: error ? ERROR_TEXT : 'var(--fg-2)',
+      marginTop: 6
+    }
+  }, error || helper) : null);
+}
+function fieldAria(id, {
+  helper,
+  error
+}, describedBy) {
+  return {
+    'aria-invalid': error ? true : undefined,
+    'aria-describedby': [describedBy, helper || error ? `${id}-message` : null].filter(Boolean).join(' ') || undefined
+  };
+}
 const controlBase = {
+  boxSizing: 'border-box',
   width: '100%',
   minHeight: 42,
   padding: '10px 12px',
-  border: '1px solid var(--border-2)',
+  border: '1px solid var(--tha-navy-400)',
+  /* --border-2 (1.53:1) fails the 3:1 UI-boundary minimum at rest */
   borderRadius: 'var(--radius-2)',
   background: 'var(--tha-white)',
   color: 'var(--fg-1)',
   font: '400 14px/1.3 var(--font-sans)',
-  outlineColor: 'var(--tha-navy)'
+  outlineColor: 'var(--focus-ring, var(--tha-navy))'
 };
 function AppButton({
   variant = 'primary',
   size = 'md',
   children,
+  className,
   style,
   disabled,
   loading,
   ...props
 }) {
+  /* --btn-bg is set by the hover and press rules in colors_and_type.css */
   const variants = {
-    primary: { background: 'var(--tha-navy)', color: 'var(--tha-lime)', borderColor: 'var(--tha-navy)' },
-    secondary: { background: 'var(--tha-lime)', color: 'var(--tha-navy)', borderColor: 'var(--tha-lime)' },
-    neutral: { background: 'var(--tha-white)', color: 'var(--tha-navy)', borderColor: 'var(--border-2)' },
-    danger: { background: 'var(--danger)', color: 'var(--tha-white)', borderColor: 'var(--danger)' },
-    ghost: { background: 'transparent', color: 'var(--tha-navy)', borderColor: 'var(--tha-navy)' }
+    primary: {
+      background: 'var(--btn-bg, var(--tha-navy))',
+      color: 'var(--tha-lime)',
+      borderColor: 'var(--tha-navy)'
+    },
+    secondary: {
+      background: 'var(--btn-bg, var(--tha-lime))',
+      color: 'var(--tha-navy)',
+      borderColor: 'var(--tha-lime)'
+    },
+    neutral: {
+      background: 'var(--btn-bg, var(--tha-white))',
+      color: 'var(--tha-navy)',
+      borderColor: 'var(--tha-navy-400)'
+    },
+    danger: {
+      background: 'var(--btn-bg, var(--danger))',
+      color: 'var(--tha-white)',
+      borderColor: 'var(--danger)'
+    },
+    ghost: {
+      background: 'var(--btn-bg, transparent)',
+      color: 'var(--tha-navy)',
+      borderColor: 'var(--tha-navy)'
+    }
   };
   const sizes = {
-    sm: { minHeight: 34, padding: '8px 12px', fontSize: 12 },
-    md: { minHeight: 40, padding: '10px 14px', fontSize: 14 },
-    lg: { minHeight: 46, padding: '12px 18px', fontSize: 15 }
+    sm: {
+      minHeight: 34,
+      padding: '8px 12px',
+      fontSize: 12
+    },
+    md: {
+      minHeight: 40,
+      padding: '10px 14px',
+      fontSize: 14
+    },
+    lg: {
+      minHeight: 46,
+      padding: '12px 18px',
+      fontSize: 15
+    }
   };
-  return h("button", {
+  return /*#__PURE__*/React.createElement("button", _extends({
     type: "button",
+    className: ['tha-btn', `tha-btn--${variant}`, className].filter(Boolean).join(' '),
     disabled: disabled || loading,
     "aria-busy": loading || undefined,
     style: mergeStyle({
@@ -4050,10 +4189,9 @@ function AppButton({
       font: '700 14px/1 var(--font-sans)',
       letterSpacing: 'var(--track-normal)',
       opacity: disabled ? .48 : 1,
-      transition: 'background var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out)'
-    }, sizes[size], variants[variant], style),
-    ...props
-  }, loading ? 'Working...' : children);
+      transition: 'background var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out)'
+    }, sizes[size], variants[variant], style)
+  }, props), loading ? 'Working...' : children);
 }
 function TextField({
   label,
@@ -4064,20 +4202,41 @@ function TextField({
   suffix,
   style,
   inputStyle,
+  'aria-describedby': describedBy,
   ...props
 }) {
-  const inputId = fieldId(label, id);
-  return h("label", {
-    style: mergeStyle({ display: 'block', font: '600 13px/1.25 var(--font-sans)', color: 'var(--fg-1)' }, style),
-    htmlFor: inputId
-  }, h("span", null, label), h("span", {
-    style: { display: 'flex', alignItems: 'center', gap: 8, marginTop: 7 }
-  }, prefix ? h("span", { style: { font: '500 13px/1 var(--font-mono)', color: 'var(--fg-3)' } }, prefix) : null, h("input", {
+  const inputId = useFieldId(label, id);
+  const affix = {
+    font: '500 13px/1 var(--font-mono)',
+    color: 'var(--fg-2)'
+  };
+  return /*#__PURE__*/React.createElement(Field, {
     id: inputId,
-    "aria-invalid": !!error,
-    style: mergeStyle(controlBase, error && { borderColor: 'var(--danger)' }, inputStyle),
-    ...props
-  }), suffix ? h("span", { style: { font: '500 13px/1 var(--font-mono)', color: 'var(--fg-3)' } }, suffix) : null), metaText({ helper, error }));
+    label: label,
+    helper: helper,
+    error: error,
+    style: style
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: 'flex',
+      alignItems: 'center',
+      gap: 8,
+      marginTop: 7
+    }
+  }, prefix ? /*#__PURE__*/React.createElement("span", {
+    style: affix
+  }, prefix) : null, /*#__PURE__*/React.createElement("input", _extends({
+    id: inputId
+  }, fieldAria(inputId, {
+    helper,
+    error
+  }, describedBy), {
+    style: mergeStyle(controlBase, error && {
+      borderColor: 'var(--danger)'
+    }, inputStyle)
+  }, props)), suffix ? /*#__PURE__*/React.createElement("span", {
+    style: affix
+  }, suffix) : null));
 }
 function TextareaField({
   label,
@@ -4087,19 +4246,33 @@ function TextareaField({
   style,
   inputStyle,
   rows = 4,
+  'aria-describedby': describedBy,
   ...props
 }) {
-  const inputId = fieldId(label, id);
-  return h("label", {
-    style: mergeStyle({ display: 'block', font: '600 13px/1.25 var(--font-sans)', color: 'var(--fg-1)' }, style),
-    htmlFor: inputId
-  }, h("span", null, label), h("textarea", {
+  const inputId = useFieldId(label, id);
+  return /*#__PURE__*/React.createElement(Field, {
     id: inputId,
-    rows,
-    "aria-invalid": !!error,
-    style: mergeStyle(controlBase, { minHeight: 104, resize: 'vertical', marginTop: 7, lineHeight: 1.45 }, error && { borderColor: 'var(--danger)' }, inputStyle),
-    ...props
-  }), metaText({ helper, error }));
+    label: label,
+    helper: helper,
+    error: error,
+    style: style
+  }, /*#__PURE__*/React.createElement("textarea", _extends({
+    id: inputId,
+    rows: rows
+  }, fieldAria(inputId, {
+    helper,
+    error
+  }, describedBy), {
+    style: mergeStyle(controlBase, {
+      display: 'block',
+      minHeight: 104,
+      resize: 'vertical',
+      marginTop: 7,
+      lineHeight: 1.45
+    }, error && {
+      borderColor: 'var(--danger)'
+    }, inputStyle)
+  }, props)));
 }
 function SelectField({
   label,
@@ -4109,24 +4282,37 @@ function SelectField({
   options = [],
   style,
   inputStyle,
+  'aria-describedby': describedBy,
   ...props
 }) {
-  const inputId = fieldId(label, id);
-  return h("label", {
-    style: mergeStyle({ display: 'block', font: '600 13px/1.25 var(--font-sans)', color: 'var(--fg-1)' }, style),
-    htmlFor: inputId
-  }, h("span", null, label), h("select", {
+  const inputId = useFieldId(label, id);
+  return /*#__PURE__*/React.createElement(Field, {
     id: inputId,
-    "aria-invalid": !!error,
-    style: mergeStyle(controlBase, { marginTop: 7 }, error && { borderColor: 'var(--danger)' }, inputStyle),
-    ...props
-  }, options.map(option => h("option", {
-    key: option.value || option,
-    value: option.value || option
-  }, option.label || option))), metaText({ helper, error }));
+    label: label,
+    helper: helper,
+    error: error,
+    style: style
+  }, /*#__PURE__*/React.createElement("select", _extends({
+    id: inputId
+  }, fieldAria(inputId, {
+    helper,
+    error
+  }, describedBy), {
+    style: mergeStyle(controlBase, {
+      display: 'block',
+      marginTop: 7
+    }, error && {
+      borderColor: 'var(--danger)'
+    }, inputStyle)
+  }, props), options.map(readOption).map(option => /*#__PURE__*/React.createElement("option", {
+    key: String(option.value),
+    value: option.value
+  }, option.label))));
 }
 function DateField(props) {
-  return h(TextField, { type: "date", ...props });
+  return /*#__PURE__*/React.createElement(TextField, _extends({
+    type: "date"
+  }, props));
 }
 function FileField({
   label,
@@ -4135,48 +4321,84 @@ function FileField({
   id,
   style,
   inputStyle,
+  'aria-describedby': describedBy,
   ...props
 }) {
-  const inputId = fieldId(label, id);
-  return h("label", {
-    style: mergeStyle({ display: 'block', font: '600 13px/1.25 var(--font-sans)', color: 'var(--fg-1)' }, style),
-    htmlFor: inputId
-  }, h("span", null, label), h("input", {
+  const inputId = useFieldId(label, id);
+  return /*#__PURE__*/React.createElement(Field, {
     id: inputId,
-    type: "file",
-    "aria-invalid": !!error,
-    style: mergeStyle(controlBase, { marginTop: 7, paddingTop: 9 }, error && { borderColor: 'var(--danger)' }, inputStyle),
-    ...props
-  }), metaText({ helper, error }));
+    label: label,
+    helper: helper,
+    error: error,
+    style: style
+  }, /*#__PURE__*/React.createElement("input", _extends({
+    id: inputId,
+    type: "file"
+  }, fieldAria(inputId, {
+    helper,
+    error
+  }, describedBy), {
+    style: mergeStyle(controlBase, {
+      display: 'block',
+      marginTop: 7,
+      paddingTop: 9
+    }, error && {
+      borderColor: 'var(--danger)'
+    }, inputStyle)
+  }, props)));
 }
 function SliderField({
   label,
   helper,
   error,
-  value = 50,
+  value,
+  defaultValue = 50,
   min = 0,
   max = 100,
   id,
   style,
+  onChange,
+  'aria-describedby': describedBy,
   ...props
 }) {
-  const inputId = fieldId(label, id);
-  return h("label", {
-    style: mergeStyle({ display: 'block', font: '600 13px/1.25 var(--font-sans)', color: 'var(--fg-1)' }, style),
-    htmlFor: inputId
-  }, h("span", {
-    style: { display: 'flex', justifyContent: 'space-between', gap: 16 }
-  }, h("span", null, label), h("span", {
-    style: { font: '500 12px/1 var(--font-mono)', color: 'var(--fg-3)' }
-  }, value)), h("input", {
+  const inputId = useFieldId(label, id);
+  const [local, setLocal] = ReactRef.useState(defaultValue);
+  const current = value !== undefined ? value : local;
+  return /*#__PURE__*/React.createElement(Field, {
+    id: inputId,
+    label: label,
+    aside: /*#__PURE__*/React.createElement("span", {
+      "aria-hidden": "true",
+      style: {
+        font: '500 12px/1 var(--font-mono)',
+        color: 'var(--fg-2)'
+      }
+    }, current),
+    helper: helper,
+    error: error,
+    style: style
+  }, /*#__PURE__*/React.createElement("input", _extends({
     id: inputId,
     type: "range",
-    value,
-    min,
-    max,
-    style: { width: '100%', accentColor: 'var(--tha-navy)', marginTop: 12 },
-    ...props
-  }), metaText({ helper, error }));
+    value: current,
+    min: min,
+    max: max,
+    onChange: event => {
+      setLocal(event.target.value);
+      if (onChange) onChange(event);
+    }
+  }, fieldAria(inputId, {
+    helper,
+    error
+  }, describedBy), {
+    style: {
+      display: 'block',
+      boxSizing: 'border-box',
+      width: '100%',
+      accentColor: 'var(--tha-navy)',
+      margin: '12px 0 0'
+    }
+  }, props)));
 }
 function Checkbox({
   label,
@@ -4184,14 +4406,30 @@ function Checkbox({
   style,
   ...props
 }) {
-  return h("label", {
-    style: mergeStyle({ display: 'flex', gap: 10, alignItems: 'flex-start', font: '500 14px/1.35 var(--font-sans)', color: 'var(--fg-1)', cursor: 'pointer' }, style)
-  }, h("input", {
+  return /*#__PURE__*/React.createElement("label", {
+    style: mergeStyle({
+      display: 'flex',
+      gap: 10,
+      alignItems: 'flex-start',
+      font: '500 14px/1.35 var(--font-sans)',
+      color: 'var(--fg-1)',
+      cursor: 'pointer'
+    }, style)
+  }, /*#__PURE__*/React.createElement("input", _extends({
     type: "checkbox",
-    style: { width: 17, height: 17, accentColor: 'var(--tha-navy)', marginTop: 1 },
-    ...props
-  }), h("span", null, label, helper ? h("span", {
-    style: { display: 'block', marginTop: 3, font: '400 12px/1.4 var(--font-sans)', color: 'var(--fg-3)' }
+    style: {
+      width: 17,
+      height: 17,
+      accentColor: 'var(--tha-navy)',
+      marginTop: 1
+    }
+  }, props)), /*#__PURE__*/React.createElement("span", null, label, helper ? /*#__PURE__*/React.createElement("span", {
+    style: {
+      display: 'block',
+      marginTop: 3,
+      font: '400 12px/1.4 var(--font-sans)',
+      color: 'var(--fg-2)'
+    }
   }, helper) : null));
 }
 function RadioGroup({
@@ -4199,26 +4437,57 @@ function RadioGroup({
   name,
   options = [],
   value,
+  defaultValue,
   style,
   onChange
 }) {
-  return h("fieldset", {
-    style: mergeStyle({ border: 0, padding: 0, margin: 0 }, style)
-  }, h("legend", {
-    style: { font: '600 13px/1.25 var(--font-sans)', color: 'var(--fg-1)', marginBottom: 10 }
-  }, label), h("div", {
-    style: { display: 'grid', gap: 9 }
-  }, options.map(option => h("label", {
-    key: option.value || option,
-    style: { display: 'flex', gap: 10, alignItems: 'center', font: '500 14px/1.3 var(--font-sans)', color: 'var(--fg-1)', cursor: 'pointer' }
-  }, h("input", {
+  const fallbackName = ReactRef.useId();
+  const [local, setLocal] = ReactRef.useState(defaultValue);
+  const current = value !== undefined ? value : local;
+  return /*#__PURE__*/React.createElement("fieldset", {
+    style: mergeStyle({
+      border: 0,
+      padding: 0,
+      margin: 0,
+      minWidth: 0
+    }, style)
+  }, /*#__PURE__*/React.createElement("legend", {
+    style: {
+      font: '600 13px/1.25 var(--font-sans)',
+      color: 'var(--fg-1)',
+      marginBottom: 10,
+      padding: 0
+    }
+  }, label), /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: 'grid',
+      gap: 9
+    }
+  }, options.map(readOption).map(option => /*#__PURE__*/React.createElement("label", {
+    key: String(option.value),
+    style: {
+      display: 'flex',
+      gap: 10,
+      alignItems: 'center',
+      font: '500 14px/1.3 var(--font-sans)',
+      color: 'var(--fg-1)',
+      cursor: 'pointer'
+    }
+  }, /*#__PURE__*/React.createElement("input", {
     type: "radio",
-    name,
-    value: option.value || option,
-    checked: value === (option.value || option),
-    onChange,
-    style: { width: 17, height: 17, accentColor: 'var(--tha-navy)' }
-  }), option.label || option))));
+    name: name || fallbackName,
+    value: option.value,
+    checked: current === option.value,
+    onChange: event => {
+      setLocal(option.value);
+      if (onChange) onChange(event);
+    },
+    style: {
+      width: 17,
+      height: 17,
+      accentColor: 'var(--tha-navy)'
+    }
+  }), option.label))));
 }
 function Toggle({
   label,
@@ -4227,66 +4496,159 @@ function Toggle({
   onChange,
   style
 }) {
-  const [local, setLocal] = React.useState(defaultChecked);
+  const [local, setLocal] = ReactRef.useState(defaultChecked);
   const isOn = checked !== undefined ? checked : local;
-  return h("label", {
-    style: mergeStyle({ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 14, font: '600 14px/1.25 var(--font-sans)', color: 'var(--fg-1)', cursor: 'pointer' }, style)
-  }, h("span", null, label), h("span", {
-    style: { position: 'relative', width: 42, height: 24, display: 'inline-flex', alignItems: 'center' }
-  }, h("input", {
+  return /*#__PURE__*/React.createElement("label", {
+    style: mergeStyle({
+      display: 'flex',
+      alignItems: 'center',
+      justifyContent: 'space-between',
+      gap: 14,
+      font: '600 14px/1.25 var(--font-sans)',
+      color: 'var(--fg-1)',
+      cursor: 'pointer'
+    }, style)
+  }, /*#__PURE__*/React.createElement("span", null, label), /*#__PURE__*/React.createElement("span", {
+    style: {
+      position: 'relative',
+      width: 42,
+      height: 24,
+      display: 'inline-flex',
+      alignItems: 'center'
+    }
+  }, /*#__PURE__*/React.createElement("input", {
     type: "checkbox",
     role: "switch",
+    className: "tha-toggle-input",
     checked: isOn,
     onChange: event => {
       if (checked === undefined) setLocal(event.target.checked);
       if (onChange) onChange(event);
     },
-    style: { position: 'absolute', inset: 0, opacity: 0, cursor: 'pointer' }
-  }), h("span", {
+    style: {
+      position: 'absolute',
+      inset: 0,
+      opacity: 0,
+      cursor: 'pointer'
+    }
+  }), /*#__PURE__*/React.createElement("span", {
     "aria-hidden": "true",
-    style: { width: 42, height: 24, borderRadius: 'var(--radius-pill)', background: isOn ? 'var(--tha-navy)' : 'var(--tha-navy-200)', transition: 'background var(--dur-fast) var(--ease-out)' }
-  }), h("span", {
+    className: "tha-toggle-track",
+    style: {
+      width: 42,
+      height: 24,
+      borderRadius: 'var(--radius-pill)',
+      background: isOn ? 'var(--tha-navy)' : 'var(--tha-navy-400)',
+      /* navy-200 is 1.5:1 on white: an off switch nobody sees */
+      transition: 'background var(--dur-fast) var(--ease-out)'
+    }
+  }), /*#__PURE__*/React.createElement("span", {
     "aria-hidden": "true",
-    style: { position: 'absolute', top: 3, left: isOn ? 21 : 3, width: 18, height: 18, borderRadius: 'var(--radius-pill)', background: isOn ? 'var(--tha-lime)' : 'var(--tha-white)', transition: 'left var(--dur-fast) var(--ease-out)' }
+    style: {
+      position: 'absolute',
+      top: 3,
+      left: isOn ? 21 : 3,
+      width: 18,
+      height: 18,
+      borderRadius: 'var(--radius-pill)',
+      background: isOn ? 'var(--tha-lime)' : 'var(--tha-white)',
+      transition: 'left var(--dur-fast) var(--ease-out)'
+    }
   })));
 }
+
+/* Arrow keys, Home and End move between tabs; only the selected one is a Tab stop.
+   Pass id to link panels: tab "reports-tab-<key>" controls the element with id "reports-panel-<key>". */
 function Tabs({
   tabs = [],
   activeKey,
   defaultKey,
   onChange,
+  id,
+  label,
   style
 }) {
-  const [local, setLocal] = React.useState(defaultKey || (tabs[0] && tabs[0].key));
+  const [local, setLocal] = ReactRef.useState(defaultKey || tabs[0] && tabs[0].key);
+  const listRef = ReactRef.useRef(null);
   const active = activeKey || local;
-  return h("div", {
-    style: mergeStyle({ display: 'flex', gap: 2, borderBottom: '1px solid var(--border-2)' }, style),
-    role: "tablist"
-  }, tabs.map(tab => h("button", {
+  const tabStop = tabs.some(tab => tab.key === active) ? active : tabs[0] && tabs[0].key;
+  const select = key => {
+    setLocal(key);
+    if (onChange) onChange(key);
+  };
+  const onKeyDown = event => {
+    if (event.altKey || event.ctrlKey || event.metaKey) return; /* Alt+Left is the browser's Back */
+    const nodes = Array.from(listRef.current.querySelectorAll('[role="tab"]'));
+    const index = nodes.indexOf(document.activeElement);
+    const target = {
+      ArrowRight: (index + 1) % nodes.length,
+      ArrowLeft: (index - 1 + nodes.length) % nodes.length,
+      Home: 0,
+      End: nodes.length - 1
+    }[event.key];
+    if (index < 0 || target === undefined) return;
+    event.preventDefault();
+    nodes[target].focus();
+    select(tabs[target].key);
+  };
+  return /*#__PURE__*/React.createElement("div", {
+    ref: listRef,
+    role: "tablist",
+    "aria-label": label,
+    onKeyDown: onKeyDown,
+    style: mergeStyle({
+      display: 'flex',
+      gap: 2,
+      borderBottom: '1px solid var(--border-2)'
+    }, style)
+  }, tabs.map(tab => /*#__PURE__*/React.createElement("button", {
     key: tab.key,
     type: "button",
     role: "tab",
+    id: id ? `${id}-tab-${tab.key}` : undefined,
+    "aria-controls": id ? `${id}-panel-${tab.key}` : undefined,
     "aria-selected": active === tab.key,
-    onClick: () => {
-      setLocal(tab.key);
-      if (onChange) onChange(tab.key);
-    },
-    style: { padding: '11px 14px', border: 0, borderBottom: active === tab.key ? '3px solid var(--tha-lime)' : '3px solid transparent', background: active === tab.key ? 'var(--tha-navy-050)' : 'transparent', color: active === tab.key ? 'var(--tha-navy)' : 'var(--fg-2)', font: '700 13px/1 var(--font-sans)', cursor: 'pointer' }
+    tabIndex: tabStop === tab.key ? 0 : -1,
+    onClick: () => select(tab.key),
+    style: {
+      padding: '11px 14px 9px',
+      border: 0,
+      /* the lime rule alone is 1.3:1 on paper; the navy edge under it carries the state */
+      borderBottom: active === tab.key ? '2px solid var(--tha-navy)' : '2px solid transparent',
+      boxShadow: active === tab.key ? 'inset 0 -3px 0 var(--tha-lime)' : 'none',
+      background: active === tab.key ? 'var(--tha-navy-050)' : 'transparent',
+      color: active === tab.key ? 'var(--tha-navy)' : 'var(--fg-2)',
+      font: '700 13px/1 var(--font-sans)',
+      cursor: 'pointer'
+    }
   }, tab.label)));
 }
 function Breadcrumbs({
   items = [],
   style
 }) {
-  return h("nav", {
+  return /*#__PURE__*/React.createElement("nav", {
     "aria-label": "Breadcrumb",
-    style: mergeStyle({ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap', font: '500 12px/1 var(--font-sans)' }, style)
-  }, items.map((item, index) => h(Fragment, {
+    style: mergeStyle({
+      display: 'flex',
+      alignItems: 'center',
+      gap: 8,
+      flexWrap: 'wrap',
+      font: '500 12px/1 var(--font-sans)'
+    }, style)
+  }, items.map((item, index) => /*#__PURE__*/React.createElement(React.Fragment, {
     key: item.href || item.label
-  }, index > 0 ? h("span", { style: { color: 'var(--fg-3)' } }, "/") : null, h("a", {
+  }, index > 0 ? /*#__PURE__*/React.createElement("span", {
+    style: {
+      color: 'var(--fg-3)'
+    }
+  }, "/") : null, /*#__PURE__*/React.createElement("a", {
     href: item.href || '#',
     "aria-current": index === items.length - 1 ? 'page' : undefined,
-    style: { color: index === items.length - 1 ? 'var(--fg-1)' : 'var(--fg-link)', textDecoration: 'none' }
+    style: {
+      color: index === items.length - 1 ? 'var(--fg-1)' : 'var(--fg-link)',
+      textDecoration: 'none'
+    }
   }, item.label))));
 }
 function Pagination({
@@ -4295,15 +4657,30 @@ function Pagination({
   onPageChange,
   style
 }) {
-  return h("nav", {
+  const pages = Array.from({
+    length: total
+  }, (_, index) => index + 1);
+  return /*#__PURE__*/React.createElement("nav", {
     "aria-label": "Pagination",
-    style: mergeStyle({ display: 'flex', alignItems: 'center', gap: 6 }, style)
-  }, Array.from({ length: total }, (_, index) => index + 1).map(item => h("button", {
+    style: mergeStyle({
+      display: 'flex',
+      alignItems: 'center',
+      gap: 6
+    }, style)
+  }, pages.map(item => /*#__PURE__*/React.createElement("button", {
     key: item,
     type: "button",
     "aria-current": item === page ? 'page' : undefined,
     onClick: () => onPageChange && onPageChange(item),
-    style: { minWidth: 34, height: 34, border: '1px solid var(--border-2)', background: item === page ? 'var(--tha-navy)' : 'var(--tha-white)', color: item === page ? 'var(--tha-lime)' : 'var(--fg-1)', font: '700 12px/1 var(--font-sans)', cursor: 'pointer' }
+    style: {
+      minWidth: 34,
+      height: 34,
+      border: '1px solid var(--tha-navy-400)',
+      background: item === page ? 'var(--tha-navy)' : 'var(--tha-white)',
+      color: item === page ? 'var(--tha-lime)' : 'var(--fg-1)',
+      font: '700 12px/1 var(--font-sans)',
+      cursor: 'pointer'
+    }
   }, item)));
 }
 function Sidebar({
@@ -4312,41 +4689,256 @@ function Sidebar({
   onNavigate,
   style
 }) {
-  return h("aside", {
-    style: mergeStyle({ width: 232, background: 'var(--tha-navy)', color: 'var(--fg-on-dark)', padding: 18, display: 'grid', gap: 20, alignContent: 'start' }, style)
-  }, h("img", {
+  return /*#__PURE__*/React.createElement("aside", {
+    style: mergeStyle({
+      '--focus-ring': 'var(--tha-lime)',
+      boxSizing: 'border-box',
+      width: 232,
+      background: 'var(--tha-navy)',
+      color: 'var(--fg-on-dark)',
+      padding: 18,
+      display: 'grid',
+      gap: 20,
+      alignContent: 'start'
+    }, style)
+  }, /*#__PURE__*/React.createElement("img", {
     src: "../../assets/logo-horizontal-white-lime.svg",
     alt: "The Hoffman Agency",
-    style: { height: 30, width: 'auto' }
-  }), h("nav", {
-    style: { display: 'grid', gap: 4 }
-  }, items.map(item => h("button", {
+    style: {
+      height: 30,
+      width: 'auto'
+    }
+  }), /*#__PURE__*/React.createElement("nav", {
+    style: {
+      display: 'grid',
+      gap: 4
+    }
+  }, items.map(item => /*#__PURE__*/React.createElement("button", {
     key: item.key,
     type: "button",
     onClick: () => onNavigate && onNavigate(item.key),
-    style: { width: '100%', textAlign: 'left', padding: '11px 12px', border: 0, borderLeft: activeKey === item.key ? '4px solid var(--tha-lime)' : '4px solid transparent', background: activeKey === item.key ? 'rgba(255,255,255,.08)' : 'transparent', color: activeKey === item.key ? 'var(--tha-lime)' : 'var(--tha-navy-100)', font: '700 13px/1 var(--font-sans)', cursor: 'pointer' }
+    "aria-current": activeKey === item.key ? 'page' : undefined,
+    style: {
+      width: '100%',
+      textAlign: 'left',
+      padding: '11px 12px',
+      border: 0,
+      borderLeft: activeKey === item.key ? '4px solid var(--tha-lime)' : '4px solid transparent',
+      background: activeKey === item.key ? 'rgba(255,255,255,.08)' : 'transparent',
+      color: activeKey === item.key ? 'var(--tha-lime)' : 'var(--tha-navy-100)',
+      font: '700 13px/1 var(--font-sans)',
+      cursor: 'pointer'
+    }
   }, item.label))));
+}
+
+/* Puts a position: fixed panel at a point in the window. A transformed or scaled ancestor has its own
+   origin and units, so measure where the panel is and shift it from there. */
+function moveTo(panel, left, top) {
+  if (!panel.style.left) panel.style.left = panel.style.top = '0px';
+  const now = panel.getBoundingClientRect();
+  const scale = now.width / panel.offsetWidth || 1;
+  panel.style.left = `${parseFloat(panel.style.left) + (left - now.left) / scale}px`;
+  panel.style.top = `${parseFloat(panel.style.top) + (top - now.top) / scale}px`;
+}
+
+/* Runs place() while the panel is open, and again whenever anything scrolls, the window changes size,
+   or the panel or the page grows: content that loads late doesn't re-render the popup. */
+function usePlacement(open, place, panelRef) {
+  ReactRef.useLayoutEffect(() => {
+    if (!open) return undefined;
+    place();
+    window.addEventListener('resize', place);
+    window.addEventListener('scroll', place, true);
+    const sizes = new ResizeObserver(() => requestAnimationFrame(place));
+    sizes.observe(panelRef.current);
+    sizes.observe(document.body);
+    return () => {
+      sizes.disconnect();
+      window.removeEventListener('resize', place);
+      window.removeEventListener('scroll', place, true);
+    };
+  });
+}
+
+/* Shared by Popover, Menu and MobileMenu. Escape closes and hands focus back to the trigger; a press
+   outside, or focus moving on, closes. The panel is fixed to the window, so a Modal or Drawer that
+   scrolls can't clip it. It lines up with the trigger's right edge, opens upwards when there is no
+   room below, and never leaves the window. */
+function usePopup(gap) {
+  const [open, setOpen] = ReactRef.useState(false);
+  const rootRef = ReactRef.useRef(null);
+  const panelRef = ReactRef.useRef(null);
+  const close = returnFocus => {
+    setOpen(false);
+    const trigger = returnFocus && rootRef.current && rootRef.current.querySelector('button, a[href], [tabindex]');
+    if (trigger) trigger.focus();
+  };
+  usePlacement(open, () => {
+    const panel = panelRef.current;
+    if (!rootRef.current || !panel) return;
+    const root = rootRef.current.getBoundingClientRect();
+    const {
+      clientWidth,
+      clientHeight
+    } = document.documentElement;
+    panel.style.overflowY = panel.scrollHeight > clientHeight - 16 ? 'auto' : ''; /* only when it must: it clips the focus ring */
+    const {
+      width,
+      height
+    } = panel.getBoundingClientRect();
+    const lowest = clientHeight - 8 - height;
+    const above = root.top - gap - height;
+    let top = root.bottom + gap;
+    if (top > lowest) top = above >= 8 ? above : Math.max(8, lowest);
+    moveTo(panel, Math.max(8, Math.min(root.right - width, clientWidth - 8 - width)), top);
+  }, panelRef);
+  ReactRef.useEffect(() => {
+    if (!open) return undefined;
+    const onPress = event => {
+      if (rootRef.current && !rootRef.current.contains(event.target)) setOpen(false);
+    };
+    document.addEventListener('pointerdown', onPress, true);
+    return () => document.removeEventListener('pointerdown', onPress, true);
+  }, [open]);
+  const rootProps = {
+    ref: rootRef,
+    'data-popup': '',
+    onKeyDown: event => {
+      if (event.key !== 'Escape' || !open) return;
+      if (event.target.closest('[role="dialog"]') !== rootRef.current.closest('[role="dialog"]')) return; /* a dialog opened in here takes its own */
+      event.stopPropagation(); /* one Escape closes this, not the Modal around it */
+      close(true);
+    },
+    onBlur: event => {
+      if (open && event.relatedTarget && !rootRef.current.contains(event.relatedTarget)) setOpen(false);
+    }
+  };
+  const panelStyle = {
+    '--focus-ring': 'var(--tha-navy)',
+    /* a light panel, even when opened from a dark section */
+    position: 'fixed',
+    transition: 'none',
+    /* a page-wide transition would animate each move */
+    boxSizing: 'border-box',
+    maxWidth: 'calc(100vw - 16px)',
+    maxHeight: 'calc(100vh - 16px)',
+    background: 'var(--tha-white)',
+    border: '1px solid var(--border-2)',
+    boxShadow: 'var(--shadow-2)',
+    zIndex: 10
+  };
+  return {
+    open,
+    setOpen,
+    close,
+    rootProps,
+    panelRef,
+    panelStyle
+  };
+}
+function PopupMenu({
+  label,
+  variant,
+  items,
+  gap,
+  minWidth,
+  itemStyle,
+  style
+}) {
+  const {
+    open,
+    setOpen,
+    close,
+    rootProps,
+    panelRef,
+    panelStyle
+  } = usePopup(gap);
+  const menuId = ReactRef.useId();
+  ReactRef.useEffect(() => {
+    const first = open && panelRef.current && panelRef.current.querySelector('[role="menuitem"]');
+    if (first) first.focus();
+  }, [open]);
+  const onMenuKeyDown = event => {
+    if (event.key === 'Tab') close(true); /* no preventDefault: Tab then carries on from the trigger */
+    if (event.altKey || event.ctrlKey || event.metaKey) return;
+    const nodes = Array.from(panelRef.current.querySelectorAll('[role="menuitem"]'));
+    const index = nodes.indexOf(document.activeElement);
+    const target = {
+      ArrowDown: (index + 1) % nodes.length,
+      ArrowUp: (index - 1 + nodes.length) % nodes.length,
+      Home: 0,
+      End: nodes.length - 1
+    }[event.key];
+    if (target === undefined || !nodes[target]) return;
+    event.preventDefault();
+    nodes[target].focus();
+  };
+  return /*#__PURE__*/React.createElement("div", _extends({}, rootProps, {
+    style: mergeStyle({
+      position: 'relative',
+      display: 'inline-block'
+    }, style)
+  }), /*#__PURE__*/React.createElement(AppButton, {
+    variant: variant,
+    size: "sm",
+    onClick: () => setOpen(!open),
+    onKeyDown: event => {
+      if (event.key !== 'ArrowDown' || open) return;
+      event.preventDefault();
+      setOpen(true);
+    },
+    "aria-haspopup": "menu",
+    "aria-expanded": open,
+    "aria-controls": open ? menuId : undefined
+  }, label), open ? /*#__PURE__*/React.createElement("div", {
+    ref: panelRef,
+    id: menuId,
+    role: "menu",
+    "aria-label": typeof label === 'string' ? label : undefined,
+    onKeyDown: onMenuKeyDown,
+    style: mergeStyle(panelStyle, {
+      width: 'max-content',
+      minWidth
+    })
+  }, items.map((item, index) => /*#__PURE__*/React.createElement("button", {
+    key: index,
+    type: "button",
+    role: "menuitem",
+    tabIndex: -1,
+    onClick: () => {
+      close(true);
+      if (item.onSelect) item.onSelect();
+    },
+    style: mergeStyle({
+      display: 'block',
+      width: '100%',
+      textAlign: 'left',
+      border: 0,
+      borderBottom: index < items.length - 1 ? '1px solid var(--border-3)' : 0,
+      background: 'transparent',
+      color: item.danger ? 'var(--danger)' : 'var(--fg-1)',
+      font: '600 13px/1 var(--font-sans)',
+      cursor: 'pointer'
+    }, itemStyle)
+  }, item.label))) : null);
 }
 function MobileMenu({
   label = 'Menu',
   items = [],
   style
 }) {
-  const [open, setOpen] = React.useState(false);
-  return h("div", {
-    style: mergeStyle({ position: 'relative', display: 'inline-block' }, style)
-  }, h(AppButton, {
+  return /*#__PURE__*/React.createElement(PopupMenu, {
+    label: label,
     variant: "ghost",
-    size: "sm",
-    onClick: () => setOpen(!open),
-    "aria-expanded": open
-  }, label), open ? h("div", {
-    style: { position: 'absolute', right: 0, top: 'calc(100% + 8px)', minWidth: 220, background: 'var(--tha-white)', border: '1px solid var(--border-2)', boxShadow: 'var(--shadow-2)', zIndex: 5 }
-  }, items.map(item => h("a", {
-    key: item.label,
-    href: item.href || '#',
-    style: { display: 'block', padding: '12px 14px', color: 'var(--fg-1)', font: '600 13px/1 var(--font-sans)', textDecoration: 'none', borderBottom: '1px solid var(--border-3)' }
-  }, item.label))) : null);
+    items: items,
+    gap: 8,
+    minWidth: 220,
+    itemStyle: {
+      padding: '12px 14px'
+    },
+    style: style
+  });
 }
 function AlertBanner({
   tone = 'info',
@@ -4355,19 +4947,44 @@ function AlertBanner({
   style
 }) {
   const tones = {
-    info: { color: 'var(--tha-teal)', bg: 'var(--tha-navy-050)' },
-    success: { color: 'var(--success)', bg: 'var(--tha-lime-050)' },
-    warning: { color: 'var(--warning)', bg: 'var(--tha-lime-050)' },
-    danger: { color: 'var(--danger)', bg: 'var(--tha-navy-050)' }
+    info: {
+      color: 'var(--tha-teal)',
+      bg: 'var(--tha-navy-050)'
+    },
+    success: {
+      color: 'var(--success)',
+      bg: 'var(--tha-lime-050)'
+    },
+    warning: {
+      color: 'var(--warning)',
+      bg: 'var(--tha-lime-050)',
+      labelColor: '#A06300' /* darkened from --warning #E08A00 (2.6:1) to clear 4.5:1 as title text on lime-050 */
+    },
+    danger: {
+      color: 'var(--danger)',
+      bg: 'var(--tha-navy-050)'
+    }
   };
   const toneStyle = tones[tone] || tones.info;
-  return h("div", {
+  return /*#__PURE__*/React.createElement("div", {
     role: "status",
-    style: mergeStyle({ borderLeft: `4px solid ${toneStyle.color}`, background: toneStyle.bg, padding: '13px 14px', color: 'var(--fg-1)' }, style)
-  }, h("div", {
-    style: { font: '700 14px/1.25 var(--font-sans)', color: toneStyle.color }
-  }, title), children ? h("div", {
-    style: { marginTop: 4, font: '400 13px/1.45 var(--font-sans)', color: 'var(--fg-2)' }
+    style: mergeStyle({
+      background: toneStyle.bg,
+      borderRadius: 6,
+      padding: '13px 14px',
+      color: 'var(--fg-1)'
+    }, style)
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      font: '700 14px/1.25 var(--font-sans)',
+      color: toneStyle.labelColor || toneStyle.color
+    }
+  }, title), children ? /*#__PURE__*/React.createElement("div", {
+    style: {
+      marginTop: 4,
+      font: '400 13px/1.45 var(--font-sans)',
+      color: 'var(--fg-2)'
+    }
   }, children) : null);
 }
 function Toast({
@@ -4377,15 +4994,116 @@ function Toast({
   action,
   style
 }) {
-  return h("div", {
+  return /*#__PURE__*/React.createElement("div", {
     role: "status",
-    style: mergeStyle({ width: 320, background: 'var(--tha-white)', border: '1px solid var(--border-2)', boxShadow: 'var(--shadow-3)', padding: 14, display: 'grid', gap: 8 }, style)
-  }, h(Badge, { tone }, tone), h("div", {
-    style: { font: '700 15px/1.2 var(--font-sans)', color: 'var(--fg-1)' }
-  }, title), children ? h("div", {
-    style: { font: '400 13px/1.45 var(--font-sans)', color: 'var(--fg-2)' }
-  }, children) : null, action ? h("div", null, action) : null);
+    style: mergeStyle({
+      boxSizing: 'border-box',
+      width: 320,
+      maxWidth: '100%',
+      background: 'var(--tha-white)',
+      border: '1px solid var(--border-2)',
+      boxShadow: 'var(--shadow-3)',
+      padding: 14,
+      display: 'grid',
+      gap: 8
+    }, style)
+  }, /*#__PURE__*/React.createElement(Badge, {
+    tone: tone,
+    style: {
+      justifySelf: 'start'
+    }
+  }, tone), /*#__PURE__*/React.createElement("div", {
+    style: {
+      font: '700 15px/1.2 var(--font-sans)',
+      color: 'var(--fg-1)'
+    }
+  }, title), children ? /*#__PURE__*/React.createElement("div", {
+    style: {
+      font: '400 13px/1.45 var(--font-sans)',
+      color: 'var(--fg-2)'
+    }
+  }, children) : null, action ? /*#__PURE__*/React.createElement("div", null, action) : null);
 }
+
+/* Open dialogs, topmost last. Only the top one answers the keyboard, so a confirm Modal over a Drawer
+   gets Tab and Escape to itself. */
+const openDialogs = [];
+
+/* A radio group is one Tab stop, whichever of its options holds it. */
+const sameStop = (a, b) => a === b || Boolean(a && b && a.type === 'radio' && b.type === 'radio' && a.name && a.name === b.name);
+function useFocusTrap(open, onClose) {
+  const containerRef = ReactRef.useRef(null);
+  const onCloseRef = ReactRef.useRef(onClose);
+  /* Hosts usually pass an inline onClose, a new function on every render. Reading it from a ref keeps
+     the trap from re-running, which would throw focus back to Close after each keystroke in a field. */
+  onCloseRef.current = onClose;
+  ReactRef.useEffect(() => {
+    if (!open) return undefined;
+    const node = containerRef.current;
+    /* A popup closes when the dialog takes focus, and its contents go with it: return to its trigger. */
+    const opener = document.activeElement || document.body;
+    let popup = null;
+    for (let at = opener.closest('[data-popup]'); at && !at.contains(node); at = at.parentElement.closest('[data-popup]')) popup = at;
+    const dialog = {
+      node,
+      returnTo: popup && popup.querySelector('button, a[href], [tabindex]') || opener
+    };
+    /* A dialog nested in this one runs its effect first; keep it above. */
+    const nested = openDialogs.findIndex(other => node.contains(other.node));
+    openDialogs.splice(nested < 0 ? openDialogs.length : nested, 0, dialog);
+    const isTop = () => openDialogs[openDialogs.length - 1] === dialog;
+    const getFocusable = () => {
+      /* A scrolling body has to be a Tab stop, or a dialog that is all text can't be scrolled by key. */
+      const body = node.querySelector(':scope > [data-dialog-body]');
+      if (body && body.scrollHeight > body.clientHeight) body.tabIndex = 0;else if (body) body.removeAttribute('tabindex');
+      return Array.from(node.querySelectorAll('a[href], button:not([disabled]), textarea:not([disabled]), input:not([disabled]):not([type="hidden"]), select:not([disabled]), [tabindex]:not([tabindex="-1"])')).filter(item => item.tabIndex >= 0 && item.getClientRects().length > 0);
+    };
+    const firstStop = getFocusable()[0] || node;
+    if (isTop()) firstStop.focus();
+    function onKeyDown(event) {
+      if (!isTop() || event.defaultPrevented) return;
+      if (event.key === 'Escape') {
+        event.preventDefault(); /* tells the dialog below that this one is spoken for */
+        if (onCloseRef.current) onCloseRef.current();
+        return;
+      }
+      if (event.key !== 'Tab') return;
+      const items = getFocusable();
+      if (!items.length) {
+        event.preventDefault();
+        node.focus();
+        return;
+      }
+      const active = document.activeElement;
+      const first = items[0];
+      const end = items[items.length - 1];
+      const inside = node.contains(active);
+      const pastEnd = inside && Boolean(end.compareDocumentPosition(active) & Node.DOCUMENT_POSITION_FOLLOWING);
+      if (event.shiftKey && (!inside || active === node || sameStop(active, first))) {
+        event.preventDefault();
+        (items.find(item => sameStop(item, end) && item.checked) || end).focus();
+      } else if (!event.shiftKey && (!inside || pastEnd || sameStop(active, end))) {
+        event.preventDefault();
+        first.focus();
+      }
+    }
+    document.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.removeEventListener('keydown', onKeyDown);
+      const wasTop = isTop();
+      const at = openDialogs.indexOf(dialog);
+      openDialogs.splice(at, 1);
+      if (wasTop) {
+        if (dialog.returnTo && dialog.returnTo.focus) dialog.returnTo.focus();
+      } else if (node.contains(openDialogs[at].returnTo)) {
+        openDialogs[at].returnTo = dialog.returnTo; /* the opener is going away with this dialog */
+      }
+    };
+  }, [open]);
+  return containerRef;
+}
+
+/* Taller than the window: the body scrolls between a fixed header and footer. */
 function Modal({
   open,
   title,
@@ -4394,46 +5112,159 @@ function Modal({
   onClose,
   style
 }) {
+  const dialogRef = useFocusTrap(open, onClose);
+  const titleId = ReactRef.useId();
   if (!open) return null;
-  return h("div", {
+  return /*#__PURE__*/React.createElement("div", {
     role: "presentation",
-    style: { position: 'fixed', inset: 0, background: 'rgba(14,28,43,.46)', display: 'grid', placeItems: 'center', padding: 24, zIndex: 50 }
-  }, h("section", {
+    style: {
+      position: 'fixed',
+      inset: 0,
+      boxSizing: 'border-box',
+      background: 'rgba(14,28,43,.46)',
+      display: 'grid',
+      placeItems: 'center',
+      padding: 24,
+      overflowY: 'auto',
+      zIndex: 50
+    }
+  }, /*#__PURE__*/React.createElement("section", {
+    ref: dialogRef,
+    tabIndex: -1,
     role: "dialog",
     "aria-modal": "true",
-    "aria-label": title,
-    style: mergeStyle({ width: 'min(560px, 100%)', background: 'var(--tha-white)', border: '1px solid var(--border-2)', boxShadow: 'var(--shadow-3)' }, style)
-  }, h("header", {
-    style: { display: 'flex', justifyContent: 'space-between', gap: 16, padding: '18px 20px', borderBottom: '1px solid var(--border-2)' }
-  }, h("h2", {
-    style: { margin: 0, font: '700 20px/1.2 var(--font-sans)', color: 'var(--fg-1)' }
-  }, title), h("button", {
+    "aria-labelledby": titleId,
+    style: mergeStyle({
+      '--focus-ring': 'var(--tha-navy)',
+      boxSizing: 'border-box',
+      display: 'flex',
+      flexDirection: 'column',
+      width: 'min(560px, 100%)',
+      maxHeight: 'calc(100vh - 48px)',
+      background: 'var(--tha-white)',
+      border: '1px solid var(--border-2)',
+      boxShadow: 'var(--shadow-3)'
+    }, style)
+  }, /*#__PURE__*/React.createElement("header", {
+    style: {
+      flex: 'none',
+      display: 'flex',
+      justifyContent: 'space-between',
+      gap: 16,
+      padding: '18px 20px',
+      borderBottom: '1px solid var(--border-2)'
+    }
+  }, /*#__PURE__*/React.createElement("h2", {
+    id: titleId,
+    style: {
+      margin: 0,
+      font: '700 20px/1.2 var(--font-sans)',
+      color: 'var(--fg-1)'
+    }
+  }, title), /*#__PURE__*/React.createElement("button", {
     type: "button",
     onClick: onClose,
     "aria-label": "Close",
-    style: { width: 32, height: 32, border: 0, background: 'var(--tha-navy-050)', cursor: 'pointer', font: '700 18px/1 var(--font-sans)' }
-  }, "x")), h("div", {
-    style: { padding: 20 }
-  }, children), footer ? h("footer", {
-    style: { display: 'flex', justifyContent: 'flex-end', gap: 10, padding: '14px 20px', borderTop: '1px solid var(--border-2)' }
+    style: {
+      flex: 'none',
+      width: 32,
+      height: 32,
+      border: 0,
+      background: 'var(--tha-navy-050)',
+      color: 'var(--fg-1)',
+      cursor: 'pointer',
+      font: '700 18px/1 var(--font-sans)'
+    }
+  }, "x")), /*#__PURE__*/React.createElement("div", {
+    "data-dialog-body": "",
+    style: {
+      padding: 20,
+      minHeight: 0,
+      overflowY: 'auto'
+    }
+  }, children), footer ? /*#__PURE__*/React.createElement("footer", {
+    style: {
+      flex: 'none',
+      display: 'flex',
+      justifyContent: 'flex-end',
+      flexWrap: 'wrap',
+      gap: 10,
+      padding: '14px 20px',
+      borderTop: '1px solid var(--border-2)'
+    }
   }, footer) : null));
 }
+
+/* Fixed to the window like the popups. The gap to the trigger is padding, so the pointer can cross it
+   onto the tooltip. */
 function Tooltip({
   label,
   children,
   style
 }) {
-  const [open, setOpen] = React.useState(false);
-  return h("span", {
-    style: mergeStyle({ position: 'relative', display: 'inline-flex' }, style),
+  const [open, setOpen] = ReactRef.useState(false);
+  const tipId = ReactRef.useId();
+  const rootRef = ReactRef.useRef(null);
+  const tipRef = ReactRef.useRef(null);
+  usePlacement(open, () => {
+    const tip = tipRef.current;
+    if (!rootRef.current || !tip) return;
+    const root = rootRef.current.getBoundingClientRect();
+    const {
+      width,
+      height
+    } = tip.getBoundingClientRect();
+    const edge = document.documentElement.clientWidth - 8;
+    moveTo(tip, Math.max(8, Math.min(root.left + (root.width - width) / 2, edge - width)), root.top >= height ? root.top - height : root.bottom);
+  }, tipRef);
+  ReactRef.useEffect(() => {
+    if (!open) return undefined;
+    const onKeyDown = event => {
+      if (event.key !== 'Escape') return;
+      event.stopPropagation();
+      setOpen(false);
+    };
+    document.addEventListener('keydown', onKeyDown, true);
+    return () => document.removeEventListener('keydown', onKeyDown, true);
+  }, [open]);
+  const trigger = ReactRef.isValidElement(children) ? ReactRef.cloneElement(children, {
+    'aria-describedby': [children.props['aria-describedby'], tipId].filter(Boolean).join(' ')
+  }) : children;
+  return /*#__PURE__*/React.createElement("span", {
+    ref: rootRef,
+    style: mergeStyle({
+      position: 'relative',
+      display: 'inline-flex'
+    }, style),
     onMouseEnter: () => setOpen(true),
     onMouseLeave: () => setOpen(false),
     onFocus: () => setOpen(true),
     onBlur: () => setOpen(false)
-  }, children, open ? h("span", {
+  }, trigger, /*#__PURE__*/React.createElement("span", {
+    ref: tipRef,
+    id: tipId,
     role: "tooltip",
-    style: { position: 'absolute', left: '50%', bottom: 'calc(100% + 8px)', transform: 'translateX(-50%)', background: 'var(--tha-navy)', color: 'var(--tha-white)', padding: '7px 9px', font: '600 12px/1 var(--font-sans)', whiteSpace: 'nowrap', zIndex: 10 }
-  }, label) : null);
+    style: {
+      display: open ? 'block' : 'none',
+      position: 'fixed',
+      transition: 'none',
+      maxWidth: 'calc(100vw - 16px)',
+      boxSizing: 'border-box',
+      padding: '8px 0',
+      zIndex: 10
+    }
+  }, /*#__PURE__*/React.createElement("span", {
+    style: {
+      display: 'block',
+      background: 'var(--tha-navy)',
+      color: 'var(--tha-white)',
+      padding: '7px 9px',
+      font: '600 12px/1.2 var(--font-sans)',
+      width: 'max-content',
+      maxWidth: '100%',
+      boxSizing: 'border-box'
+    }
+  }, label)));
 }
 function Popover({
   trigger,
@@ -4441,17 +5272,47 @@ function Popover({
   children,
   style
 }) {
-  const [open, setOpen] = React.useState(false);
-  return h("span", {
-    style: mergeStyle({ position: 'relative', display: 'inline-flex' }, style)
-  }, h("span", {
+  const {
+    open,
+    setOpen,
+    rootProps,
+    panelRef,
+    panelStyle
+  } = usePopup(8);
+  const titleId = ReactRef.useId();
+  return /*#__PURE__*/React.createElement("span", _extends({}, rootProps, {
+    style: mergeStyle({
+      position: 'relative',
+      display: 'inline-flex'
+    }, style)
+  }), /*#__PURE__*/React.createElement("span", {
     onClick: () => setOpen(!open)
-  }, trigger), open ? h("section", {
-    style: { position: 'absolute', top: 'calc(100% + 8px)', right: 0, width: 260, background: 'var(--tha-white)', border: '1px solid var(--border-2)', boxShadow: 'var(--shadow-2)', padding: 14, zIndex: 10 }
-  }, title ? h("div", {
-    style: { font: '700 14px/1.2 var(--font-sans)', marginBottom: 8 }
-  }, title) : null, h("div", {
-    style: { font: '400 13px/1.45 var(--font-sans)', color: 'var(--fg-2)' }
+  }, ReactRef.isValidElement(trigger) ? ReactRef.cloneElement(trigger, {
+    'aria-expanded': open
+  }) : trigger), open ?
+  /*#__PURE__*/
+  /* tabIndex -1: pressing the text keeps focus in here, so Escape still closes it */
+  React.createElement("section", {
+    ref: panelRef,
+    tabIndex: -1,
+    role: "group",
+    "aria-labelledby": title ? titleId : undefined,
+    style: mergeStyle(panelStyle, {
+      width: 260,
+      padding: 14
+    })
+  }, title ? /*#__PURE__*/React.createElement("div", {
+    id: titleId,
+    style: {
+      font: '700 14px/1.2 var(--font-sans)',
+      color: 'var(--fg-1)',
+      marginBottom: 8
+    }
+  }, title) : null, /*#__PURE__*/React.createElement("div", {
+    style: {
+      font: '400 13px/1.45 var(--font-sans)',
+      color: 'var(--fg-2)'
+    }
   }, children)) : null);
 }
 function DataTable({
@@ -4459,33 +5320,73 @@ function DataTable({
   rows = [],
   style
 }) {
-  return h("div", {
-    style: mergeStyle({ overflowX: 'auto', border: '1px solid var(--border-2)', background: 'var(--tha-white)' }, style)
-  }, h("table", {
-    style: { width: '100%', borderCollapse: 'collapse', minWidth: 560 }
-  }, h("thead", null, h("tr", null, columns.map(column => h("th", {
+  return /*#__PURE__*/React.createElement("div", {
+    style: mergeStyle({
+      overflowX: 'auto',
+      border: '1px solid var(--border-2)',
+      background: 'var(--bg-2)'
+    }, style)
+  }, /*#__PURE__*/React.createElement("table", {
+    style: {
+      width: '100%',
+      borderCollapse: 'collapse',
+      minWidth: 560
+    }
+  }, /*#__PURE__*/React.createElement("thead", null, /*#__PURE__*/React.createElement("tr", null, columns.map(column => /*#__PURE__*/React.createElement("th", {
     key: column.key,
     scope: "col",
-    style: { textAlign: 'left', padding: '11px 12px', borderBottom: '1px solid var(--border-2)', background: 'var(--tha-navy-050)', font: '700 11px/1 var(--font-sans)', letterSpacing: 'var(--track-eyebrow)', textTransform: 'uppercase', color: 'var(--fg-2)' }
-  }, column.label)))), h("tbody", null, rows.map((row, index) => h("tr", {
+    style: {
+      textAlign: 'left',
+      padding: '11px 12px',
+      borderBottom: '1px solid var(--border-2)',
+      background: 'var(--tha-navy-050)',
+      font: '700 11px/1 var(--font-sans)',
+      letterSpacing: 'var(--track-eyebrow)',
+      textTransform: 'uppercase',
+      color: 'var(--fg-2)'
+    }
+  }, column.label)))), /*#__PURE__*/React.createElement("tbody", null, rows.map((row, index) => /*#__PURE__*/React.createElement("tr", {
     key: row.id || index
-  }, columns.map(column => h("td", {
+  }, columns.map(column => /*#__PURE__*/React.createElement("td", {
     key: column.key,
-    style: { padding: '12px', borderBottom: index < rows.length - 1 ? '1px solid var(--border-3)' : 0, font: '400 13px/1.35 var(--font-sans)', color: 'var(--fg-1)' }
+    style: {
+      padding: '12px',
+      borderBottom: index < rows.length - 1 ? '1px solid var(--border-3)' : 0,
+      font: '400 13px/1.35 var(--font-sans)',
+      color: 'var(--fg-1)'
+    }
   }, row[column.key])))))));
 }
 function DataList({
   items = [],
   style
 }) {
-  return h("dl", {
-    style: mergeStyle({ display: 'grid', gridTemplateColumns: 'minmax(120px, .7fr) 1fr', gap: 0, margin: 0, border: '1px solid var(--border-2)', background: 'var(--tha-white)' }, style)
-  }, items.map(item => h(Fragment, {
+  return /*#__PURE__*/React.createElement("dl", {
+    style: mergeStyle({
+      display: 'grid',
+      gridTemplateColumns: 'minmax(120px, .7fr) 1fr',
+      gap: 0,
+      margin: 0,
+      border: '1px solid var(--border-2)',
+      background: 'var(--bg-2)'
+    }, style)
+  }, items.map((item, index) => /*#__PURE__*/React.createElement(React.Fragment, {
     key: item.label
-  }, h("dt", {
-    style: { padding: '11px 12px', borderBottom: '1px solid var(--border-3)', font: '700 12px/1.25 var(--font-sans)', color: 'var(--fg-2)' }
-  }, item.label), h("dd", {
-    style: { margin: 0, padding: '11px 12px', borderBottom: '1px solid var(--border-3)', font: '500 13px/1.35 var(--font-sans)', color: 'var(--fg-1)' }
+  }, /*#__PURE__*/React.createElement("dt", {
+    style: {
+      padding: '11px 12px',
+      borderBottom: index < items.length - 1 ? '1px solid var(--border-3)' : 0,
+      font: '700 12px/1.25 var(--font-sans)',
+      color: 'var(--fg-2)'
+    }
+  }, item.label), /*#__PURE__*/React.createElement("dd", {
+    style: {
+      margin: 0,
+      padding: '11px 12px',
+      borderBottom: index < items.length - 1 ? '1px solid var(--border-3)' : 0,
+      font: '500 13px/1.35 var(--font-sans)',
+      color: 'var(--fg-1)'
+    }
   }, item.value))));
 }
 function Avatar({
@@ -4495,13 +5396,31 @@ function Avatar({
   style
 }) {
   const initials = String(name || '').split(' ').filter(Boolean).slice(0, 2).map(part => part[0]).join('').toUpperCase();
-  return src ? h("img", {
-    src,
+  return src ? /*#__PURE__*/React.createElement("img", {
+    src: src,
     alt: name || '',
-    style: mergeStyle({ width: size, height: size, borderRadius: 'var(--radius-pill)', objectFit: 'cover', border: '1px solid var(--border-2)' }, style)
-  }) : h("span", {
-    "aria-label": name,
-    style: mergeStyle({ width: size, height: size, borderRadius: 'var(--radius-pill)', display: 'inline-grid', placeItems: 'center', background: 'var(--tha-navy)', color: 'var(--tha-lime)', font: '700 12px/1 var(--font-sans)' }, style)
+    style: mergeStyle({
+      flex: 'none',
+      width: size,
+      height: size,
+      borderRadius: 'var(--radius-pill)',
+      objectFit: 'cover',
+      border: '1px solid var(--border-2)'
+    }, style)
+  }) : /*#__PURE__*/React.createElement("span", {
+    role: "img",
+    "aria-label": name || 'No name',
+    style: mergeStyle({
+      flex: 'none',
+      width: size,
+      height: size,
+      borderRadius: 'var(--radius-pill)',
+      display: 'inline-grid',
+      placeItems: 'center',
+      background: 'var(--tha-navy)',
+      color: 'var(--tha-lime)',
+      font: '700 12px/1 var(--font-sans)'
+    }, style)
   }, initials);
 }
 function Badge({
@@ -4510,44 +5429,119 @@ function Badge({
   style
 }) {
   const tones = {
-    neutral: { color: 'var(--tha-navy)', bg: 'var(--tha-navy-050)', border: 'var(--border-2)' },
-    info: { color: 'var(--tha-teal)', bg: 'var(--tha-navy-050)', border: 'var(--tha-teal)' },
-    success: { color: 'var(--success)', bg: 'var(--tha-lime-050)', border: 'var(--success)' },
-    warning: { color: 'var(--warning)', bg: 'var(--tha-lime-050)', border: 'var(--warning)' },
-    danger: { color: 'var(--danger)', bg: 'var(--tha-navy-050)', border: 'var(--danger)' },
-    accent: { color: 'var(--tha-navy)', bg: 'var(--tha-lime)', border: 'var(--tha-lime)' }
+    neutral: {
+      color: 'var(--tha-navy)',
+      bg: 'var(--tha-navy-050)',
+      border: 'var(--border-2)'
+    },
+    info: {
+      color: 'var(--tha-teal)',
+      bg: 'var(--tha-navy-050)',
+      border: 'var(--tha-teal)'
+    },
+    success: {
+      color: 'var(--success)',
+      bg: 'var(--tha-lime-050)',
+      border: 'var(--success)'
+    },
+    warning: {
+      color: 'var(--tha-navy)',
+      bg: 'var(--warning)',
+      border: 'var(--warning)'
+    },
+    danger: {
+      color: 'var(--danger)',
+      bg: 'var(--tha-navy-050)',
+      border: 'var(--danger)'
+    },
+    accent: {
+      color: 'var(--tha-navy)',
+      bg: 'var(--tha-lime)',
+      border: 'var(--tha-lime)'
+    }
   };
   const toneStyle = tones[tone] || tones.neutral;
-  return h("span", {
-    style: mergeStyle({ display: 'inline-flex', alignItems: 'center', minHeight: 24, padding: '5px 8px', border: `1px solid ${toneStyle.border}`, borderRadius: 'var(--radius-pill)', background: toneStyle.bg, color: toneStyle.color, font: '700 11px/1 var(--font-sans)', textTransform: 'uppercase', letterSpacing: 'var(--track-wide)' }, style)
+  return /*#__PURE__*/React.createElement("span", {
+    style: mergeStyle({
+      display: 'inline-flex',
+      alignItems: 'center',
+      minHeight: 24,
+      padding: '5px 8px',
+      border: `1px solid ${toneStyle.border}`,
+      borderRadius: 'var(--radius-pill)',
+      background: toneStyle.bg,
+      color: toneStyle.color,
+      font: '700 11px/1 var(--font-sans)',
+      textTransform: 'uppercase',
+      letterSpacing: 'var(--track-wide)'
+    }, style)
   }, children);
 }
 function Divider({
   label,
   style
 }) {
-  return h("div", {
-    style: mergeStyle({ display: 'flex', alignItems: 'center', gap: 10, color: 'var(--fg-3)', font: '700 11px/1 var(--font-sans)', letterSpacing: 'var(--track-eyebrow)', textTransform: 'uppercase' }, style)
-  }, h("span", { style: { flex: 1, height: 1, background: 'var(--border-2)' } }), label ? h("span", null, label) : null, h("span", { style: { flex: 1, height: 1, background: 'var(--border-2)' } }));
+  const rule = {
+    flex: 1,
+    height: 1,
+    background: 'var(--border-2)'
+  };
+  return /*#__PURE__*/React.createElement("div", {
+    style: mergeStyle({
+      display: 'flex',
+      alignItems: 'center',
+      gap: 10,
+      color: 'var(--fg-2)',
+      font: '700 11px/1 var(--font-sans)',
+      letterSpacing: 'var(--track-eyebrow)',
+      textTransform: 'uppercase'
+    }, style)
+  }, /*#__PURE__*/React.createElement("span", {
+    style: rule
+  }), label ? /*#__PURE__*/React.createElement("span", null, label) : null, label ? /*#__PURE__*/React.createElement("span", {
+    style: rule
+  }) : null);
 }
 function Accordion({
   items = [],
   defaultOpen = 0,
   style
 }) {
-  const [open, setOpen] = React.useState(defaultOpen);
-  return h("div", {
-    style: mergeStyle({ border: '1px solid var(--border-2)', background: 'var(--tha-white)' }, style)
-  }, items.map((item, index) => h("section", {
+  const [open, setOpen] = ReactRef.useState(defaultOpen);
+  return /*#__PURE__*/React.createElement("div", {
+    style: mergeStyle({
+      border: '1px solid var(--border-2)',
+      background: 'var(--bg-2)'
+    }, style)
+  }, items.map((item, index) => /*#__PURE__*/React.createElement("section", {
     key: item.title,
-    style: { borderBottom: index < items.length - 1 ? '1px solid var(--border-3)' : 0 }
-  }, h("button", {
+    style: {
+      borderBottom: index < items.length - 1 ? '1px solid var(--border-3)' : 0
+    }
+  }, /*#__PURE__*/React.createElement("button", {
     type: "button",
     "aria-expanded": open === index,
     onClick: () => setOpen(open === index ? -1 : index),
-    style: { width: '100%', padding: '14px 16px', border: 0, background: 'transparent', display: 'flex', justifyContent: 'space-between', alignItems: 'center', font: '700 14px/1.2 var(--font-sans)', color: 'var(--fg-1)', cursor: 'pointer' }
-  }, item.title, h("span", null, open === index ? '-' : '+')), open === index ? h("div", {
-    style: { padding: '0 16px 16px', font: '400 13px/1.5 var(--font-sans)', color: 'var(--fg-2)' }
+    style: {
+      width: '100%',
+      padding: '14px 16px',
+      border: 0,
+      background: 'transparent',
+      display: 'flex',
+      justifyContent: 'space-between',
+      alignItems: 'center',
+      font: '700 14px/1.2 var(--font-sans)',
+      color: 'var(--fg-1)',
+      cursor: 'pointer'
+    }
+  }, item.title, /*#__PURE__*/React.createElement("span", {
+    "aria-hidden": "true"
+  }, open === index ? '-' : '+')), open === index ? /*#__PURE__*/React.createElement("div", {
+    style: {
+      padding: '0 16px 16px',
+      font: '400 13px/1.5 var(--font-sans)',
+      color: 'var(--fg-2)'
+    }
   }, item.content) : null)));
 }
 function Drawer({
@@ -4558,23 +5552,67 @@ function Drawer({
   side = 'right',
   style
 }) {
+  const drawerRef = useFocusTrap(open, onClose);
+  const titleId = ReactRef.useId();
   if (!open) return null;
-  return h("div", {
+  return /*#__PURE__*/React.createElement("div", {
     role: "presentation",
-    style: { position: 'fixed', inset: 0, background: 'rgba(14,28,43,.32)', zIndex: 45 }
-  }, h("aside", {
+    style: {
+      position: 'fixed',
+      inset: 0,
+      background: 'rgba(14,28,43,.32)',
+      zIndex: 45
+    }
+  }, /*#__PURE__*/React.createElement("aside", {
+    ref: drawerRef,
+    tabIndex: -1,
     role: "dialog",
-    "aria-label": title,
-    style: mergeStyle({ position: 'absolute', top: 0, bottom: 0, [side]: 0, width: 'min(380px, 92vw)', background: 'var(--tha-white)', borderLeft: side === 'right' ? '1px solid var(--border-2)' : 0, borderRight: side === 'left' ? '1px solid var(--border-2)' : 0, boxShadow: 'var(--shadow-3)', padding: 20 }, style)
-  }, h("header", {
-    style: { display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 16, marginBottom: 18 }
-  }, h("h2", {
-    style: { margin: 0, font: '700 20px/1.2 var(--font-sans)' }
-  }, title), h("button", {
+    "aria-modal": "true",
+    "aria-labelledby": titleId,
+    style: mergeStyle({
+      '--focus-ring': 'var(--tha-navy)',
+      boxSizing: 'border-box',
+      position: 'absolute',
+      top: 0,
+      bottom: 0,
+      [side]: 0,
+      width: 'min(380px, 92vw)',
+      overflowY: 'auto',
+      background: 'var(--tha-white)',
+      borderLeft: side === 'right' ? '1px solid var(--border-2)' : 0,
+      borderRight: side === 'left' ? '1px solid var(--border-2)' : 0,
+      boxShadow: 'var(--shadow-3)',
+      padding: 20
+    }, style)
+  }, /*#__PURE__*/React.createElement("header", {
+    style: {
+      display: 'flex',
+      justifyContent: 'space-between',
+      alignItems: 'center',
+      gap: 16,
+      marginBottom: 18
+    }
+  }, /*#__PURE__*/React.createElement("h2", {
+    id: titleId,
+    style: {
+      margin: 0,
+      font: '700 20px/1.2 var(--font-sans)',
+      color: 'var(--fg-1)'
+    }
+  }, title), /*#__PURE__*/React.createElement("button", {
     type: "button",
     onClick: onClose,
     "aria-label": "Close",
-    style: { width: 32, height: 32, border: 0, background: 'var(--tha-navy-050)', cursor: 'pointer' }
+    style: {
+      flex: 'none',
+      width: 32,
+      height: 32,
+      border: 0,
+      background: 'var(--tha-navy-050)',
+      color: 'var(--fg-1)',
+      cursor: 'pointer',
+      font: '700 18px/1 var(--font-sans)'
+    }
   }, "x")), children));
 }
 function Menu({
@@ -4582,44 +5620,61 @@ function Menu({
   items = [],
   style
 }) {
-  const [open, setOpen] = React.useState(false);
-  return h("div", {
-    style: mergeStyle({ position: 'relative', display: 'inline-block' }, style)
-  }, h(AppButton, {
+  return /*#__PURE__*/React.createElement(PopupMenu, {
+    label: label,
     variant: "neutral",
-    size: "sm",
-    onClick: () => setOpen(!open),
-    "aria-expanded": open
-  }, label), open ? h("div", {
-    role: "menu",
-    style: { position: 'absolute', right: 0, top: 'calc(100% + 6px)', minWidth: 180, background: 'var(--tha-white)', border: '1px solid var(--border-2)', boxShadow: 'var(--shadow-2)', zIndex: 10 }
-  }, items.map(item => h("button", {
-    key: item.label,
-    type: "button",
-    role: "menuitem",
-    onClick: item.onSelect,
-    style: { width: '100%', padding: '11px 12px', border: 0, borderBottom: '1px solid var(--border-3)', background: 'transparent', textAlign: 'left', color: item.danger ? 'var(--danger)' : 'var(--fg-1)', font: '600 13px/1 var(--font-sans)', cursor: 'pointer' }
-  }, item.label))) : null);
+    items: items,
+    gap: 6,
+    minWidth: 180,
+    itemStyle: {
+      padding: '11px 12px'
+    },
+    style: style
+  });
 }
+
+/* Without a visible label, pass aria-label so the bar has a name. */
 function ProgressBar({
   value = 0,
   max = 100,
   label,
+  'aria-label': ariaLabel,
   style
 }) {
+  const labelId = ReactRef.useId();
   const pct = Math.max(0, Math.min(100, Math.round(value / max * 100)));
-  return h("div", {
-    style: mergeStyle({ display: 'grid', gap: 8 }, style)
-  }, label ? h("div", {
-    style: { display: 'flex', justifyContent: 'space-between', font: '600 12px/1 var(--font-sans)', color: 'var(--fg-2)' }
-  }, h("span", null, label), h("span", null, pct, "%")) : null, h("div", {
+  return /*#__PURE__*/React.createElement("div", {
+    style: mergeStyle({
+      display: 'grid',
+      gap: 8
+    }, style)
+  }, label ? /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: 'flex',
+      justifyContent: 'space-between',
+      font: '600 12px/1 var(--font-sans)',
+      color: 'var(--fg-2)'
+    }
+  }, /*#__PURE__*/React.createElement("span", {
+    id: labelId
+  }, label), /*#__PURE__*/React.createElement("span", null, pct, "%")) : null, /*#__PURE__*/React.createElement("div", {
     role: "progressbar",
+    "aria-label": label ? undefined : ariaLabel || 'Progress',
+    "aria-labelledby": label ? labelId : undefined,
     "aria-valuenow": value,
     "aria-valuemin": 0,
     "aria-valuemax": max,
-    style: { height: 8, background: 'var(--tha-navy-100)', overflow: 'hidden' }
-  }, h("div", {
-    style: { width: `${pct}%`, height: '100%', background: 'var(--tha-lime)' }
+    style: {
+      height: 8,
+      background: 'var(--tha-navy-100)',
+      overflow: 'hidden'
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      width: `${pct}%`,
+      height: '100%',
+      background: 'var(--tha-navy)'
+    }
   })));
 }
 function Spinner({
@@ -4627,59 +5682,49 @@ function Spinner({
   size = 24,
   style
 }) {
-  return h("span", {
+  return /*#__PURE__*/React.createElement("span", {
     role: "status",
     "aria-label": label,
-    style: mergeStyle({ display: 'inline-grid', placeItems: 'center', width: size, height: size }, style)
-  }, h("span", {
-    style: { width: size, height: size, border: '3px solid var(--tha-navy-100)', borderTopColor: 'var(--tha-navy)', borderRadius: 'var(--radius-pill)', animation: 'tha-spin 900ms linear infinite' }
+    style: mergeStyle({
+      display: 'inline-grid',
+      placeItems: 'center',
+      width: size,
+      height: size
+    }, style)
+  }, /*#__PURE__*/React.createElement("span", {
+    style: {
+      width: size,
+      height: size,
+      border: '3px solid var(--tha-navy-100)',
+      borderTopColor: 'var(--tha-navy)',
+      borderRadius: 'var(--radius-pill)',
+      animation: 'tha-spin 900ms linear infinite'
+    }
   }));
 }
 function Skeleton({
   lines = 3,
   style
 }) {
-  return h("div", {
+  return /*#__PURE__*/React.createElement("div", {
     "aria-hidden": "true",
-    style: mergeStyle({ display: 'grid', gap: 8 }, style)
-  }, Array.from({ length: lines }, (_, index) => h("span", {
+    style: mergeStyle({
+      display: 'grid',
+      gap: 8
+    }, style)
+  }, Array.from({
+    length: lines
+  }, (_, index) => /*#__PURE__*/React.createElement("span", {
     key: index,
-    style: { height: 12, width: index === lines - 1 ? '64%' : '100%', background: 'var(--tha-navy-100)', display: 'block' }
+    style: {
+      height: 12,
+      width: index === lines - 1 ? '64%' : '100%',
+      background: 'var(--tha-navy-100)',
+      display: 'block'
+    }
   })));
 }
-Object.assign(__ds_scope, {
-  AppButton,
-  TextField,
-  TextareaField,
-  SelectField,
-  DateField,
-  FileField,
-  SliderField,
-  Checkbox,
-  RadioGroup,
-  Toggle,
-  Tabs,
-  Breadcrumbs,
-  Pagination,
-  Sidebar,
-  MobileMenu,
-  AlertBanner,
-  Toast,
-  Modal,
-  Tooltip,
-  Popover,
-  DataTable,
-  DataList,
-  Avatar,
-  Badge,
-  Divider,
-  Accordion,
-  Drawer,
-  Menu,
-  ProgressBar,
-  Spinner,
-  Skeleton
-});
+Object.assign(__ds_scope, { AppButton, TextField, TextareaField, SelectField, DateField, FileField, SliderField, Checkbox, RadioGroup, Toggle, Tabs, Breadcrumbs, Pagination, Sidebar, MobileMenu, AlertBanner, Toast, Modal, Tooltip, Popover, DataTable, DataList, Avatar, Badge, Divider, Accordion, Drawer, Menu, ProgressBar, Spinner, Skeleton });
 })(); } catch (e) { __ds_ns.__errors.push({ path: "ui_kits/app/AppUI.jsx", error: String((e && e.message) || e) }); }
 
 __ds_ns.AppButton = __ds_scope.AppButton;

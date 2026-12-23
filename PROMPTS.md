@@ -38,7 +38,7 @@ THE ONE IDEA: [one sentence: what a reader takes away in two seconds].
 SURFACE: flat [Deep Navy #182D43 / Teal #145F7B / Purple #6103B9 / Lime #D2EB00 / Aqua #86FFF1 / Violet #CB65FF], edge to edge. ONE accent colour: [Lime #D2EB00 / Aqua #86FFF1 / …]. Type is [white / Deep Navy #182D43]. No other colours.
 
 TEXT — render EXACTLY these words and no others. Do not add, drop, reword, shorten or translate anything. No other text anywhere: no labels, pills, badges, captions, slogans, signatures, handwriting, fake newspaper text.
-- Series marker, top-left, small, clean geometric sans (Poppins) Medium, [white at 85% — 70% fails contrast on teal]: "[Name · n/N]"
+- Series marker, top-left, small, clean monospace (JetBrains Mono), [white at 85% — 70% fails contrast on teal]: "[Name · n/N]"
 - [Hero figure, very large, Poppins ExtraBold, in the accent colour: "[12]"]   (optional)
 - Headline, large, Poppins Bold, [white]: "[the headline]". The word "[word]" in an elegant italic serif (Libre Baskerville Italic), in the accent colour. Every other word is sans.
 - [Support line, small, Poppins Regular: "[at most 8 words]"]   (optional)
@@ -67,7 +67,7 @@ THE ONE IDEA: trust earns more than attention does.
 SURFACE: flat Deep Navy #182D43, edge to edge. ONE accent colour: Lime #D2EB00. Type is white. No other colours.
 
 TEXT — render EXACTLY these words and no others. Do not add, drop, reword, shorten or translate anything. No other text anywhere.
-- Series marker, top-left, small, Poppins Medium, white at 85%: "Point of view · 1/5"
+- Series marker, top-left, small, clean monospace (JetBrains Mono), white at 85%: "Point of view · 1/5"
 - Headline, large, Poppins Bold, white: "Trust beats attention, every time." The word "attention" in Libre Baskerville Italic, in Lime #D2EB00. Every other word is sans.
 That is 5 words. The maximum is 15.
 

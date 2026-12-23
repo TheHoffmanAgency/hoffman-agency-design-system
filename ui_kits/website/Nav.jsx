@@ -5,7 +5,7 @@ const { useState: useNavState } = React;
 export function Nav({ onNavigate, active }) {
   const [open, setOpen] = useNavState(false);
   const links = ['Work', 'Services', 'Thinking', 'About', 'Careers'];
-  const go = (dest) => { onNavigate(dest); setOpen(false); };
+  const go = (dest) => { if (onNavigate) onNavigate(dest); setOpen(false); };
   return (
     <nav className="tha-nav" style={{
       display: 'flex', alignItems: 'center', justifyContent: 'space-between',
@@ -24,7 +24,7 @@ export function Nav({ onNavigate, active }) {
         aria-label={open ? 'Close menu' : 'Open menu'}
         onClick={() => setOpen(o => !o)}
         style={{
-          background: 'none', border: '1px solid var(--border-2)',
+          background: 'none', border: '1px solid var(--tha-navy-400)',
           borderRadius: 6, width: 44, height: 44, cursor: 'pointer', color: 'var(--tha-navy)',
         }}
       >
@@ -45,7 +45,9 @@ export function Nav({ onNavigate, active }) {
               color: active === l.toLowerCase() ? 'var(--tha-navy)' : 'var(--fg-2)',
               letterSpacing: '-.005em',
               padding: '0 6px 6px',
-              borderBottom: active === l.toLowerCase() ? '2px solid var(--tha-lime)' : '2px solid transparent',
+              /* the lime rule alone is 1.3:1 on paper; the navy edge under it carries the state */
+              borderBottom: active === l.toLowerCase() ? '2px solid var(--tha-navy)' : '2px solid transparent',
+              boxShadow: active === l.toLowerCase() ? 'inset 0 -3px 0 var(--tha-lime)' : 'none',
             }}
           >{l}</button>
         ))}
