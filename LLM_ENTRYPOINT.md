@@ -18,7 +18,7 @@ Reading this on GitHub, with no copy of the files? Everything you need is public
 - The start files in the table below work on their own. With no repository beside them, they load everything from the live site. Copy the whole file, keep the scripts in its `<head>` and its `../../` paths, and rewrite every word and number.
 - The 49 house photos are listed in `assets/photography/README.md`.
 - Put the person's own pictures inside the file as `data:` addresses. A picture saved beside the file won't load.
-- Replace every sample contact address. Ask the person which one to use.
+- `hello@hoffman.com` and `hoffman.com` are the agency's contact details, so keep them unless the person gives others. Replace `name@hoffman.com` with a real person's address.
 - For a PDF, open the file in Chrome and print to PDF with background graphics on: one page per slide, tile or sheet. LinkedIn takes the tile PDF as a document post.
 - On a page you write yourself, use full live addresses and `<body class="tha tha-scope">`. Without those classes, headings, links and `<em>` lose the brand type. For the kit's components, start from `ui_kits/website/index.html` instead: their logos load only there. `.tha-btn` only adds hover and press colours, so copy the rest of the button's style from `ui_kits/website/Button.jsx`.
 - A chat's preview pane may block outside files, so the page can look plain or blank there. Tell the person to download the file and open it in a browser, online.

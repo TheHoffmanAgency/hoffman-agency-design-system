@@ -21,6 +21,16 @@ Everything that's changed in the Hoffman design system, newest first.
 > If one rule landed in several files, list every file. Versioning rules:
 > `CONTRIBUTING.md` → Versioning.
 
+## 2026-12-24 — Every template shows hello@hoffman.com and hoffman.com (v3.3.0 → v3.3.1)
+
+The deck and the one-pager gave a different address from the website and the brand tour. Asked which to show, Takeo Apitzsch chose: "Use hoffman.com".
+
+### One contact address — `templates/deck/Deck.dc.html`, `templates/one-pager/OnePager.dc.html`, `LLM_ENTRYPOINT.md`
+- Deck closing slide and all three one-pager footers: `hello@hoffman.agency` → `hello@hoffman.com`, and `thehoffmanagency.com` → `hoffman.com`.
+- `LLM_ENTRYPOINT.md`: assistants keep these details unless the person gives others. It told them to ask every time.
+
+Patch: a correction to sample text; no rule, token or component changed.
+
 ## 2026-12-24 — The repository link alone is enough to build decks, websites and PowerPoint (v3.2.0 → v3.3.0)
 
 Takeo Apitzsch: "The way we use it is to reference the git link in ChatGPT or Claude to build decks and designs and websites." Then: "Fix the link problems." Test builds that had only the link came out blank, in the wrong type, or stuck on an export step only Claude Design has.
