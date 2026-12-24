@@ -26,7 +26,7 @@ Drop a labeled `.tha-placeholder` where each image belongs (`AGENTS.md Section 4
 
 ## Two kinds of image — don't confuse them
 - **Illustration** (the house style below) — flat editorial illustration for a **concept or metaphor**: "why now," "the choice," a tension, an idea. This is what the AI generates by default.
-- **Photograph** — candid, natural-light, bright high-key (neutral white balance, never an amber grade), business-casual real people and places (`README.md` → Imagery direction) — for real teams, offices, events. Use a photo placeholder when a real photo is needed; never illustrate a real, named person. Build photo prompts from the photography seeds in `PROMPTS.md`.
+- **Photograph** — candid, natural-light, bright high-key (neutral white balance, never an amber grade), business-casual real people and places (`README.md` → Imagery direction) — for real teams, offices, events. The 49 house photos are listed in [`assets/photography/README.md`](./assets/photography/README.md): check there first. Use a photo placeholder when a real photo is needed; never illustrate a real, named person. Build photo prompts from the photography seeds in `PROMPTS.md`.
 
 ## The Hoffman house illustration style
 The documented default when the user hasn't supplied their own samples.

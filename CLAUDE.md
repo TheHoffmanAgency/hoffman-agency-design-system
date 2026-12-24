@@ -29,7 +29,7 @@ Then read by task:
 - **`_ds_bundle.js`** — compiled components on `window.HoffmanAgencyDesignSystem_d10f7f`.
 
 ## Do NOT hand-edit
-`_ds_bundle.js`, `_ds_manifest.json`, `_adherence.oxlintrc.json` are generated. Edit the sources; after a `ui_kits/**/*.jsx` change run `node tools/sync_bundle.js`.
+`_ds_bundle.js`, `_ds_manifest.json`, `_adherence.oxlintrc.json` are generated. Edit the sources; after changing `ui_kits/**/*.jsx`, `assets/emoji/fluent-emoji.js`, `slides/deck-stage.js` or `slides/image-slot.js`, run `node tools/sync_bundle.js`.
 
 ## 🔒 Confidential
 `references/` is the owner's private source material. **Never** export, copy, bundle, publish, or include it in any deliverable. Read for context only.

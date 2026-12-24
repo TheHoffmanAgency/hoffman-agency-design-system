@@ -1,10 +1,12 @@
 # The Hoffman Agency — Design System
 
+**AI assistants (ChatGPT, Claude and others): open [`LLM_ENTRYPOINT.md`](LLM_ENTRYPOINT.md) first.** It routes decks, designs, websites and PowerPoint, and says how to build when all you have is this link.
+
 <p align="center">
   <img src="./assets/readme/hero.svg" width="100%" alt="The Hoffman Agency Design System — brand tokens, 56 slide layouts, and the rules an LLM needs to build on-brand.">
 </p>
 
-**Version 3.2.0** · [full history in `CHANGELOG.md`](CHANGELOG.md) · components work by keyboard and reflow on phones, and `node tools/sync_bundle.js` rebuilds them in the bundle. Since 3.1 a native PowerPoint template ships: `templates/powerpoint/Hoffman.potx`, built from the `POWERPOINT.md` theme and the layout contracts, for decks made inside PowerPoint. The handover release (3.0) still stands: **the repository is the master from here**, it renders and checks on any machine with nothing installed (`vendor/`, `tools/`), the standalone Brand Tour boots, and the other generated files are frozen. Start at `HANDOVER.md`.
+**Version 3.3.0** · [full history in `CHANGELOG.md`](CHANGELOG.md) · the repository link alone is enough to build from: start files saved on their own load from the live site. Components work by keyboard and reflow on phones, and `node tools/sync_bundle.js` rebuilds the bundle. Since 3.1 a native PowerPoint template ships: `templates/powerpoint/Hoffman.potx` (and `Hoffman.pptx`, for tools that refuse a `.potx`), built from the `POWERPOINT.md` theme and the layout contracts, for decks made inside PowerPoint. The handover release (3.0) still stands: **the repository is the master from here**, it renders and checks on any machine with nothing installed (`vendor/`, `tools/`), the standalone Brand Tour boots, and the other generated files are frozen. Maintainers: start at `HANDOVER.md`.
 
 **Ownership** · Owned and maintained by **Takeo Apitzsch**, Chief Digital + AI Officer, APAC, at The Hoffman Agency ([tapitzsch@hoffman.com](mailto:tapitzsch@hoffman.com) · [linkedin.com/in/takeoa](https://www.linkedin.com/in/takeoa/)). For questions or changes, contact the maintainer or open a pull request; `HANDOVER.md` and `CONTRIBUTING.md` explain how the system is kept.
 
@@ -127,7 +129,7 @@ use the routing rules below.
 | If the user asks for | Use these rules first | Do not do this |
 |---|---|---|
 | Slides, decks, PowerPoint, Keynote | `AGENTS.md` + `LAYOUTS.md`; if unavailable, use the slide quick rules below | Do not apply web whitespace/type scale |
-| Native PowerPoint / `.pptx` / `.potx` (the file itself) | `POWERPOINT.md` first, then `AGENTS.md` + `LAYOUTS.md`; place logos via `assets/asset-manifest.json`, layouts via `templates/powerpoint/layout-manifest.json` | Do not paint shapes on a generic Office theme, stretch logos, or invent layouts under a named code |
+| Native PowerPoint / `.pptx` / `.potx` (the file itself) | `POWERPOINT.md` first, then `AGENTS.md` + `LAYOUTS.md`; start from `templates/powerpoint/Hoffman.pptx` and fill its layouts | Do not paint shapes on a generic Office theme, stretch logos, or invent layouts under a named code |
 | Marketing site or landing page | `DESIGN.md`, `colors_and_type.css`, `ui_kits/website/` | Do not use dashboard density |
 | Product app, dashboard, portal, workflow UI | `DESIGN.md`, `ui_kits/app/`, `ui_kits/app/COMPONENTS.md` | Do not start with a marketing hero |
 | Social tile or carousel | `AGENTS.md` Section 20, then `templates/social-tile/` (+ `PROMPTS.md` if an image model is involved) | Subtract, don't fill: one idea, ≤4 elements, ≤15 words per tile; count with `tools/tile_count.js` |
@@ -195,7 +197,7 @@ CONTRIBUTING.md         · repo maintenance rules: what to edit, how to validate
 CHANGELOG.md            · dated record of repo maintenance and system changes
 package.json            · package name + canonical SemVer version number
 colors_and_type.css     · all color + type tokens as CSS variables (the compiled token source)
-_ds_bundle.js · _ds_manifest.json · _adherence.oxlintrc.json   · GENERATED — do not hand-edit. `node tools/sync_bundle.js` rebuilds the component part of the bundle from the JSX; the rest is frozen
+_ds_bundle.js · _ds_manifest.json · _adherence.oxlintrc.json   · GENERATED — do not hand-edit. `node tools/sync_bundle.js` rebuilds the code in the bundle from its sources; the other two are frozen
 
 docs/                   · portable exports + demos — self-contained, NOT part of the compiled system
   portable-brand-brief-social.md      · paste-anywhere brand brief for social tiles (Lovart, ChatGPT, Gemini) — carries the per-tile budget
@@ -225,7 +227,7 @@ assets/
   annotations/                      · 76 hand-drawn marks across 6 categories
     underline·circle·arrow·tick·cross·accent   · 13·15·14·11·11·12
   house-style/                      · 36 worked examples of the house illustration style + the master prompt (see IMAGERY.md)
-  photography/                      · 49 house photographs across the VI deck's four categories — see PROMPTS.md for the treatment and the per-city notes
+  photography/                      · 49 house photographs across the VI deck's four categories, listed one by one in its README.md — see PROMPTS.md for the treatment and the per-city notes
     cities/                         · 16 outdoor street shots, one per office hoffman.com lists — market recognisability (see AGENTS.md 3.5)
     moments/                        · 6 'HA Moments' — culture, celebration, the team being people (VI deck slide 26)
     storyteller/                    · 6 studio portraits on solid brand backdrops (VI deck slides 27–28)
@@ -249,13 +251,13 @@ preview/                · Design System tab — one @dsCard per token/brand gro
 
 templates/              · reusable DC starting points consuming projects copy (each <slug>/<Slug>.dc.html + ds-base.js)
   deck/                 · Deck.dc.html — the 56-layout presentation library (L01–L59); the ONE deck template — carries the Presenter/Document Mode toggle + the balloon cover (+ deck-stage.js, ds-base.js, support.js)
-  powerpoint/           · layout-manifest.json — machine-readable contracts for all 56 layouts (slots, tiers, coords, surface/logo) for native-`.pptx` tools that can't consume Deck.dc.html. `Hoffman.potx` is the binary template built from `POWERPOINT.md Section 2` + the manifests by `tools/build_powerpoint_template.py` (38 named layouts for 20 of the codes, each with an example slide); `Hoffman-layouts.jpg` is its contact sheet, `potx-index.json` its placeholder index, `media/` the PNG renders it embeds
+  powerpoint/           · layout-manifest.json — machine-readable contracts for all 56 layouts (slots, tiers, coords, surface/logo) for native-`.pptx` tools that can't consume Deck.dc.html. `Hoffman.potx` is the binary template built from `POWERPOINT.md Section 2` + the manifests by `tools/build_powerpoint_template.py` (38 named layouts for 20 of the codes, each with an example slide); `Hoffman.pptx` is the same file saved as a presentation, for python-pptx and other tools that refuse a `.potx`; `Hoffman-layouts.jpg` is its contact sheet, `potx-index.json` its placeholder index, `media/` the PNG renders it embeds
   one-pager/            · OnePager.dc.html — print, Letter
   social-tile/          · SocialTile.dc.html — ten square social tiles, every one inside the Section 20 budget
   brand-tour/           · BrandTour.dc.html — the "Interactive brand tour": a self-contained, clickable app-style walkthrough of the whole system (23 screens; explorer/presenter, nav, hints, motion tweaks). Self-contained (inlined tokens + slim font set) so it also exports to one standalone file — see `Hoffman Brand Tour.html` at the repo root
 
 tools/                  · checks you run, not files you load
-  sync_bundle.js        · rebuilds the components in _ds_bundle.js from ui_kits/**/*.jsx; --check reports drift. Needs Node, no install
+  sync_bundle.js        · rebuilds the components and the emoji, deck-stage and image-slot scripts in _ds_bundle.js; --check reports drift. Needs Node, no install
   title_check.js        · title line-break check (AGENTS.md Section 2.5) — paste into any browser console or run under headless Chrome; no install
   title_check.py        · the same check as a CI runner through Playwright (the one tool with an install: requirements.txt)
   requirements.txt      · Playwright pin for title_check.py only
@@ -282,11 +284,11 @@ uploads/                · scratch · master-only, not in this repository — tr
 vendor/                 · React 18.3.1, ReactDOM 18.3.1, Babel standalone 7.29.0 — the three runtime libraries, kept local so every template renders with no network (vendor/README.md has the hashes)
 ```
 
-**What needs the network, and what does not.** Nothing in the system needs a connection to render: fonts (`fonts/`), emoji (`assets/emoji/`), photography (`assets/photography/`) and the three runtime libraries (`vendor/`) all ship in the repo, and every loader tries the local copy first and the pinned CDN second. The exceptions are deliberate: the Google Fonts `@import` in `colors_and_type.css` for the mono and CJK fallbacks (a system font stands in offline), `preview/fluent-emoji-library.html` (browses all 1,595 upstream emoji; only the curated 75 are vendored), and a standalone Brand Tour mailed on its own (it inlines everything except React, which it fetches from unpkg). Using the system needs no Node; only `tools/sync_bundle.js`, for people changing components, does. Python is used only by three helper scripts (`tools/requirements.txt`).
+**What needs the network, and what does not.** Nothing in the system needs a connection to render: fonts (`fonts/`), emoji (`assets/emoji/`), photography (`assets/photography/`) and the three runtime libraries (`vendor/`) all ship in the repo, and every loader tries the local copy first, then (in the start files) the live site, then the pinned CDN. The exceptions are deliberate: the Google Fonts `@import` in `colors_and_type.css` for the mono and CJK fallbacks (a system font stands in offline), `preview/fluent-emoji-library.html` (browses all 1,595 upstream emoji; only the curated 75 are vendored), and a standalone Brand Tour mailed on its own (it inlines everything except React, which it fetches from unpkg). Using the system needs no Node; only `tools/sync_bundle.js`, for people changing components, does. Python is used only by four helper scripts (`tools/requirements.txt`).
 
 ## Validation
 
-**Since the November 2026 handover there is no compiler.** The Claude Design master that compiled `_ds_bundle.js`, `_ds_manifest.json` and `_adherence.oxlintrc.json` stayed with the author's account, so those three files and `templates/*/support.js` are frozen artifacts: edit them only mechanically (a path, a pin, a documented repair) and say so in the changelog. The one part with a rebuild is the components in `_ds_bundle.js`: after any change to `ui_kits/**/*.jsx`, run `node tools/sync_bundle.js`, which compiles them with the Babel in `vendor/`. The sources they were built from (`ui_kits/**/*.jsx`, `colors_and_type.css`, the `@dsCard`/`@template` comments) are all here if someone later writes a builder. Historical note on how validation used to work: this system was compiled and validated by the design-system compiler, which ran on the Claude Design master: it regenerates `_ds_bundle.js`, `_ds_manifest.json`, and `_adherence.oxlintrc.json` and reports catalog, manifest, and metadata issues on every change. The repo has no validator of its own (the Node tooling was removed in v2.3.2), so a repo-side change is checked when it reaches the master. Before shipping anything visual, run the `CHECKLIST.md` gate. The generated files should always come from the compiler; if it is unavailable and a generated export must be synced manually, keep the change mechanical.
+**Since the November 2026 handover there is no compiler.** The Claude Design master that compiled `_ds_bundle.js`, `_ds_manifest.json` and `_adherence.oxlintrc.json` stayed with the author's account, so those three files and `templates/*/support.js` are frozen artifacts: edit them only mechanically (a path, a pin, a documented repair) and say so in the changelog. The one part with a rebuild is the code in `_ds_bundle.js`: after any change to `ui_kits/**/*.jsx` or to the emoji, deck-stage or image-slot script, run `node tools/sync_bundle.js`, which compiles them with the Babel in `vendor/`. The sources they were built from (`ui_kits/**/*.jsx`, `colors_and_type.css`, the `@dsCard`/`@template` comments) are all here if someone later writes a builder. Historical note on how validation used to work: this system was compiled and validated by the design-system compiler, which ran on the Claude Design master: it regenerates `_ds_bundle.js`, `_ds_manifest.json`, and `_adherence.oxlintrc.json` and reports catalog, manifest, and metadata issues on every change. The repo has no validator of its own (the Node tooling was removed in v2.3.2), so a repo-side change is checked when it reaches the master. Before shipping anything visual, run the `CHECKLIST.md` gate. The generated files should always come from the compiler; if it is unavailable and a generated export must be synced manually, keep the change mechanical.
 
 ---
 
@@ -370,7 +372,7 @@ The brand has three distinct copy moves used to keep slides feeling distinctivel
 
 ### Type
 - **Sans:** **Poppins** — the brand workhorse. Used for headlines, body, UI. Geometric, friendly, wide weight range (300–800). Set display sizes in 700/800 with tight letter-spacing (-0.02em).
-- **Serif:** **Libre Baskerville — italic only.** Never set upright. Used strictly to mark the **emphasis** inside an otherwise Poppins headline — the key word *or* the short phrase that carries the meaning, chosen by sense and sound rather than a fixed count (one emphasis per line, never scattered) — and for pull-quotes. This is where Hoffman gets expressive. In CSS, use `<em>` or the `.tha-em-serif` utility — both resolve to Baskerville italic.
+- **Serif:** **Libre Baskerville — italic only.** Never set upright. Used strictly to mark the **emphasis** inside an otherwise Poppins headline — the key word *or* the short phrase that carries the meaning, chosen by sense and sound rather than a fixed count (one emphasis per line, never scattered) — and for pull-quotes. This is where Hoffman gets expressive. In CSS, use `<em>` (inside `<body class="tha">` or `.tha-scope`) or the `.tha-em-serif` utility — both resolve to Baskerville italic.
 - **Japanese:** **M PLUS 2** — ホフマンジャパン. Same weight range as Poppins.
 - **Other CJK / multilingual:** **Noto Sans** family (Noto Sans KR for Korean, Noto Sans SC for Simplified Chinese, Noto Sans TC for Traditional Chinese). Use the CSS vars `--font-jp` and `--font-cjk` so the stack falls back gracefully.
 - **Mono:** JetBrains Mono — code, tiny metadata, case-study stats. Captions are Poppins 500 (`--caption`).
@@ -568,7 +570,7 @@ The brand's *real* iconographic language is the library of **76 hand-drawn annot
 - **Type is confirmed and self-hosted.** Brand fonts are **Poppins** (sans — self-hosted from `fonts/Poppins-*.ttf`, 18 weight×style files, `@font-face`-registered in `colors_and_type.css`) and **Libre Baskerville** (serif — self-hosted variable fonts from `fonts/LibreBaskerville-*.ttf`). Baskerville is used in **italic only** in practice; regular/bold are registered for completeness. JetBrains Mono, M PLUS 2 and Noto Sans are the only families loaded from Google Fonts (utility/multilingual faces). A Google-Fonts fallback for Poppins is documented in `fonts/README.md` if a project prefers CDN delivery.
 - **No codebase or website** was attached, so the `ui_kits/website/` interpretation is derived from the brand guidelines — not a 1:1 recreation of a live property.
 - **Iconography is `assets/icons/`** (1,595 Fluent Flat SVGs, MIT), settled in v2.22.0. Lucide is retired. If Hoffman adopts a custom icon set, it replaces this one.
-- **Photography placeholders** — I've used unsplash-style placeholders in UI kit mocks. Swap with real talent/campaign photography.
+- **Photography** — the UI kits use the house photos in `assets/photography/`. Swap in real talent or campaign photography when you have it.
 - Color accessibility: **lime on white fails WCAG for text.** I've already gated `--fg-accent` to the darker lime-600 for this reason. Design flags lime-on-white warnings in future QA.
 
 ---

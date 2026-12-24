@@ -43,7 +43,7 @@ In practice, Libre Baskerville is used **italic only**, as the emphasis (a key w
 
 ## Web / HTML
 
-This is the only case the `@font-face` blocks in `colors_and_type.css` solve on their own. Link `colors_and_type.css`; the browser loads the `.ttf` files from this folder. Poppins is the workhorse for structure + body; `<em>` maps to Libre Baskerville Italic for the emphasis move (a key word or short phrase). Nothing else to do.
+This is the only case the `@font-face` blocks in `colors_and_type.css` solve on their own. Link `colors_and_type.css`; the browser loads the `.ttf` files from this folder. Poppins is the workhorse for structure + body; `<em>` maps to Libre Baskerville Italic for the emphasis move (a key word or short phrase), inside `<body class="tha">` or `.tha-scope`. Nothing else to do.
 
 ---
 

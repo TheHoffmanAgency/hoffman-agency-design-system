@@ -8,8 +8,10 @@ templates/powerpoint/layout-manifest.json, with example slides.
 Geometry is authored in px on the 1920x1080 canvas (1pt = 2px) and converted to
 EMU, so it reads the same as templates/deck/Deck.dc.html.
 
-    python3 tools/build_powerpoint_template.py             # writes Hoffman.potx + potx-index.json
-    python3 tools/build_powerpoint_template.py --pptx X    # also a .pptx copy, for rendering checks
+    python3 tools/build_powerpoint_template.py             # writes Hoffman.potx, Hoffman.pptx + potx-index.json
+    python3 tools/build_powerpoint_template.py --pptx X    # also a copy at X, for rendering checks
+
+Hoffman.pptx is the same file declared as a presentation, because python-pptx refuses to open a .potx.
 
 The package itself needs only the standard library. The example slides need
 python-pptx (tools/requirements.txt); without it the template is written with a
@@ -19,6 +21,7 @@ single cover slide and the script says so.
 import argparse
 import json
 import os
+import shutil
 import zipfile
 from xml.sax.saxutils import escape
 
@@ -208,16 +211,16 @@ class Layout:
             % (self.nid(), xfrm(x1, y, x2 - x1, 0), 4 * EMU, fill(color)))
 
     # -- shared text recipes --------------------------------------------------
-    def eyebrow(self, x=M, y=M, w=1200, color=None, prompt='EYEBROW · 2-4 WORDS'):
+    def eyebrow(self, x=M, y=M, w=1200, color=None, prompt='EYEBROW · 2-4 WORDS', words=4):
         self.text('Eyebrow', 'body', x, y, w, 30, level(1, LABEL, color or self.s['label'], bold=True, caps=True, spc=150),
-                  prompt, idx=13, words=4)
+                  prompt, idx=13, words=words)
 
     def title(self, x, y, w, h, size=TITLE, color=None, anchor='t', ph='title', align='l',
-              prompt='Headline with a point of view, max 8 words', box=None, inset=(0, 0, 0, 0), alpha=None, ln=82):
+              prompt='Headline with a point of view, max 8 words', box=None, inset=(0, 0, 0, 0), alpha=None, ln=82, words=8):
         track = -size * (3.0 if size >= 80 else 2.5 if size >= 50 else 2.0)
         self.text('Title', ph, x, y, w, h,
                   level(1, size, color or self.s['fg'], bold=size < 60, spc=track, font=XBOLD if size >= 60 else '+mj-lt', ln=ln, align=align),
-                  prompt, anchor=anchor, box=box, inset=inset, alpha=alpha, words=8)
+                  prompt, anchor=anchor, box=box, inset=inset, alpha=alpha, words=words)
 
     def header(self, w=1500, prompt='Headline with a point of view, max 8 words'):
         self.eyebrow()
@@ -256,10 +259,10 @@ class Layout:
 
 # ============================================================ SPEC: the layouts
 IMG = {  # art-direction prompt per slot shape: Type · Aspect · generate WxHpx (AGENTS.md Section 4)
-    'tall':   'Image · 4:5 · generate 1080×1350px — candid, natural light, warm grade, business-casual',
-    'narrow': 'Image · 3:4 · generate 1080×1440px — candid, natural light, warm grade, business-casual',
-    'half':   'Image · 1:1 · generate 1280×1280px — candid, natural light, warm grade, business-casual',
-    'wide':   'Image · 16:9 · generate 1920×1080px — candid, natural light, warm grade, business-casual',
+    'tall':   'Image · 4:5 · generate 1080×1350px — candid, natural light, bright, neutral white balance, business-casual',
+    'narrow': 'Image · 3:4 · generate 1080×1440px — candid, natural light, bright, neutral white balance, business-casual',
+    'half':   'Image · 1:1 · generate 1280×1280px — candid, natural light, bright, neutral white balance, business-casual',
+    'wide':   'Image · 16:9 · generate 1920×1080px — candid, natural light, bright, neutral white balance, business-casual',
     'emoji':  'Fluent emoji (PNG from assets/emoji/3d)',
 }
 COLS = [M, 680, 1288]  # three-column grid, 560 wide, 48 gutter
@@ -284,7 +287,7 @@ def build_layouts():
             y.storyline()
         else:
             emoji(y)
-        y.eyebrow(prompt='CLIENT · ENGAGEMENT · DATE')
+        y.eyebrow(prompt='CLIENT · ENGAGEMENT · DATE', words=6)
         y.title(M, 180, 1776, 520, COVER, anchor='b', ph='ctrTitle', prompt='The deck’s one idea.')
         y.text('Subtitle', 'subTitle', M, 732, 940, 150, level(1, SUBHEAD, y.s['soft'], ln=95),
                'One line that frames the idea, max 14 words', idx=1, words=14)
@@ -296,14 +299,14 @@ def build_layouts():
         y = add('L02 Section · %s' % surface, surface, 'Start a new part. One or two words. Rotate the colour from section to section.', 'secHead')
         emoji(y)
         y.text('Part', 'body', M, 372, 800, 34, level(1, LABEL, y.s['label'], bold=True, caps=True, spc=168), 'PART 01', idx=13, words=2)
-        y.title(M, 424, 1560, 380, DIVIDER, prompt='Section name.')
+        y.title(M, 424, 1560, 380, DIVIDER, prompt='Section name.', words=3)
         y.page_number()
     y = add('L32 Section · navy bar', 'navy', 'Start a new part with the spectrum edge bar instead of a colour flood.', 'secHead')
     for i, c in enumerate((LIME, CYAN, TEAL, PURPLE, LAV)):
         y.rect(0, i * 216, 16, 216, c, 'Spectrum bar')
     emoji(y)
     y.text('Part', 'body', 160, 372, 800, 34, level(1, LABEL, LIME, bold=True, caps=True, spc=168), 'PART 01', idx=13, words=2)
-    y.title(160, 424, 1480, 380, DIVIDER, prompt='Section name.')
+    y.title(160, 424, 1480, 380, DIVIDER, prompt='Section name.', words=2)
     y.page_number()
 
     # ---- L03 Agenda ---------------------------------------------------------
@@ -344,7 +347,7 @@ def build_layouts():
     y = add('L47 Centered motif · navy', 'navy', 'A light section opener or rally cry: one emoji centred above a huge line.')
     y.text('Setup', 'body', 160, 304, 1600, 70, level(1, SUBHEAD, PAPER, bold=True, align='ctr'), 'Setup, max 6 words', idx=1, anchor='b', words=6)
     emoji(y, x=885, top=398, size=150, role='Motif')
-    y.title(160, 572, 1600, 230, 75, color=LIME, align='ctr', prompt='Max 4 words')
+    y.title(160, 572, 1600, 230, 75, color=LIME, align='ctr', prompt='Max 4 words', words=4)
     y.page_number()
 
     # ---- L28 Split 50/50 ----------------------------------------------------
@@ -391,7 +394,7 @@ def build_layouts():
     y = add('L58 Numbered step · paper', 'paper', 'The default content slide. A numbered rail, one heading, and the proof as short bullets.')
     y.rect(0, 0, 365, H, NAVY, 'Rail')
     y.text('Step number', 'body', M, 96, 280, 200, level(1, 84, LIME, font=XBOLD, spc=-336, ln=80), '1.', idx=16, words=1)
-    y.title(453, 170, 1395, 340, 33, anchor='b', prompt='The heading carries the point, max 14 words')
+    y.title(453, 170, 1395, 340, 33, anchor='b', prompt='The heading carries the point, max 14 words', words=14)
     y.text('Bullets', 'body', 453, 558, 1395, 410,
            level(1, BODY, NAVY, bullet='•', bullet_color=NAVY400, indent=36, after=20)
            + level(2, BODY, NAVY500, bullet='–', bullet_color=NAVY400, indent=36, after=12),
@@ -400,7 +403,7 @@ def build_layouts():
 
     # ---- L59 Principles pause -----------------------------------------------
     y = add('L59 Principles pause · purple', 'purple', 'A pause on the principles behind the process. Purple only, white type, no image, no emoji.')
-    y.title(96, 170, 1728, 160, 44, color=PAPER, anchor='b', prompt='Max 4 words')
+    y.title(96, 170, 1728, 160, 44, color=PAPER, anchor='b', prompt='Max 4 words', words=4)
     y.text('Intro', 'body', 96, 366, 1560, 120, level(1, BODY, PAPER), 'One line of framing, max 24 words', idx=1, words=24)
     y.text('Principles', 'body', 144, 520, 1560, 440, level(1, BODY, PAPER, bullet='•', bullet_color=LAV, indent=40, after=28),
            'One principle per bullet, max 22 words', idx=14, words=88)
@@ -465,7 +468,7 @@ def build_layouts():
     y = add('L45 Punchline · navy', 'navy', 'One hinge word, set enormous. The loudest moment in the deck; once per deck.')
     emoji(y, x=1600, top=760, size=220)
     y.text('Setup', 'body', M, 226, 1400, 70, level(1, SUBHEAD, PAPER, bold=True), 'The setup, max 5 words', idx=1, words=5)
-    y.title(M, 306, 1500, 480, GIANT, color=LIME, prompt='BUT')
+    y.title(M, 306, 1500, 480, GIANT, color=LIME, prompt='BUT', words=1)
     y.page_number()
 
     # ---- L30 Closing --------------------------------------------------------
@@ -473,7 +476,7 @@ def build_layouts():
         y = add(name, surface, 'Sign off with a verb and a way to reach you. No recap, no bullets.')
         if line:
             y.storyline(None if line == 'full' else 12)
-        y.title(M, 230, 1300, 480, STATEMENT, anchor='b', prompt='Let’s tell your story.')
+        y.title(M, 230, 1300, 480, STATEMENT, anchor='b', prompt='Let’s tell your story.', words=6)
         y.text('Contact', 'body', M, 744, 900, 120, level(1, BODY, y.s['soft'], after=4), 'name@hoffman.com · hoffman.com', idx=1, words=10)
         y.logo()
         y.page_number()
@@ -485,7 +488,7 @@ def build_layouts():
     y = add('Chart + takeaway · paper', 'paper', 'One native chart or table and the finding it proves. Not a coded layout.', base='Chart + takeaway')
     y.header(prompt='The finding, not the chart title')
     y.text('Chart or table', 'obj', M, 350, 1120, 618, y.body_levels(), 'Insert a native chart or table', idx=1)
-    y.text('Takeaway', 'body', 1240, 350, 608, 618, y.body_levels(lead=True), 'What this means. Tab for up to 3 short points.', idx=14,
+    y.text('Takeaway', 'body', 1240, 350, 608, 618, y.body_levels(lead=True), 'What this means. Tab once for a line, twice for up to 3 short points.', idx=14,
            box=WHITE, inset=(44, 44, 44, 44), words=40)
     y.page_number()
     for surface in ('paper', 'navy'):
@@ -816,22 +819,25 @@ def main():
     names = [l.name for l in layouts]
     assert len(names) == len(set(names)), 'duplicate layout name'
     potx = os.path.join(OUT_DIR, 'Hoffman.potx')
+    pptx = os.path.join(OUT_DIR, 'Hoffman.pptx')
     tmp = tempfile.mkdtemp()
     base = os.path.join(tmp, 'base.pptx')
     write_package(base, layouts, template=False)
     filled = os.path.join(tmp, 'filled.pptx')
     if add_examples(layouts, base, filled):
         as_template(filled, potx)
+        shutil.copyfile(filled, pptx)
         if args.pptx:
             add_examples(layouts, base, args.pptx, cards=args.cards)
         note = 'with %d example slides' % len(layouts)
     else:
         write_package(potx, layouts, template=True)
+        write_package(pptx, layouts, template=False)
         if args.pptx:
             write_package(args.pptx, layouts, template=False)
         note = 'WITHOUT example slides (python-pptx is not installed: pip install -r tools/requirements.txt)'
     index = dict(
-        template='templates/powerpoint/Hoffman.potx', contracts='templates/powerpoint/layout-manifest.json',
+        template='templates/powerpoint/Hoffman.potx', presentation='templates/powerpoint/Hoffman.pptx', contracts='templates/powerpoint/layout-manifest.json',
         canvas='13.333in x 7.5in (1920x1080 px, 1pt = 2px)', fonts=['Poppins', 'Poppins SemiBold', 'Poppins ExtraBold', 'Libre Baskerville (italic only)'],
         theme_colors={k: '#' + v for k, v in THEME},
         type_scale_pt=dict(label=LABEL, body=BODY, subhead=SUBHEAD, title=TITLE, statement=STATEMENT, divider=DIVIDER, cover=COVER, giant=GIANT, stat=STAT),
@@ -839,7 +845,7 @@ def main():
     with open(os.path.join(OUT_DIR, 'potx-index.json'), 'w', encoding='utf-8') as fh:
         json.dump(index, fh, indent=2, ensure_ascii=False)
         fh.write('\n')
-    print('Wrote %s: %d layouts, %s' % (os.path.relpath(potx, ROOT), len(layouts), note))
+    print('Wrote %s and .pptx: %d layouts, %s' % (os.path.relpath(potx, ROOT), len(layouts), note))
 
 
 if __name__ == '__main__':

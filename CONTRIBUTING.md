@@ -31,15 +31,17 @@ If the compiler is not available and the current export must be repaired, keep
 the generated-file change mechanical: update only stale paths or metadata that
 can be derived from source files.
 
-**The components in `_ds_bundle.js` can be rebuilt.** After any change to
-`ui_kits/**/*.jsx`, run this and commit the result with the change:
+**The code in `_ds_bundle.js` can be rebuilt.** After any change to
+`ui_kits/**/*.jsx`, `assets/emoji/fluent-emoji.js`, `slides/deck-stage.js` or
+`slides/image-slot.js`, run this and commit the result with the change:
 
 ```bash
 node tools/sync_bundle.js
 ```
 
-It compiles the JSX with the Babel in `vendor/` and replaces only that part of
-the bundle. `node tools/sync_bundle.js --check` changes nothing and fails if the
+It compiles them with the Babel in `vendor/` and leaves the bundle's header and
+export list alone. `deck-stage.js` also has a copy in `templates/deck/` and
+`templates/social-tile/`: change all three. `node tools/sync_bundle.js --check` changes nothing and fails if the
 bundle has fallen behind its sources.
 
 ## Validate
@@ -48,15 +50,26 @@ The repo has no compiler or validator of its own (the Node tooling was removed
 in v2.3.2; the Claude Design compiler left with the author). What you can run,
 with nothing installed: open the changed template or page in a browser and look;
 `tools/title_check.js` for headings; `tools/tile_count.js` for tiles. If you
-touched a component, also run `node tools/sync_bundle.js --check` (needs Node, no
+touched a component or one of the three scripts above, also run `node tools/sync_bundle.js --check` (needs Node, no
 packages). Then the `CHECKLIST.md` gate on anything visual you changed. Keep the layout counts in
 `AGENTS.md`, `README.md`, `SKILL.md`, `POWERPOINT.md` and
 `templates/powerpoint/layout-manifest.json` in step by hand.
 
+## The Live Address
+
+People paste the GitHub link into ChatGPT or Claude, so the start files load from
+`thehoffmanagency.github.io/hoffman-agency-design-system` when they are opened
+without the repository. If the repository is renamed, moved or made private, or
+GitHub Pages is turned off, change that address in the `<head>` of
+`templates/{deck,one-pager,social-tile}/*.dc.html` and
+`ui_kits/{website,app}/index.html`, and in `LLM_ENTRYPOINT.md` and
+`POWERPOINT.md`. Search the repository for `github.io` to find every use.
+
 ## PowerPoint Template
 
-`templates/powerpoint/Hoffman.potx`, `potx-index.json` and `Hoffman-layouts.jpg`
-are built, never edited by hand:
+`templates/powerpoint/Hoffman.potx`, `Hoffman.pptx` (the same file saved as a
+presentation), `potx-index.json` and `Hoffman-layouts.jpg` are built, never
+edited by hand:
 
 ```bash
 python3 tools/build_powerpoint_template.py

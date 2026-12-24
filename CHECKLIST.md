@@ -14,7 +14,7 @@ A short list to run through before shipping any branded surface — slide, socia
 
 - [ ] **Intake run** (`INTAKE.md`): medium, Presenter/Document mode, audience/tone/language, colour direction and imagery choice confirmed; the one-line brief was restated back
 - [ ] **Imagery decided** (`IMAGERY.md`): generate / user-supplies / labelled placeholder chosen up front — not left to chance mid-build
-- [ ] **Built inside the system**: `colors_and_type.css` + `_ds_bundle.js` loaded, started from the medium's template, named layouts from `LAYOUTS.md` — no hand-authored bespoke chrome
+- [ ] **Built inside the system**: `colors_and_type.css` + `_ds_bundle.js` loaded (HTML only; a `.pptx` starts from `templates/powerpoint/Hoffman.pptx` instead), started from the medium's template, named layouts from `LAYOUTS.md` — no hand-authored bespoke chrome
 
 ## Content integrity — **HARD**
 

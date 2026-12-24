@@ -9,13 +9,35 @@
 <link rel="icon" href="../../assets/mark-square-lime.png">
 <style>
   html, body { margin: 0; padding: 0; background: var(--bg-1); }
+  html { scroll-padding-top: 88px; }  /* in-page links stop below the sticky nav */
   body { font-family: var(--font-sans); color: var(--fg-1); }
   * { box-sizing: border-box; }
   a:hover { opacity: .78; }
 </style>
 <!-- React, ReactDOM and Babel from the repo's own vendor/ folder, so this page works with no network.
-     If the page is copied out on its own, the pinned CDN builds load instead. -->
+     If they are not beside the page, the live site is tried next, then the pinned CDN builds. -->
 <script src="../../vendor/react.production.min.js"></script>
+<!-- Saved on its own, away from the repository? Then load styles, scripts, fonts and logos from the live site. -->
+<script>
+  if (!window.React) {
+    var base = document.createElement('base');
+    base.href = 'https://thehoffmanagency.github.io/hoffman-agency-design-system/ui_kits/website/';
+    document.head.insertBefore(base, document.head.firstChild);
+    document.write('<link rel="stylesheet" href="../../colors_and_type.css"><script src="../../vendor/react.production.min.js"><\/script>');
+    // With a <base>, "#section" and "contact.html" links would open the live site: keep them beside this page.
+    document.addEventListener('click', function (e) {
+      var link = e.target.closest && e.target.closest('a[href]'), href = link && link.getAttribute('href');
+      if (!href || e.defaultPrevented) return;
+      if (href[0] !== '#') {
+        if (!/^([a-z][a-z0-9+.-]*:|\/|\.\.)/i.test(href)) link.href = new URL(href, location.href).href;
+        return;
+      }
+      e.preventDefault();
+      var to = document.getElementById(href.slice(1));
+      if (to) to.scrollIntoView(); else if (href === '#') window.scrollTo(0, 0);
+    });
+  }
+</script>
 <script src="../../vendor/react-dom.production.min.js"></script>
 <script src="../../vendor/babel.min.js"></script>
 <script>
@@ -38,10 +60,13 @@ const __pick = (n) => __NS[n] || window[n];
 const Nav = __pick('Nav'), Hero = __pick('Hero'), Services = __pick('Services'),
       StatsStrip = __pick('StatsStrip'), PaletteStrip = __pick('PaletteStrip'),
       CaseStudyGrid = __pick('CaseStudyGrid'), QuoteBlock = __pick('QuoteBlock'),
-      CTABand = __pick('CTABand'), Footer = __pick('Footer');
+      CTABand = __pick('CTABand'), Footer = __pick('Footer'),
+      Button = __pick('Button'), Eyebrow = __pick('Eyebrow'), Em = __pick('Em');  // used inside the sections
 
 function App() {
   const [active, setActive] = useState('home');
+  // The sections are drawn after the browser looks for "#section", so go there now.
+  React.useEffect(() => { const to = document.getElementById(location.hash.slice(1)); if (to) to.scrollIntoView(); }, []);
   return (
     <div>
       <Nav active={active} onNavigate={setActive} />

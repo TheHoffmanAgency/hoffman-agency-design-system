@@ -35,6 +35,11 @@ try { (() => {
    API:  window.FluentEmoji = { map, resolve, url(name,variant), names() }
    ========================================================================== */
 (function () {
+  // CDN refs are PINNED to specific commits for reproducibility — @main / @master
+  // move under you, which can silently change or break rendering. The locally
+  // vendored curated set in this folder was pulled from these exact commits, so
+  // local (offline) and CDN (fallback) always agree. To refresh: bump both SHAs
+  // and re-pull the curated files.
   var CDN_STATIC = 'https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@62ecdc0d7ca5c6df32148c169556bc8d3782fca4/assets';
   var CDN_ANIM = 'https://cdn.jsdelivr.net/gh/Tarikul-Islam-Anik/Animated-Fluent-Emojis@55e1dceff489121c3f7c7a7ec4f4d401d2cbd53e/Emojis';
   var thisScript = document.currentScript;
@@ -95,7 +100,7 @@ try { (() => {
       g: '📊'
     },
     'direct-hit': {
-      n: 'Direct hit',
+      n: 'Bullseye',
       c: 'Activities',
       g: '🎯'
     },
@@ -131,7 +136,7 @@ try { (() => {
     },
     'raising-hands': {
       n: 'Raising hands',
-      c: 'People',
+      c: 'Hand gestures',
       g: '🙌'
     },
     'person-raising-hand': {
@@ -162,12 +167,12 @@ try { (() => {
     },
     'flexed-biceps': {
       n: 'Flexed biceps',
-      c: 'People',
+      c: 'Hand gestures',
       g: '💪'
     },
     'brain': {
       n: 'Brain',
-      c: 'People',
+      c: 'Smilies',
       g: '🧠'
     },
     'eyes': {
@@ -292,12 +297,12 @@ try { (() => {
     },
     'speech-balloon': {
       n: 'Speech balloon',
-      c: 'Smilies',
+      c: 'Symbols',
       g: '💬'
     },
     'thought-balloon': {
       n: 'Thought balloon',
-      c: 'Smilies',
+      c: 'Symbols',
       g: '💭'
     },
     'memo': {
@@ -337,7 +342,7 @@ try { (() => {
     },
     'clapper-board': {
       n: 'Clapper board',
-      c: 'Activities',
+      c: 'Objects',
       g: '🎬'
     },
     'mobile-phone': {
@@ -352,7 +357,7 @@ try { (() => {
     },
     'seedling': {
       n: 'Seedling',
-      c: 'Animals',
+      c: 'Animals and nature',
       g: '🌱'
     },
     'alarm-clock': {
@@ -384,6 +389,46 @@ try { (() => {
       n: 'Warning',
       c: 'Symbols',
       g: '⚠️'
+    },
+    'newspaper': {
+      n: 'Newspaper',
+      c: 'Objects',
+      g: '📰'
+    },
+    'rolled-up-newspaper': {
+      n: 'Rolled-up newspaper',
+      c: 'Objects',
+      g: '🗞️'
+    },
+    'studio-microphone': {
+      n: 'Studio microphone',
+      c: 'Objects',
+      g: '🎙️'
+    },
+    'television': {
+      n: 'Television',
+      c: 'Objects',
+      g: '📺'
+    },
+    'movie-camera': {
+      n: 'Movie camera',
+      c: 'Objects',
+      g: '🎥'
+    },
+    'camera': {
+      n: 'Camera',
+      c: 'Objects',
+      g: '📷'
+    },
+    'satellite-antenna': {
+      n: 'Satellite antenna',
+      c: 'Objects',
+      g: '📡'
+    },
+    'speaking-head': {
+      n: 'Speaking head',
+      c: 'People',
+      g: '🗣️'
     }
   };
   function snake(name) {
@@ -538,13 +583,12 @@ try { (() => {
     var colorPlain = cdnStaticToned(e, 'color', ''); // default tone, static colour
     root.innerHTML = '<img alt="' + label.replace(/"/g, '') + '" role="img" draggable="false" ' + 'style="width:' + size + ';height:' + size + ';display:block;object-fit:contain" />';
     var img = root.firstChild;
+    var fallbacks = [colorToned, colorPlain].filter(function (u, i, all) {
+      return u !== primary && all.indexOf(u) === i;
+    });
     img.onerror = function () {
-      if (img.getAttribute('src') !== colorToned) {
-        img.src = colorToned;
-        return;
-      }
-      if (img.getAttribute('src') !== colorPlain) {
-        img.src = colorPlain;
+      if (fallbacks.length) {
+        img.src = fallbacks.shift();
         return;
       }
       // All fallbacks exhausted — hide rather than show a browser broken-image glyph.
@@ -1151,6 +1195,8 @@ try { (() => {
       return parseInt(this.getAttribute('height'), 10) || DESIGN_H_DEFAULT;
     }
     connectedCallback() {
+      // Slides can arrive in batches: remember the slide asked for until it exists.
+      if (this._startHash == null) this._startHash = location.hash;
       // Presenter-view popup loads deckUrl?_snthumb=...#N for its prev/cur/
       // next thumbnails — the rail has no business rendering inside those
       // (wrong scale, and it offsets the stage so the thumb shows a gutter).
@@ -1167,6 +1213,18 @@ try { (() => {
       window.addEventListener('click', this._onDocClick, true);
       // Initial collection + layout happens via slotchange, which fires on mount.
       this._enableRail();
+      // A framework that re-renders the slides can drop the mark this component put on the current
+      // one (the template runtime does so when the page is served over http), and the stage goes
+      // blank until the next key press. Put the mark back.
+      this._markObserver = new MutationObserver(() => {
+        const cur = this._slides && this._slides[this._index];
+        if (cur && cur.parentElement === this && !cur.hasAttribute('data-deck-active')) cur.setAttribute('data-deck-active', '');
+      });
+      this._markObserver.observe(this, {
+        subtree: true,
+        attributes: true,
+        attributeFilter: ['data-deck-active']
+      });
       // Hold the stage hidden until webfonts are ready so the first visible
       // paint has the deck's real typography — the :not(:defined) guard in
       // the page HTML only covers custom-element upgrade, not font load.
@@ -1356,6 +1414,7 @@ try { (() => {
       if (this._railAnimTimer) clearTimeout(this._railAnimTimer);
       if (this._scaleRaf) cancelAnimationFrame(this._scaleRaf);
       if (this._liveObserver) this._liveObserver.disconnect();
+      if (this._markObserver) this._markObserver.disconnect();
       if (this._railObserver) this._railObserver.disconnect();
       if (this._onTweakChange) window.removeEventListener('tweakchange', this._onTweakChange);
     }
@@ -1650,7 +1709,7 @@ try { (() => {
       // The host's ?slide= param is delivered as a #<int> hash (1-indexed) on
       // the iframe src. No hash → slide 1; the deck itself keeps no position
       // state across loads.
-      const h = (location.hash || '').match(/^#(\d+)$/);
+      const h = (this._startHash || location.hash || '').match(/^#(\d+)$/);
       if (h) {
         const n = parseInt(h[1], 10) - 1;
         if (n >= 0 && n < this._slides.length) this._index = n;
@@ -1664,11 +1723,13 @@ try { (() => {
       if (!this._slides.length) return;
       const prev = this._prevIndex == null ? -1 : this._prevIndex;
       const curr = this._index;
+      if (reason !== 'init') this._startHash = '';
       // Keep the iframe's own hash in sync so an in-iframe location.reload()
       // (reload banner path in viewer-handle.ts) lands on the current slide,
       // not the stale deep-link hash from initial load.
+      // Written in full: with a <base>, a bare '#3' would mean the base address, and the browser refuses it.
       try {
-        history.replaceState(null, '', '#' + (curr + 1));
+        history.replaceState(null, '', location.href.split('#')[0] + '#' + (curr + 1));
       } catch (e) {}
       this._slides.forEach((s, i) => {
         if (i === curr) s.setAttribute('data-deck-active', '');else s.removeAttribute('data-deck-active');
@@ -3505,7 +3566,7 @@ function Hero() {
   }), "Integrated communications for tech"), /*#__PURE__*/React.createElement("h1", {
     className: "tha-hero__title",
     style: {
-      font: '800 clamp(44px, 5.6vw, 84px)/1.02 var(--font-sans)',
+      font: '800 clamp(min(44px, 10vw), 5.6vw, 84px)/1.02 var(--font-sans)',
       letterSpacing: '-.03em',
       color: 'var(--tha-navy)',
       margin: 0
@@ -3628,11 +3689,7 @@ function Nav({
     }
   }, open ? '✕' : '☰')), /*#__PURE__*/React.createElement("div", {
     id: "tha-nav-links",
-    className: `tha-nav__links${open ? ' is-open' : ''}`,
-    style: {
-      gap: 40,
-      alignItems: 'center'
-    }
+    className: `tha-nav__links${open ? ' is-open' : ''}`
   }, links.map(l => /*#__PURE__*/React.createElement("button", {
     key: l,
     type: "button",

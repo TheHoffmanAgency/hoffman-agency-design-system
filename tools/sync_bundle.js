@@ -1,14 +1,13 @@
 #!/usr/bin/env node
-/* Rebuild the ui_kits part of _ds_bundle.js from its JSX sources.
+/* Rebuild _ds_bundle.js from its sources: the ui_kits components, and the emoji, deck-stage and image-slot scripts.
  *
  *   node tools/sync_bundle.js           rewrite _ds_bundle.js
  *   node tools/sync_bundle.js --check   change nothing; exit 1 if the bundle is out of date
  *
  * The original compiler left with the author's Claude Design account, and the hand-kept bundle fell
  * behind the JSX: 22 of its 46 components rendered differently from their sources. This does only the
- * mechanical part, with the Babel already in vendor/. It leaves everything else in the bundle as it
- * is: the emoji, deck-stage and image-slot code, the header line, and the header's sourceHashes, which
- * still describe the compiler's last run.
+ * mechanical part, with the Babel already in vendor/. It leaves the rest of the bundle as it is: the
+ * header line, and the header's sourceHashes, which still describe the compiler's last run.
  *
  * Needs Node, nothing to install. A new component file must be added to SOURCES, after the files it
  * imports, and its exports to the header's component list.
@@ -23,6 +22,9 @@ const SOURCES = [
   'website/CaseStudyGrid', 'website/Footer', 'website/Hero', 'website/Nav', 'website/PaletteStrip',
   'website/QuoteBlock', 'website/Scribble', 'website/Services', 'website/StatsStrip', 'app/AppUI',
 ].map(name => `ui_kits/${name}.jsx`);
+
+/* Plain scripts, bundled as they are. They stand before the components, in this order. */
+const SCRIPTS = ['assets/emoji/fluent-emoji.js', 'slides/deck-stage.js', 'slides/image-slot.js'];
 
 const Babel = require(path.join(ROOT, 'vendor', 'babel.min.js'));
 
@@ -82,8 +84,13 @@ function compile(file) {
   };
 }
 
+function compileScript(file) {
+  const { code } = Babel.transform(fs.readFileSync(path.join(ROOT, file), 'utf8'), { filename: file, sourceType: 'script', comments: true });
+  return `// ${file}\ntry { (() => {\n${code.trim()}\n})(); } catch (e) { __ds_ns.__errors.push({ path: ${JSON.stringify(file)}, error: String((e && e.message) || e) }); }\n`;
+}
+
 const before = fs.readFileSync(BUNDLE, 'utf8');
-const start = before.indexOf(`// ${SOURCES[0]}\n`);
+const start = before.indexOf(`// ${SCRIPTS[0]}\n`);
 const end = before.indexOf('\n__ds_ns.', start);  /* first line of the export list */
 if (start < 0 || end < 0) throw new Error('_ds_bundle.js does not have the expected layout');
 
@@ -93,7 +100,7 @@ modules.flatMap(m => m.names).forEach(name => {
   if (!exported.includes(`__ds_ns.${name} = __ds_scope.${name};`)) throw new Error(`${name} is not in the bundle's export list`);
 });
 
-const after = before.slice(0, start) + modules.map(m => m.text).join('\n') + exported;
+const after = before.slice(0, start) + [...SCRIPTS.map(compileScript), ...modules.map(m => m.text)].join('\n') + exported;
 if (after === before) {
   console.log('_ds_bundle.js matches its sources');
 } else if (process.argv.includes('--check')) {
@@ -101,5 +108,5 @@ if (after === before) {
   process.exit(1);
 } else {
   fs.writeFileSync(BUNDLE, after);
-  console.log(`_ds_bundle.js: ${SOURCES.length} files, ${modules.flatMap(m => m.names).length} components`);
+  console.log(`_ds_bundle.js: ${SCRIPTS.length + SOURCES.length} files, ${modules.flatMap(m => m.names).length} components`);
 }

@@ -99,7 +99,7 @@ Chrome:
 * Slide number + label, bottom-right, JetBrains Mono 22px / 11pt, letter-spacing 0.12em, UPPERCASE.
 
 Optional: one hand-drawn annotation (underline / double underline / circle / arrow / tick / cross-out — the approved set in `assets/annotations/`), in a brand colour different from the word it marks.
-Optional: one Microsoft Fluent emoji as the slide's single storytelling graphic, following `AGENTS.md Section 8`. In code, use `<fluent-emoji name="[NAME]" size="[96-160]"></fluent-emoji>`. In raster image prompts, request a Fluent-style emoji illustration only when the emoji is the intended hero graphic.
+Optional: one Microsoft Fluent emoji as the slide's single storytelling graphic, following `AGENTS.md Section 8`. In code, use `<fluent-emoji name="[NAME]" variant="3d" size="[96-160]"></fluent-emoji>`. In raster image prompts, request a Fluent-style emoji illustration only when the emoji is the intended hero graphic.
 
 Constraints: NO wavy lines outside the Storyline squiggle motif. NO gradients. NO frosted glass. Square corners (0–2px). NO text, letters, or numbers rendered by the model — set all type in the deck. NO raw unicode emoji, emoji stacks, or decorative emoji. Fluent emoji are allowed only as the deliberate single graphic/story beat.
 ```

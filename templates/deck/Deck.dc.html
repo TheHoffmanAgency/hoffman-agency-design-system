@@ -3,16 +3,25 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script src="./support.js"></script>
+<script src="./support.js" onerror="window.__thaAlone = true"></script>
+<!-- Saved on its own, away from the repository? Then load styles, scripts, fonts and logos from the live site. -->
+<script>
+  if (window.__thaAlone || !document.head.querySelector('style')) {  // support.js adds a <style> as soon as it runs
+    var base = document.createElement('base');
+    base.href = 'https://thehoffmanagency.github.io/hoffman-agency-design-system/templates/deck/';
+    document.head.insertBefore(base, document.head.firstChild);
+    document.write('<script src="./support.js"><\/script>');
+  }
+</script>
 </head>
 <body>
 <x-dc>
 <!-- @template name="Presentation deck" description="Hoffman layout library — a gallery of named, reusable 16:9 slide layouts (cover, dividers, statements, columns, personas, data, research, capability, image, quote, closing). Each slide is directly editable and carries inline @layout guidance: when to use it and the one point it must make. Build a deck by keeping the layouts you need and deleting the rest. See LAYOUTS.md for the full selection guide." -->
 <!-- MODE: decide Presenter vs Document FIRST (AGENTS.md Section 12), then author every kept layout in that one mode — Presenter = ≤15 words/slide + detail in speaker notes; Document = denser, hierarchical, short bullets, stands alone. Never mix modes in one deck. This template CARRIES the Mode tweak (Presenter/Document) — toggle it in Tweaks. The full worked demonstration of the whole design system is slides/Hoffman Brand Guidelines.html. -->
 <helmet>
+<script src="../../assets/emoji/fluent-emoji.js" data-base="../../assets/emoji"></script>
 <script src="./ds-base.js"></script>
 <script src="./deck-stage.js"></script>
-<script src="../../assets/emoji/fluent-emoji.js" data-base="../../assets/emoji"></script>
 <script type="application/json" id="speaker-notes">["This deck template carries the Presenter/Document mode system (Mode tweak). In Presenter mode the on-slide detail hides and lives here in the speaker notes — one entry per slide, in order. COVER: state the deck's single idea in a sentence.","Section divider — name the part you're entering; the audience just needs the signpost.","Agenda — walk the shape of the journey; don't read every line aloud.","Fill in one note per slide as you build the real deck — this is where the presenter-mode detail belongs."]</script>
 <style>
   html, body { margin:0; padding:0; background:#0E1C2B; }
@@ -1718,7 +1727,7 @@ class Component extends DCLogic {
     this._popT = 2.64;
     const isSpace = (e) => e.code === 'Space' || e.key === ' ';
     const coverActive = () => {
-      const c = document.querySelector('section[data-screen-label="L01 Cover"]');
+      const c = this._balloonEl()?.closest('section');
       return c && c.hasAttribute('data-deck-active');
     };
     this._onKeyDown = (e) => {
@@ -1774,7 +1783,7 @@ class Component extends DCLogic {
   _pop() {
     this._popping = true;
     const el = this._balloonEl();
-    const cover = document.querySelector('section[data-screen-label="L01 Cover"]');
+    const cover = this._balloonEl()?.closest('section');
     if (!el || !cover) { this._popping = false; return; }
     const r = el.getBoundingClientRect(), cr = cover.getBoundingClientRect();
     const cx = ((r.left + r.width/2) - cr.left) / cr.width * 1920;

@@ -31,7 +31,7 @@ export function Nav({ onNavigate, active }) {
         <span aria-hidden="true" style={{ font: '400 20px/1 var(--font-sans)' }}>{open ? '✕' : '☰'}</span>
       </button>
 
-      <div id="tha-nav-links" className={`tha-nav__links${open ? ' is-open' : ''}`} style={{ gap: 40, alignItems: 'center' }}>
+      <div id="tha-nav-links" className={`tha-nav__links${open ? ' is-open' : ''}`}>
         {links.map(l => (
           <button
             key={l}

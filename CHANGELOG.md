@@ -21,6 +21,54 @@ Everything that's changed in the Hoffman design system, newest first.
 > If one rule landed in several files, list every file. Versioning rules:
 > `CONTRIBUTING.md` → Versioning.
 
+## 2026-12-24 — The repository link alone is enough to build decks, websites and PowerPoint (v3.2.0 → v3.3.0)
+
+Takeo Apitzsch: "The way we use it is to reference the git link in ChatGPT or Claude to build decks and designs and websites." Then: "Fix the link problems." Test builds that had only the link came out blank, in the wrong type, or stuck on an export step only Claude Design has.
+
+### Where an assistant starts — `README.md`, `LLM_ENTRYPOINT.md`, `AGENTS.md`, `SKILL.md`
+- The first line of the README sends AI assistants to `LLM_ENTRYPOINT.md`. It used to say "Start at `HANDOVER.md`", which is for maintainers.
+- New section in `LLM_ENTRYPOINT.md`, "If You Only Have The Link": the public addresses, what to change in a deck or website before delivering it, and a short deck to start from. The `git` steps are now marked as being for clones only.
+
+### Files that work on their own — `templates/{deck,one-pager,social-tile}/*.dc.html`, `ui_kits/{website,app}/index.html`
+- Saved without the repository beside them, these five pages load styles, scripts, fonts and logos from the live site. They used to be blank or unstyled. Inside the repository nothing changes.
+- On the two UI-kit pages saved alone, `#section` links stay on the page, and a link such as `contact.html` opens your page beside it.
+- `ui_kits/website/index.html` opened with a `#section` address goes to that section, and in-page links stop below the sticky bar.
+- `ui_kits/website/index.html` picks `Button`, `Eyebrow` and `Em` from the bundle, because pasted sections use them.
+
+### Decks — `slides/deck-stage.js`, `templates/{deck,social-tile}/deck-stage.js`, `templates/deck/Deck.dc.html`
+- Served over the web, a deck opened with an empty first slide until someone pressed a key. It now opens on its first slide.
+- Reloading a deck, or opening it with a slide number such as `#12`, goes to that slide. `Deck.dc.html` always went back to the first.
+- The cover's "Hold Space to inflate" works again; Space used to skip the cover.
+- The deck loads the current emoji script first, so newspaper, camera and six other emoji no longer go missing.
+
+### One-pager and tiles — `templates/one-pager/OnePager.dc.html`, `templates/social-tile/SocialTile.dc.html`
+- One-pager: "Our secret sauces" and the "worth quoting" highlight are lime. They were purple on navy and navy on purple, too dark to read.
+- One-pager: the case study fits one printed sheet (its picture slot is square now), and the office count reads 16, as in the rest of the system.
+- The pull quote and carousel cover use the one-colour white logo, as the logo rules ask on teal and purple.
+
+### Bundle — `tools/sync_bundle.js`, `_ds_bundle.js`, `assets/emoji/fluent-emoji.js`
+- The sync tool now also rebuilds the emoji, deck-stage and image-slot scripts in the bundle. The bundled emoji list was eight names behind its source.
+- With no connection, an emoji tries each fallback once and then hides. It used to alternate between two addresses forever.
+
+### Type and website — `colors_and_type.css`, `ui_kits/website/Nav.jsx`, `DESIGN.md`, `fonts/README.md`
+- `<em>` is Libre Baskerville inside `<body class="tha">` too. It was so only inside `.tha-scope`, although the documents promised both.
+- The Hero headline wraps, and gets smaller on phones so that a long word fits. It was locked to one line, so a new headline ran under the picture.
+- The phone menu follows its own spacing instead of the desktop one.
+
+### PowerPoint — `templates/powerpoint/Hoffman.pptx` (new), `POWERPOINT.md`, `tools/build_powerpoint_template.py`
+- `Hoffman.pptx` is the template saved as a presentation, because python-pptx refuses to open a `.potx`. The build script writes both.
+- Section 1 now says which file to use where, with a tested script for filling the layouts, adding a chart in brand colours and giving a table a navy header. Exporting the HTML deck is marked as Claude Design only.
+- `potx-index.json`: title word caps match the layout contracts (they all said 8), and photo prompts ask for a neutral white balance instead of a "warm grade".
+
+### Photos and smaller corrections — `assets/photography/README.md` (new) and others
+- All 49 house photos are listed with what they show and their size.
+- `INTAKE.md`, `AGENTS.md` and `CHECKLIST.md`: loading the stylesheet and bundle applies to HTML, not to a `.pptx`.
+- `AGENTS.md`, `LAYOUTS.md`, `PROMPTS.md`, `DESIGN.md` and two `preview/` pages: the emoji examples ask for the 3D style the rules call the default.
+- `AGENTS.md`, `CLAUDE.md`, `README.md`, `HANDOVER.md`: what `sync_bundle.js` rebuilds, and the four Python scripts.
+- `CONTRIBUTING.md`: where the live address is written, for the day the repository moves.
+
+Minor: new files and new behaviour for pages opened away from the repository; existing work is unaffected.
+
 ## 2026-12-23 — Components work by keyboard and on phones, and the rules agree with each other (v3.1.3 → v3.2.0)
 
 Takeo Apitzsch asked for a review of the design system, then: "Yes fix it and push to main." The review found components that broke under real use, seven annotation marks that could not be recoloured, and rules that gave two answers to one question.

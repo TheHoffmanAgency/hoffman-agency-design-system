@@ -23,7 +23,7 @@ export function Hero() {
           </Eyebrow>
 
           <h1 className="tha-hero__title" style={{
-            font: '800 clamp(44px, 5.6vw, 84px)/1.02 var(--font-sans)',
+            font: '800 clamp(min(44px, 10vw), 5.6vw, 84px)/1.02 var(--font-sans)',
             letterSpacing: '-.03em',
             color: 'var(--tha-navy)',
             margin: 0,

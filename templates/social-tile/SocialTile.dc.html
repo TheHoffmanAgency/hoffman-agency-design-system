@@ -3,7 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script src="./support.js"></script>
+<script src="./support.js" onerror="window.__thaAlone = true"></script>
+<!-- Saved on its own, away from the repository? Then load styles, scripts, fonts and logos from the live site. -->
+<script>
+  if (window.__thaAlone || !document.head.querySelector('style')) {  // support.js adds a <style> as soon as it runs
+    var base = document.createElement('base');
+    base.href = 'https://thehoffmanagency.github.io/hoffman-agency-design-system/templates/social-tile/';
+    document.head.insertBefore(base, document.head.firstChild);
+    document.write('<script src="./support.js"><\/script>');
+  }
+</script>
 </head>
 <body>
 <x-dc>
@@ -62,7 +71,7 @@
       <div data-source style="margin-top:44px; font:500 26px/1.4 var(--font-mono); letter-spacing:.03em; color:rgba(250,250,247,.8);">VP COMMUNICATIONS &middot; SERIES-C FINTECH</div>
     </div>
     <div class="foot">
-      <img src="../../assets/logo-horizontal-white-lime.svg" alt="The Hoffman Agency"/>
+      <img src="../../assets/logo-horizontal-white.svg" alt="The Hoffman Agency"/>
       <span class="hd" style="color:rgba(250,250,247,.55);">{{ handle }}</span>
     </div>
   </section>
@@ -77,7 +86,7 @@
       <h1 style="margin:0; font:800 112px/0.98 var(--font-sans); letter-spacing:-.03em; color:var(--tha-paper); max-width:12ch;">How to earn <em class="em" style="color:var(--tha-lime);">belief</em> in the AI era.</h1>
     </div>
     <div class="foot">
-      <img src="../../assets/logo-horizontal-white-lime.svg" alt="The Hoffman Agency"/>
+      <img src="../../assets/logo-horizontal-white.svg" alt="The Hoffman Agency"/>
       <span class="hd" style="color:var(--tha-lime); display:inline-flex; align-items:center; gap:12px;">Swipe <span style="font-size:1.4em; line-height:0;">&rarr;</span></span>
     </div>
   </section>

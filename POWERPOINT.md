@@ -8,7 +8,12 @@ The visual system does not change in PowerPoint. Fonts, palette, the italic-emph
 
 ## 1. Pick the path
 
-There are two reliable ways to get a native, editable Hoffman `.pptx`. **Prefer Path A.** When the work happens inside PowerPoint itself, start from the shipped template instead.
+| You are working in | Use |
+|---|---|
+| PowerPoint itself, or an add-in | The shipped template, `Hoffman.potx` |
+| ChatGPT, Claude or any agent that runs Python | The same file as `Hoffman.pptx`, filled with python-pptx |
+| Claude Design | Path A: export the HTML deck |
+| Anything else, or a layout the template lacks | Path B: hand-build from the manifests |
 
 <!-- Added in v3.1.0 (2 December 2026), after the handover. -->
 ### Inside PowerPoint — open the shipped template
@@ -18,27 +23,114 @@ There are two reliable ways to get a native, editable Hoffman `.pptx`. **Prefer 
 - **Start:** open the template, keep the example slides you need and delete the rest.
 - **Restyling an existing deck:** apply the template to it (Design ▸ Themes ▸ Browse for Themes), then switch each slide to the layout whose contract fits its content (Home ▸ Layout). Never change a fact, number or quote while restyling.
 - **Finding a layout:** names carry the code and the surface (`L02 Section · teal`, `L28 Split · navy, image left`). `templates/powerpoint/Hoffman-layouts.jpg` shows them all; `potx-index.json` lists every placeholder and its word cap.
-- **Coverage:** 20 of the 56 codes. The eleven in `coreForKnowledgeWorkers`, plus L09, L11, L24, L27, L29, L32, L45, L58 and L59, and three uncoded utilities (chart + takeaway, title only, blank). For any other layout use Path A or Path B.
+- **Coverage:** 20 of the 56 codes. The eleven in `coreForKnowledgeWorkers`, plus L09, L11, L24, L27, L29, L32, L45, L58 and L59, and three uncoded utilities (chart + takeaway, title only, blank). For any other layout use Path B (or Path A in Claude Design).
 - **Text does not shrink to fit.** If copy overflows a placeholder, cut words or split the slide; never reduce the size.
 - **The emphasis word is set by hand:** Libre Baskerville, Italic, not bold, in the surface's accent colour. The example slides show it.
 - **One full-strength Storyline per deck** (Section 5): `L01 Cover · navy` carries it, so `L30 Closing · navy` carries the faded line. Use `L30 Closing · navy, Storyline` only when the cover does not.
 - Sections 3 to 9 still apply to the finished file. The template meets checks 2 to 4 and 6 to 8 by construction; the rest depend on what goes into it.
-- **Rebuild, never hand-edit:** `python3 tools/build_powerpoint_template.py` regenerates the `.potx`, its index and nothing else.
+- **Rebuild, never hand-edit:** `python3 tools/build_powerpoint_template.py` regenerates the `.potx`, the `.pptx` copy, their index and nothing else.
 
-### Path A — export the HTML deck to PPTX (primary, most reliable here)
+### In ChatGPT, Claude or a script — fill `Hoffman.pptx`
 
-Build the deck as HTML from `templates/deck/Deck.dc.html` following all slide rules, then export to **editable** PPTX. This is the most reliable native path in this environment because the layout, type scale, palette, logo geometry and image proportions are already correct on the canvas, and the export emits native PowerPoint text boxes, shapes and images.
+`templates/powerpoint/Hoffman.pptx` is the template saved as a presentation, because python-pptx refuses to open a `.potx`. Download it from https://thehoffmanagency.github.io/hoffman-agency-design-system/templates/powerpoint/Hoffman.pptx. If your tools can't download it, ask the person to attach it. Never rebuild the theme from memory instead.
+
+This script clears the example slides and adds two of your own:
+
+```python
+import copy, re
+from pptx import Presentation
+from pptx.dml.color import RGBColor
+
+prs = Presentation('Hoffman.pptx')
+layouts = {layout.name: layout for layout in prs.slide_layouts}
+
+# Remove every example slide first. Keeping some and then adding slides can write two slides under one name.
+for item in list(prs.slides._sldIdLst):
+    prs.part.drop_rel(item.rId)
+    prs.slides._sldIdLst.remove(item)
+
+def add(layout, accent, text, images={}, notes=''):
+    """text and images are {placeholder idx: value}. *word* is the italic emphasis, | a line break,
+    a new line a new paragraph, and a tab at its start one level down."""
+    slide = prs.slides.add_slide(layouts[layout])
+    for ph in list(slide.placeholders):
+        idx = ph.placeholder_format.idx
+        if idx in images:
+            ph.insert_picture(images[idx])
+        elif idx in text:
+            for n, line in enumerate(text[idx].split('\n')):
+                para = ph.text_frame.paragraphs[0] if n == 0 else ph.text_frame.add_paragraph()
+                para.level = len(line) - len(line.lstrip('\t'))
+                for k, part in enumerate(line.lstrip('\t').split('|')):
+                    if k:
+                        para.add_line_break()
+                    for j, piece in enumerate(re.split(r'\*(.+?)\*', part)):
+                        if piece:
+                            run = para.add_run()
+                            run.text = piece
+                            if j % 2:
+                                run.font.name, run.font.italic, run.font.bold = 'Libre Baskerville', True, False
+                                run.font.color.rgb = RGBColor.from_string(accent)
+        else:
+            ph._element.getparent().remove(ph._element)   # an unused placeholder shows as an empty box
+    for ph in slide.slide_layout.placeholders:            # python-pptx leaves the page number out
+        if ph.placeholder_format.idx == 12:
+            slide.shapes._spTree.append(copy.deepcopy(ph._element))
+    slide.notes_slide.notes_text_frame.text = notes
+    return slide
+
+add('L01 Cover · navy', 'D2EB00', {13: 'CLIENT · ENGAGEMENT · DATE', 0: 'Complexity out.|*Clarity* in.'}, notes='What to say here.')
+add('L58 Numbered step · paper', '6103B9', {16: '1.', 0: 'The heading makes|the *point*.', 1: 'First proof.\nSecond proof.'})
+prs.save('deck.pptx')
+```
+
+- **Placeholder numbers and word caps** are in `potx-index.json`. The title is always 0; its `null` there means 0.
+- **Accent colour of the emphasis word**: lime `D2EB00` on navy and purple, cyan `86FFF1` on teal, purple `6103B9` on paper, lime, lavender and cyan. On both `L46 Two-beat` layouts it is white `FFFFFF`.
+- **A chart or table** (`Chart + takeaway`, `L24`): leave placeholder 1 out and draw at its size, as below. Set the colours yourself: the defaults are lime bars on paper and white text on lime, and both fail contrast.
+- **Pictures** go into the placeholder with `images={20: 'photo.jpg'}`, which crops them to fit instead of stretching. The house photos are listed in `assets/photography/README.md`.
+- **Fonts**: you can build without them installed, because the file keeps their names. You need them only to render and check. The file doesn't carry them, so tell the person to install Poppins and Libre Baskerville (both free on Google Fonts) before opening it.
+- Then run Section 9 on the saved file.
+
+A chart, before `prs.save`:
+
+```python
+from pptx.chart.data import CategoryChartData
+from pptx.enum.chart import XL_CHART_TYPE
+
+slide = add('Chart + takeaway · paper', '6103B9', {0: 'What the chart *shows*', 14: 'What it means.\n\tOne line of support.\n\t\tA short point.'})
+box = next(p for p in slide.slide_layout.placeholders if p.placeholder_format.idx == 1)
+data = CategoryChartData()
+data.categories = ['One', 'Two', 'Three']
+data.add_series('Label', (3, 2, 1))
+chart = slide.shapes.add_chart(XL_CHART_TYPE.BAR_CLUSTERED, box.left, box.top, box.width, box.height, data).chart
+chart.has_title = chart.has_legend = chart.value_axis.has_major_gridlines = chart.value_axis.visible = False
+chart.category_axis.reverse_order = True   # the first category on top
+chart.plots[0].has_data_labels = True
+fill = chart.plots[0].series[0].format.fill
+fill.solid()
+fill.fore_color.rgb = RGBColor.from_string('182D43')
+```
+
+For a table, call `slide.shapes.add_table(rows, columns, box.left, box.top, box.width, box.height).table` and give it the navy header:
+
+```python
+table._tbl.tblPr[0].text = '{073A0DAA-6AF3-43AB-8588-CEC1D06C72B9}'
+```
+
+### Path A — export the HTML deck to PPTX (Claude Design only)
+
+Build the deck as HTML from `templates/deck/Deck.dc.html` following all slide rules, then export to **editable** PPTX. This works well in Claude Design because the layout, type scale, palette, logo geometry and image proportions are already correct on the canvas, and the export emits native PowerPoint text boxes, shapes and images.
 
 - Author the deck; decide Presenter XOR Document mode first (`AGENTS.md Section 12`).
 - Export with the "Export as PPTX (editable)" flow. Supply Poppins + Libre Baskerville so the exporter reflows with the real metrics (font swaps / Google-font import), set the slide size to **1920×1080**, and hide deck chrome (nav arrows, progress) before capture.
 - Then run the **finished-file validation** in Section 9 on the exported `.pptx` — the export is not the finish line.
-- *The "Export as PPTX (editable)" flow is a Claude Design feature. Outside Claude Design this system ships no exporter: use another HTML → PPTX tool if you have one, or Path B.*
+- *Outside Claude Design this system ships no exporter: fill `Hoffman.pptx` instead.*
 
 Screenshots-mode export (a PNG per slide) is pixel-perfect but **not editable** and embeds no fonts to preserve; use it only when the client explicitly wants flat images.
 
 ### Path B — hand-build the `.pptx` (python-pptx, Apps Script, etc.)
 
-When an agent builds the file object-by-object (the ChatGPT/Codex case), the HTML deck is the **visual and structural reference**, but the implementation source is this file plus the two manifests. Do not rebuild the theme, brand chrome or common layouts from scratch and from memory — read the coordinates, ratios and the theme spec below. If the tool cannot preserve the fonts or the theme, it must **say so** rather than silently approximating.
+For a layout the template lacks, or a tool that can't open it. Where you can, still start from `Hoffman.pptx` and draw on its `Title only` or `Blank` layout, so the theme and logo stay right. The HTML deck is the **visual and structural reference**, but the implementation source is this file plus the two manifests. Do not rebuild the theme, brand chrome or common layouts from scratch and from memory — read the coordinates, ratios and the theme spec below. If the tool cannot preserve the fonts or the theme, it must **say so** rather than silently approximating.
 
 ---
 
@@ -78,7 +170,7 @@ If you are producing the binary `.potx`/`.pptx`/`.thmx` outside this environment
 
 ## 3. Fonts — presence is not use
 
-**Font files being present in this repository does not make PowerPoint use them.** Before creating or exporting a `.pptx`, the required fonts must be **installed, registered in the generation environment, or embedded in the finished file**. CSS `@font-face` only solves the HTML case. See `fonts/README.md` for the per-platform workflow.
+**Font files being present in this repository does not make PowerPoint use them.** Filling the shipped `Hoffman.pptx` needs no fonts, because it already names them (Section 1). Before creating or exporting a `.pptx` any other way, the required fonts must be **installed, registered in the generation environment, or embedded in the finished file**. CSS `@font-face` only solves the HTML case. See `fonts/README.md` for the per-platform workflow.
 
 Requirements:
 
@@ -206,7 +298,7 @@ Run against the **finished file**, not the source used to make it. (These are al
 
 ## 10. Copy-ready rule block (summarised in `AGENTS.md` Section 13)
 
-> **Native PowerPoint rule.** When the requested output is `.pptx`, prefer exporting the HTML deck (`templates/deck/Deck.dc.html`) to editable PPTX; when hand-building, use this file + the two manifests as the implementation source. Do not rebuild the theme, brand chrome or common layouts from scratch. Confirm Poppins + Libre Baskerville Italic are available to the creation environment before authoring — font files in this repo is not sufficient — and set the PowerPoint **theme** fonts to Poppins. Use logos only through the asset manifest or master elements: preserve the approved ratio, lock it, choose the variant the background requires, and keep content outside the protected clearspace. Named layouts are contracts — preserve the structure or pick another layout. Every arrow must visibly connect a source and target. If no approved image is available, use the Hoffman placeholder — never stretch or pixelate. Validate and render the finished `.pptx`; do not deliver with fallback fonts, distorted logos, a wrong logo variant, protected-area collisions, stretched images or disconnected arrows.
+> **Native PowerPoint rule.** When the requested output is `.pptx`, start from `templates/powerpoint/Hoffman.pptx` and fill its layouts; when hand-building a layout it lacks, use this file + the two manifests as the implementation source. Do not rebuild the theme, brand chrome or common layouts from scratch. Confirm Poppins + Libre Baskerville Italic are available to the creation environment before authoring — font files in this repo is not sufficient — and set the PowerPoint **theme** fonts to Poppins. Use logos only through the asset manifest or master elements: preserve the approved ratio, lock it, choose the variant the background requires, and keep content outside the protected clearspace. Named layouts are contracts — preserve the structure or pick another layout. Every arrow must visibly connect a source and target. If no approved image is available, use the Hoffman placeholder — never stretch or pixelate. Validate and render the finished `.pptx`; do not deliver with fallback fonts, distorted logos, a wrong logo variant, protected-area collisions, stretched images or disconnected arrows.
 
 ---
 

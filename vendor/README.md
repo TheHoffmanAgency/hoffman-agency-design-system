@@ -7,6 +7,6 @@
 | `react-dom.production.min.js` | ReactDOM UMD | 18.3.1 | `gTGxhz21lVGYNMcdJOyq01Edg0jhn/c22nsx0kyqP0TxaV5WVdsSH1fSDUf5YJj1` |
 | `babel.min.js` | Babel standalone (JSX in the browser) | 7.29.0 | `m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y` |
 
-Every template (`templates/*/support.js`), both UI-kit pages and the standalone Brand Tour load these first and fall back to the same pinned builds on unpkg only when the folder is not beside the page. Nothing else in the system needs the network to render; the brand fonts are self-hosted in `fonts/`, the curated Fluent emoji in `assets/emoji/`, the photography in `assets/photography/`.
+Every template (`templates/*/support.js`), both UI-kit pages and the standalone Brand Tour load these first. When the folder is not beside the page, the start files load them from the live site, and the same pinned builds on unpkg are the last resort. Nothing else in the system needs the network to render; the brand fonts are self-hosted in `fonts/`, the curated Fluent emoji in `assets/emoji/`, the photography in `assets/photography/`.
 
 To check a file: `openssl dgst -sha384 -binary <file> | base64` must equal the hash above. Replace all three together when upgrading, and update the `integrity` values in the loaders to match.

@@ -1,5 +1,6 @@
 {
   "template": "templates/powerpoint/Hoffman.potx",
+  "presentation": "templates/powerpoint/Hoffman.pptx",
   "contracts": "templates/powerpoint/layout-manifest.json",
   "canvas": "13.333in x 7.5in (1920x1080 px, 1pt = 2px)",
   "fonts": [
@@ -45,7 +46,7 @@
           "type": "body",
           "idx": 13,
           "prompt": "CLIENT · ENGAGEMENT · DATE",
-          "max_words": 4
+          "max_words": 6
         },
         {
           "role": "Title",
@@ -80,7 +81,7 @@
           "type": "body",
           "idx": 13,
           "prompt": "CLIENT · ENGAGEMENT · DATE",
-          "max_words": 4
+          "max_words": 6
         },
         {
           "role": "Title",
@@ -122,7 +123,7 @@
           "type": "title",
           "idx": null,
           "prompt": "Section name.",
-          "max_words": 8
+          "max_words": 3
         }
       ]
     },
@@ -150,7 +151,7 @@
           "type": "title",
           "idx": null,
           "prompt": "Section name.",
-          "max_words": 8
+          "max_words": 3
         }
       ]
     },
@@ -178,7 +179,7 @@
           "type": "title",
           "idx": null,
           "prompt": "Section name.",
-          "max_words": 8
+          "max_words": 3
         }
       ]
     },
@@ -206,7 +207,7 @@
           "type": "title",
           "idx": null,
           "prompt": "Section name.",
-          "max_words": 8
+          "max_words": 3
         }
       ]
     },
@@ -234,7 +235,7 @@
           "type": "title",
           "idx": null,
           "prompt": "Section name.",
-          "max_words": 8
+          "max_words": 3
         }
       ]
     },
@@ -262,7 +263,7 @@
           "type": "title",
           "idx": null,
           "prompt": "Section name.",
-          "max_words": 8
+          "max_words": 2
         }
       ]
     },
@@ -305,7 +306,7 @@
           "role": "Image",
           "type": "pic",
           "idx": 20,
-          "prompt": "Image · 4:5 · generate 1080×1350px — candid, natural light, warm grade, business-casual"
+          "prompt": "Image · 4:5 · generate 1080×1350px — candid, natural light, bright, neutral white balance, business-casual"
         },
         {
           "role": "Eyebrow",
@@ -410,7 +411,7 @@
           "role": "Image",
           "type": "pic",
           "idx": 20,
-          "prompt": "Image · 3:4 · generate 1080×1440px — candid, natural light, warm grade, business-casual"
+          "prompt": "Image · 3:4 · generate 1080×1440px — candid, natural light, bright, neutral white balance, business-casual"
         },
         {
           "role": "Eyebrow",
@@ -466,7 +467,7 @@
           "type": "title",
           "idx": null,
           "prompt": "Max 4 words",
-          "max_words": 8
+          "max_words": 4
         }
       ]
     },
@@ -480,7 +481,7 @@
           "role": "Image",
           "type": "pic",
           "idx": 20,
-          "prompt": "Image · 1:1 · generate 1280×1280px — candid, natural light, warm grade, business-casual"
+          "prompt": "Image · 1:1 · generate 1280×1280px — candid, natural light, bright, neutral white balance, business-casual"
         },
         {
           "role": "Eyebrow",
@@ -515,7 +516,7 @@
           "role": "Image",
           "type": "pic",
           "idx": 20,
-          "prompt": "Image · 1:1 · generate 1280×1280px — candid, natural light, warm grade, business-casual"
+          "prompt": "Image · 1:1 · generate 1280×1280px — candid, natural light, bright, neutral white balance, business-casual"
         },
         {
           "role": "Eyebrow",
@@ -618,7 +619,7 @@
           "role": "Image",
           "type": "pic",
           "idx": 20,
-          "prompt": "Image · 16:9 · generate 1920×1080px — candid, natural light, warm grade, business-casual"
+          "prompt": "Image · 16:9 · generate 1920×1080px — candid, natural light, bright, neutral white balance, business-casual"
         },
         {
           "role": "Title",
@@ -712,7 +713,7 @@
           "type": "title",
           "idx": null,
           "prompt": "The heading carries the point, max 14 words",
-          "max_words": 8
+          "max_words": 14
         },
         {
           "role": "Bullets",
@@ -734,7 +735,7 @@
           "type": "title",
           "idx": null,
           "prompt": "Max 4 words",
-          "max_words": 8
+          "max_words": 4
         },
         {
           "role": "Intro",
@@ -776,7 +777,7 @@
           "role": "Image 1",
           "type": "pic",
           "idx": 20,
-          "prompt": "Image · 16:9 · generate 1920×1080px — candid, natural light, warm grade, business-casual"
+          "prompt": "Image · 16:9 · generate 1920×1080px — candid, natural light, bright, neutral white balance, business-casual"
         },
         {
           "role": "Column 1",
@@ -789,7 +790,7 @@
           "role": "Image 2",
           "type": "pic",
           "idx": 21,
-          "prompt": "Image · 16:9 · generate 1920×1080px — candid, natural light, warm grade, business-casual"
+          "prompt": "Image · 16:9 · generate 1920×1080px — candid, natural light, bright, neutral white balance, business-casual"
         },
         {
           "role": "Column 2",
@@ -802,7 +803,7 @@
           "role": "Image 3",
           "type": "pic",
           "idx": 22,
-          "prompt": "Image · 16:9 · generate 1920×1080px — candid, natural light, warm grade, business-casual"
+          "prompt": "Image · 16:9 · generate 1920×1080px — candid, natural light, bright, neutral white balance, business-casual"
         },
         {
           "role": "Column 3",
@@ -1164,7 +1165,7 @@
           "type": "title",
           "idx": null,
           "prompt": "BUT",
-          "max_words": 8
+          "max_words": 1
         }
       ]
     },
@@ -1179,7 +1180,7 @@
           "type": "title",
           "idx": null,
           "prompt": "Let’s tell your story.",
-          "max_words": 8
+          "max_words": 6
         },
         {
           "role": "Contact",
@@ -1201,7 +1202,7 @@
           "type": "title",
           "idx": null,
           "prompt": "Let’s tell your story.",
-          "max_words": 8
+          "max_words": 6
         },
         {
           "role": "Contact",
@@ -1223,7 +1224,7 @@
           "type": "title",
           "idx": null,
           "prompt": "Let’s tell your story.",
-          "max_words": 8
+          "max_words": 6
         },
         {
           "role": "Contact",
@@ -1264,7 +1265,7 @@
           "role": "Takeaway",
           "type": "body",
           "idx": 14,
-          "prompt": "What this means. Tab for up to 3 short points.",
+          "prompt": "What this means. Tab once for a line, twice for up to 3 short points.",
           "max_words": 40
         }
       ]
