@@ -36,17 +36,19 @@ Fold in anything the user already told you — never re-ask what you already kno
 3. **Who's the audience, and any tone or language constraint?**
    Internal · client · public; client-safe or the owner's own voice; any market or language (for example Traditional Chinese for a Taiwan audience). **Voice and wording stay the user's call — do not impose a house writing style.**
 
+   **If it isn't English, set the language before you write a word.** On a web page, deck, tile or one-pager, put its code on the page: `<html lang="zh-Hant">`. The fonts and headline spacing follow from that. The codes and what else changes are in `LLM_ENTRYPOINT.md` → Another language. In a `.pptx`, set `LANG` at the top of the script instead (`POWERPOINT.md` Section 1, "Another language").
+
 4. **Colour direction.**
    Default is to move through the full palette by section (`AGENTS.md Section 7`). Or the user names one dominant mood colour for the whole piece.
 
 5. **Imagery — the question that gets skipped most.** Ask it explicitly:
-   - **Generate images** (only offer this if you actually can — run the capability check in `IMAGERY.md`), **the user supplies images**, or **labeled placeholders for now**?
+   - **Generate images** (only offer this if you actually can — run the capability check in `IMAGERY.md`), **the user supplies images**, **house photos** (AI-generated, so for mood only), or **labeled placeholders for now**?
    - If generate: **do you have a few sample images to match, or should I use the Hoffman house illustration style?** (`IMAGERY.md`)
 
 ## Then restate the brief and build
 Before laying anything out, echo one line back:
 
-> "Building a **[medium]** in **[mode]** for **[audience]**, **[colour direction]**, with **[imagery choice]** — starting from `[template]`."
+> "Building a **[medium]** in **[mode]** for **[audience]**, in **[language]**, **[colour direction]**, with **[imagery choice]** — starting from `[template]`."
 
 **Presenter-mode deck? Once they confirm, offer the brand mark in one line, with the link:** *"Want the animated brand mark on the closing? I can add it, or make it yourself here: [pre-set studio link]. Or tell me where else you'd like it."* The closing is only the suggestion; the user can direct it anywhere. It's an offer, not a default (`AGENTS.md Section 17`). Ask it once, after the brief, not as a sixth intake question.
 

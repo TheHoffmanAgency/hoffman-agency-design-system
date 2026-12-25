@@ -3,3 +3,42 @@ node_modules/
 *.log
 .impeccable/
 __pycache__/
+
+# Private material. This repository is public, so git leaves these out of every commit.
+# The brackets cover small and capital letters. tools/check_repo.js looks for the same files.
+[Rr]eference/
+[Rr]eferences/
+*.[Dd][Oo][CcTt]*
+*.[Xx][Ll][Ss]*
+*.[Pp][Pp][Tt]*
+*.[Pp][Oo][Tt]*
+*.[Pp][Pp][Ss]*
+*.[Oo][Dd][PpSsTt]
+*.[Rr][Tt][Ff]
+*.[Pp][Dd][Ff]
+*.[CcTt][Ss][Vv]
+*.[Zz][Ii][Pp]
+*.7[Zz]
+*.[Rr][Aa][Rr]
+*.[Gg][Zz]
+*.[Tt][Gg][Zz]
+*.key
+*.numbers
+*.pages
+*.[Tt][Aa][Rr]
+*.[Vv][Ss][Dd]*
+*.one
+*.msg
+*.eml
+*.mbox
+*.pst
+*.env
+.env.*
+*.pem
+*.p12
+*.pfx
+*.kdbx
+
+# The two PowerPoint templates are meant to be public.
+!templates/powerpoint/Hoffman.pptx
+!templates/powerpoint/Hoffman.potx

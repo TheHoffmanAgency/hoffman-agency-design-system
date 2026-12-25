@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -40,6 +40,8 @@
   .eyebrow .dot { width:14px; height:14px; background:var(--accent, var(--tha-lime)); border-radius:50%; flex:none; }
   .stretch { flex:1 1 auto; min-height:0; }
   .em { font-family:var(--font-serif); font-style:italic; font-weight:400; }
+  /* Thai and Vietnamese stack marks above the letters: a highlighted word (L29, L58) needs a taller box. */
+  :root:is(:lang(th), :lang(vi)) h2 [style*="inline-block"][style*="padding"] { padding-top:.2em !important; margin-top:.06em; }
   .chrome-logo { position:absolute; left:72px; bottom:40px; height:28px; width:auto; }
   .chrome-page { position:absolute; right:72px; bottom:40px; font:500 20px/1 var(--font-mono); color:var(--tha-navy-400); }
   /* Cover flip-clock tile — top-hinged flap swings down as each month lands. */
@@ -90,19 +92,19 @@
   /* --- Team roster (L15) — pill column header + evenly-sized member cards.
      First pill lime (navy type), the rest navy (lime type). Cards flex:1 so
      a column of 1/2/3 always stays evenly spaced; delete extras to taste. --- */
-  .team-pill { border-radius:999px; text-align:center; padding:17px 16px;
-    font:700 25px/1.1 var(--font-sans); }
+  .team-pill { border-radius:999px; text-align:center; padding:12px 16px;
+    font:700 34px/1.1 var(--font-sans); }
   .team-pill.is-lead { background:var(--tha-lime); color:var(--tha-navy); }
   .team-pill.is-navy { background:var(--tha-navy); color:var(--tha-lime); }
-  .team-col { display:flex; flex-direction:column; gap:22px; min-height:0; }
-  .team-col .team-cards { flex:1; display:flex; flex-direction:column; gap:22px; min-height:0; }
-  .member-card { flex:1 1 0; min-height:0; display:flex; align-items:center; gap:22px;
+  .team-col { display:flex; flex-direction:column; gap:18px; min-height:0; }
+  .team-col .team-cards { flex:1; display:flex; flex-direction:column; gap:18px; min-height:0; }
+  .member-card { flex:1 1 0; min-height:0; display:flex; align-items:center; gap:18px;
     background:var(--tha-white); border:1px solid var(--tha-stone-200); border-radius:20px;
-    box-shadow:var(--shadow-2); padding:20px 24px; }
-  .member-card .member-photo { flex:none; width:108px; height:108px; padding:0; border-radius:16px; }
-  .member-card .member-name  { font:700 23px/1.12 var(--font-sans); color:var(--tha-navy); }
-  .member-card .member-role  { font:600 20px/1.25 var(--font-sans); color:var(--tha-navy-500); margin-top:5px; }
-  .member-card .member-remit { font:400 20px/1.4  var(--font-sans); color:var(--tha-navy-400); margin-top:7px; }
+    box-shadow:var(--shadow-2); padding:16px 18px; }
+  .member-card .member-photo { flex:none; width:100px; height:100px; padding:0; border-radius:16px; }
+  .member-card .member-name  { font:700 34px/1.1 var(--font-sans); color:var(--tha-navy); }
+  .member-card .member-role  { font:600 30px/1.15 var(--font-sans); color:var(--tha-navy-500); margin-top:6px; }
+  .member-card .member-remit { font:400 30px/1.2  var(--font-sans); color:var(--tha-navy-400); margin-top:6px; }
 
   /* --- Textured icon cards (L12) — procedurally generated painterly panels.
      The wash is layered CSS gradients (no image asset); an SVG fractal-noise
@@ -134,8 +136,8 @@
   .tex-ic svg { width:56px; height:56px; color:var(--tha-navy); }
   /* market-split bullet list */
   .mkt-list { margin:18px 0 0; padding:0; list-style:none; display:flex; flex-direction:column; gap:16px; }
-  .mkt-list li { display:flex; gap:16px; font:400 26px/1.36 var(--font-sans); color:var(--tha-navy-600); }
-  .mkt-list li::before { content:''; flex:none; width:11px; height:11px; margin-top:11px;
+  .mkt-list li { display:flex; gap:16px; font:400 30px/1.33 var(--font-sans); color:var(--tha-navy-600); }
+  .mkt-list li::before { content:''; flex:none; width:11px; height:11px; margin-top:14px;
     border-radius:999px; background:var(--accent, var(--tha-lime)); }
   .mkt-list li b { color:var(--tha-navy); font-weight:700; }
 
@@ -143,16 +145,16 @@
      above a lime body, with an integrated navy "we want them to…" footer.
      Cards fill the frame; body grows, footer sits at the base. --- */
   .aud-card { position:relative; display:flex; flex-direction:column; height:100%; min-height:0; }
-  .aud-art { position:absolute; top:-46px; left:50%; transform:translateX(-50%); z-index:2;
-    width:150px; height:150px; padding:0; }
+  .aud-card .aud-art { position:absolute; top:-46px; left:50%; transform:translateX(-50%); z-index:2;
+    width:150px; height:150px; padding:8px; }
   .aud-body { background:var(--tha-lime); border-radius:26px 26px 0 0; flex:1; min-height:0;
     padding:116px 30px 30px; display:flex; flex-direction:column; align-items:center; text-align:center; }
   .aud-name { font:700 36px/1.04 var(--font-sans); letter-spacing:-.01em; color:var(--tha-navy); }
-  .aud-tag  { font:italic 600 24px/1.2 var(--font-sans); color:var(--tha-navy); margin-top:12px; }
-  .aud-desc { font:400 24px/1.4 var(--font-sans); color:var(--tha-navy); margin-top:16px; max-width:27ch; }
+  .aud-tag  { font:italic 600 30px/1.2 var(--font-sans); color:var(--tha-navy); margin-top:12px; }
+  .aud-desc { font:400 30px/1.35 var(--font-sans); color:var(--tha-navy); margin-top:16px; max-width:27ch; }
   .aud-foot { background:var(--tha-navy); border-radius:0 0 26px 26px; padding:22px 30px 28px; text-align:center; }
   .aud-foot .lbl  { font:700 20px/1 var(--font-mono); letter-spacing:.05em; color:var(--tha-lime); }
-  .aud-foot .stmt { font:italic 600 23px/1.32 var(--font-sans); color:var(--tha-paper); margin:12px 0 0; }
+  .aud-foot .stmt { font:italic 600 30px/1.3 var(--font-sans); color:var(--tha-paper); margin:12px 0 0; }
 
   /* --- Plan-on-a-page matrix (L10) — clean white cells, paper gridlines,
      transparent row-label column. Big navigable type. --- */
@@ -228,8 +230,9 @@
   .amb-aurora { position:absolute; inset:0; overflow:hidden; pointer-events:none; z-index:0; }
   .amb-aurora .amb-blob { position:absolute; width:46%; aspect-ratio:1; border-radius:50%;
     filter:blur(70px); opacity:.5; }
-  /* self-drawing stroke: base = fully drawn (dasharray covers path, offset 0) */
-  .amb-draw { stroke-dasharray:var(--dash,2600); stroke-dashoffset:0; }
+  /* self-drawing stroke: base = fully drawn. --dash is the length that shows (the L41 donut
+     sets it to its percentage); the 2600 gap hides the rest. */
+  .amb-draw { stroke-dasharray:var(--dash,2600) 2600; stroke-dashoffset:0; }
   .amb-aurora--dark .b1 { background:var(--tha-purple); top:-12%; right:-6%; }
   .amb-aurora--dark .b2 { background:var(--tha-teal);   bottom:-18%; left:-8%; opacity:.42; }
   .amb-aurora--dark .b3 { background:var(--tha-lime);   bottom:8%; right:18%; width:26%; opacity:.22; }
@@ -315,10 +318,10 @@
     <span class="eyebrow"><span class="dot"></span>In this deck</span>
     <div class="stretch" style="display:grid; grid-template-columns:1.1fr 1fr; gap:64px; align-items:center;">
       <div style="display:flex; flex-direction:column; gap:0; border-top:1.5px solid var(--tha-navy);">
-        <div style="display:flex; gap:28px; align-items:center; padding:26px 0; border-bottom:1px solid var(--tha-navy-200);"><span class="colnum" style="color:var(--tha-purple);">01</span><span style="font:600 38px/1.1 var(--font-sans); color:var(--tha-navy);">The landscape</span><fluent-emoji name="world-map" size="52" style="margin-left:auto;"></fluent-emoji></div>
-        <div style="display:flex; gap:28px; align-items:center; padding:26px 0; border-bottom:1px solid var(--tha-navy-200);"><span class="colnum" style="color:var(--tha-purple);">02</span><span style="font:600 38px/1.1 var(--font-sans); color:var(--tha-navy);">Your audience</span><fluent-emoji name="eyes" size="52" style="margin-left:auto;"></fluent-emoji></div>
-        <div style="display:flex; gap:28px; align-items:center; padding:26px 0; border-bottom:1px solid var(--tha-navy-200);"><span class="colnum" style="color:var(--tha-purple);">03</span><span style="font:600 38px/1.1 var(--font-sans); color:var(--tha-navy);">Our ideas</span><fluent-emoji name="light-bulb" size="52" style="margin-left:auto;"></fluent-emoji></div>
-        <div style="display:flex; gap:28px; align-items:center; padding:26px 0;"><span class="colnum" style="color:var(--tha-purple);">04</span><span style="font:600 38px/1.1 var(--font-sans); color:var(--tha-navy);">What success looks like</span><fluent-emoji name="trophy" size="52" style="margin-left:auto;"></fluent-emoji></div>
+        <div style="display:flex; gap:28px; align-items:center; padding:26px 0; border-bottom:1px solid var(--tha-navy-200);"><span class="colnum" style="color:var(--tha-purple);">01</span><span style="font:600 38px/1.1 var(--font-sans); color:var(--tha-navy);">The landscape</span><img src="../../assets/icons/world-map.svg" alt="" width="52" height="52" style="margin-left:auto;"/></div>
+        <div style="display:flex; gap:28px; align-items:center; padding:26px 0; border-bottom:1px solid var(--tha-navy-200);"><span class="colnum" style="color:var(--tha-purple);">02</span><span style="font:600 38px/1.1 var(--font-sans); color:var(--tha-navy);">Your audience</span><img src="../../assets/icons/busts-in-silhouette.svg" alt="" width="52" height="52" style="margin-left:auto;"/></div>
+        <div style="display:flex; gap:28px; align-items:center; padding:26px 0; border-bottom:1px solid var(--tha-navy-200);"><span class="colnum" style="color:var(--tha-purple);">03</span><span style="font:600 38px/1.1 var(--font-sans); color:var(--tha-navy);">Our ideas</span><img src="../../assets/icons/light-bulb.svg" alt="" width="52" height="52" style="margin-left:auto;"/></div>
+        <div style="display:flex; gap:28px; align-items:center; padding:26px 0;"><span class="colnum" style="color:var(--tha-purple);">04</span><span style="font:600 38px/1.1 var(--font-sans); color:var(--tha-navy);">What success looks like</span><img src="../../assets/icons/trophy.svg" alt="" width="52" height="52" style="margin-left:auto;"/></div>
       </div>
       <h2 style="font:800 150px/0.92 var(--font-sans); letter-spacing:-.03em; color:var(--tha-navy); margin:0;">Agenda</h2>
     </div>
@@ -349,10 +352,10 @@
     <div style="flex:1 1 52%; padding:96px 64px 96px 72px; display:flex; flex-direction:column; justify-content:center;">
       <span class="eyebrow" style="color:var(--tha-purple);"><span class="dot" style="background:var(--tha-purple);"></span>Builders</span>
       <h2 style="font:700 78px/1.04 var(--font-sans); letter-spacing:-.025em; color:var(--tha-navy); margin:26px 0 0; max-width:928px;">What if the category’s<br>hardest idea became<br>the one people <em class="em" style="color:var(--tha-purple);">repeat</em>?</h2>
-      <p style="font:400 24px/1.5 var(--font-sans); color:var(--tha-navy-500); margin:28px 0 0; max-width:34em;">The category talks in specs and acronyms, so the audience tunes out — and the better story sits unspoken, quietly losing value.</p>
+      <p style="font:400 30px/1.45 var(--font-sans); color:var(--tha-navy-500); margin:28px 0 0; max-width:34em;">The category talks in specs and acronyms, so the audience tunes out — and the better story sits unspoken, losing value.</p>
       <div style="margin-top:32px; background:var(--tha-lime); padding:20px 24px; max-width:38em;">
         <span style="font:700 20px/1 var(--font-mono); letter-spacing:.1em; color:var(--tha-navy); text-transform:uppercase;">Our role</span>
-        <p style="font:600 24px/1.32 var(--font-sans); color:var(--tha-navy); margin:8px 0 0;">Find the story buried in the product and make it impossible to ignore.</p>
+        <p style="font:600 30px/1.3 var(--font-sans); color:var(--tha-navy); margin:8px 0 0;">Find the story buried in the product and make it impossible to ignore.</p>
       </div>
     </div>
     <div style="flex:1 1 48%; position:relative;">
@@ -393,7 +396,7 @@
     <div style="position:absolute; left:72px; top:80px; right:72px; bottom:80px; display:flex; flex-direction:column; pointer-events:none;">
       <span class="eyebrow on-dark"><span class="dot"></span>The approach</span>
       <div class="stretch" style="display:flex; flex-direction:column; justify-content:center;">
-        <p style="font:700 110px/1.02 var(--font-sans); letter-spacing:-.03em; color:var(--tha-paper); margin:0; max-width:20ch;">Put the story <em class="em" style="color:var(--tha-lime);">in</em> the room.</p>
+        <h2 style="font:700 110px/1.02 var(--font-sans); letter-spacing:-.03em; color:var(--tha-paper); margin:0; max-width:1776px;">Put the story <em class="em" style="color:var(--tha-lime);">in</em> the room.</h2>
       </div>
     </div>
     <div class="chrome-page" style="z-index:2; color:var(--tha-navy-200);">09</div>
@@ -404,12 +407,12 @@
     <div class="lay-note"><b>L29 · Pull quote</b><span><i>Use:</i> client voice / proof</span><span><i>Point:</i> one quote, ≤20 words.</span></div>
     <span class="eyebrow on-dark" style="color:var(--tha-aqua);"><span class="dot"></span>In their words</span>
     <div class="stretch" style="display:flex; flex-direction:column; justify-content:center;">
-      <p style="font:400 italic 76px/1.18 var(--font-serif); color:var(--tha-paper); margin:0; max-width:20ch;">&ldquo;They didn't make us louder. They made us <span style="background:var(--tha-lime); color:var(--tha-navy); font-family:var(--font-sans); font-style:normal; font-weight:700; padding:0 .12em;">worth quoting</span>.&rdquo;</p>
+      <h2 style="font:400 italic 76px/1.18 var(--font-serif); color:var(--tha-paper); margin:0; max-width:1776px;">&ldquo;They didn't make us louder.<br>They made us <span style="background:var(--tha-lime); color:var(--tha-navy); font-family:var(--font-sans); font-style:normal; font-weight:700; display:inline-block; line-height:1.05; padding:0 .12em .16em;">worth quoting</span>.&rdquo;</h2>
       <div style="margin-top:56px; display:flex; align-items:center; gap:20px;">
         <div style="width:48px; height:1.5px; background:var(--tha-aqua);"></div>
         <div>
-          <div style="font:700 26px/1.2 var(--font-sans); color:var(--tha-paper);">Mira Chen</div>
-          <div style="font:500 20px/1 var(--font-mono); color:var(--tha-aqua); margin-top:8px;">CTO &middot; SERIES-C INFRASTRUCTURE</div>
+          <div style="font:700 30px/1.2 var(--font-sans); color:var(--tha-paper);">Full Name</div>
+          <div style="font:500 20px/1 var(--font-mono); color:var(--tha-aqua); margin-top:8px;">ROLE TITLE, COMPANY</div>
         </div>
       </div>
     </div>
@@ -463,24 +466,24 @@
   <!-- @layout code="L11" name="Three-column image cards" use="2–3 parallel insights, each with a photo and a couple of contrast chips." point="The pattern across the columns. Each column says ONE thing — equal weight, no hero." surfaces="Paper; chips in two contrasting secondaries." -->
   <section class="slide" data-label="L11 Image columns" data-screen-label="L11 Three-column image cards" style="background:var(--tha-paper); padding:80px 96px;">
     <div class="lay-note"><b>L11 · Image columns</b><span><i>Use:</i> 2–3 parallel insights</span><span><i>Point:</i> the pattern across them. One thing each.</span></div>
-    <h2 style="font:700 52px/1.08 var(--font-sans); letter-spacing:-.02em; color:var(--tha-navy); margin:0; max-width:1728px;">Same behaviour.<br><em class="em" style="color:var(--tha-purple);">Different</em> hunger.</h2>
+    <h2 style="font:700 72px/1.06 var(--font-sans); letter-spacing:-.02em; color:var(--tha-navy); margin:0; max-width:1728px;">Same behaviour.<br><em class="em" style="color:var(--tha-purple);">Different</em> hunger.</h2>
     <div class="stretch" style="margin-top:44px; display:grid; grid-template-columns:repeat(3,1fr); gap:40px; align-content:start;">
       <div style="display:flex; flex-direction:column; gap:18px;">
         <div class="tha-placeholder tha-placeholder--4x3" data-slot="deck-l11-a"><div class="tha-placeholder__label">Context photo &middot; 4:3 &middot; generate 1440&times;1080px</div><div class="tha-placeholder__hint">A practitioner at work, candid.</div></div>
-        <div style="font:700 27px/1.18 var(--font-sans); color:var(--tha-navy);">Practitioners want proof</div>
-        <p style="font:400 24px/1.5 var(--font-sans); color:var(--tha-navy-500); margin:0;">In Market A, buyers compare on capability. In Market B, price still decides the shortlist.</p>
+        <div style="font:700 34px/1.18 var(--font-sans); color:var(--tha-navy);">Practitioners want proof</div>
+        <p style="font:400 30px/1.4 var(--font-sans); color:var(--tha-navy-500); margin:0;">In Market A, buyers compare on capability. In Market B, price still decides the shortlist.</p>
         <div style="display:flex; gap:10px; margin-top:auto;"><span class="chip" style="background:var(--tha-aqua); color:var(--tha-navy);"><b>A</b> Capability</span><span class="chip" style="background:var(--tha-lime); color:var(--tha-navy);"><b>B</b> Price</span></div>
       </div>
       <div style="display:flex; flex-direction:column; gap:18px;">
         <div class="tha-placeholder tha-placeholder--4x3" data-slot="deck-l11-b"><div class="tha-placeholder__label">Context photo &middot; 4:3 &middot; generate 1440&times;1080px</div><div class="tha-placeholder__hint">A team in a working session, candid.</div></div>
-        <div style="font:700 27px/1.18 var(--font-sans); color:var(--tha-navy);">Buying is a team sport</div>
-        <p style="font:400 24px/1.5 var(--font-sans); color:var(--tha-navy-500); margin:0;">Decisions run through committees, not individuals — consensus is the real gatekeeper.</p>
+        <div style="font:700 34px/1.18 var(--font-sans); color:var(--tha-navy);">Buying is a team sport</div>
+        <p style="font:400 30px/1.4 var(--font-sans); color:var(--tha-navy-500); margin:0;">Decisions run through committees, not individuals — consensus is the real gatekeeper.</p>
         <div style="display:flex; gap:10px; margin-top:auto;"><span class="chip" style="background:var(--tha-aqua); color:var(--tha-navy);"><b>A</b> Consensus</span><span class="chip" style="background:var(--tha-lime); color:var(--tha-navy);"><b>B</b> Committee</span></div>
       </div>
       <div style="display:flex; flex-direction:column; gap:18px;">
         <div class="tha-placeholder tha-placeholder--4x3" data-slot="deck-l11-c"><div class="tha-placeholder__label">Context photo &middot; 4:3 &middot; generate 1440&times;1080px</div><div class="tha-placeholder__hint">A leader presenting to a room, candid.</div></div>
-        <div style="font:700 27px/1.18 var(--font-sans); color:var(--tha-navy);">The category is consolidating</div>
-        <p style="font:400 24px/1.5 var(--font-sans); color:var(--tha-navy-500); margin:0;">The demand isn't for another point tool. It's for a platform people can standardise on.</p>
+        <div style="font:700 34px/1.18 var(--font-sans); color:var(--tha-navy);">The category is consolidating</div>
+        <p style="font:400 30px/1.4 var(--font-sans); color:var(--tha-navy-500); margin:0;">The demand isn't for another point tool. It's for a platform people can standardise on.</p>
         <div style="display:flex; gap:10px; margin-top:auto;"><span class="chip" style="background:var(--tha-aqua); color:var(--tha-navy);"><b>A</b> Platform</span><span class="chip" style="background:var(--tha-lime); color:var(--tha-navy);"><b>B</b> Standard</span></div>
       </div>
     </div>
@@ -490,8 +493,8 @@
   <!-- @layout code="L12" name="Three-column textured icon cards" use="Three parallel insights, each with its own painterly icon card and a market-split read (e.g. Market A / Market B)." point="The pattern across the three verticals; each column is one insight, proven with two market bullets." slots="Title: ≤10 words, the italic emphasis. Subtitle: ≤30 words. Per column: textured icon card → heading (≤7 words, 2 lines) → 2 bullets w/ bold market lead-in (≤22 words each)." surfaces="Paper; cards carry the colour (tex-a/-b/-c); icons navy on white." -->
   <section class="slide" data-label="L12 Textured cards" data-screen-label="L12 Three-column textured icon cards" style="background:var(--tha-paper); padding:64px 88px;">
     <div class="lay-note"><b>L12 · Textured icon cards</b><span><i>Use:</i> 3 insights, market-split</span><span><i>Point:</i> the pattern across them. Painterly card + 2 bullets each.</span></div>
-    <h2 style="font:700 60px/1.04 var(--font-sans); letter-spacing:-.025em; color:var(--tha-navy); margin:0; max-width:1744px;">The launch is over.<br>Now we earn the second <em class="em" style="color:var(--tha-purple);">story.</em></h2>
-    <p style="font:400 30px/1.4 var(--font-sans); color:var(--tha-navy-500); margin:20px 0 0; max-width:60ch;">Launch week fills the calendar. The months after it decide whether anyone is still talking.</p>
+    <h2 style="font:700 72px/1.04 var(--font-sans); letter-spacing:-.025em; color:var(--tha-navy); margin:0; max-width:1744px;">The launch is over.<br>Now we earn the second <em class="em" style="color:var(--tha-purple);">story.</em></h2>
+    <p style="font:400 30px/1.4 var(--font-sans); color:var(--tha-navy-500); margin:20px 0 0; max-width:1744px;">Launch week fills the calendar. The months after it decide whether anyone is still talking.</p>
     <div class="stretch" style="margin-top:34px; display:grid; grid-template-columns:repeat(3,1fr); gap:40px; align-content:start;">
 
       <!-- Column 1 -->
@@ -537,8 +540,8 @@
   <!-- @layout code="L13" name="Three audiences" use="Introduce 2–3 audience segments and the shift you want in each — as full-height persona cards." point="The audiences and the behaviour change per audience. The navy 'we want them to…' footer is the payload — one sentence." slots="Title: ≤8 words, the italic emphasis. Subtitle: ≤24 words. Per card: floating illustration · name · italic tagline (≤5 words) · ≤22-word description · 'we want them to…' statement (≤18 words)." surfaces="Paper; lime card body, navy footer; one illustration per persona." -->
   <section class="slide" data-label="L13 Audiences" data-screen-label="L13 Three audiences" style="background:var(--tha-paper); padding:60px 88px;">
     <div class="lay-note"><b>L13 · Three audiences</b><span><i>Use:</i> segments + desired shift</span><span><i>Point:</i> full-height cards; navy footer carries the shift.</span></div>
-    <h2 style="font:700 56px/1.02 var(--font-sans); letter-spacing:-.025em; color:var(--tha-navy); margin:0;">The people it's <em class="em" style="color:var(--tha-purple);">made</em> for.</h2>
-    <p style="font:400 27px/1.34 var(--font-sans); color:var(--tha-navy-500); margin:16px 0 0; max-width:74ch;">They're not defined only by job title or market — but by what they're trying to build, and the story that would move them.</p>
+    <h2 style="font:700 72px/1.02 var(--font-sans); letter-spacing:-.025em; color:var(--tha-navy); margin:0;">The people it's <em class="em" style="color:var(--tha-purple);">made</em> for.</h2>
+    <p style="font:400 30px/1.34 var(--font-sans); color:var(--tha-navy-500); margin:16px 0 0; max-width:74ch;">They're not defined only by job title or market — but by what they're trying to build, and the story that would move them.</p>
     <div class="stretch" style="margin-top:82px; display:grid; grid-template-columns:repeat(3,1fr); gap:40px;">
 
       <!-- Builders -->
@@ -613,22 +616,22 @@
         <h2 style="font:800 84px/0.98 var(--font-sans); letter-spacing:-.03em; color:var(--tha-navy); margin:0;">Builders</h2>
         <div style="width:118px; height:7px; background:var(--tha-lime); margin:22px 0 26px;"></div>
         <div style="font:700 34px/1.1 var(--font-sans); color:var(--tha-navy);">The hands-on lead</div>
-        <div style="font:500 24px/1.35 var(--font-sans); color:var(--tha-navy-600); margin-top:12px;">Full Name &middot; 32, Market A</div>
+        <div style="font:500 30px/1.35 var(--font-sans); color:var(--tha-navy-600); margin-top:12px;">Full Name &middot; 32, Market A</div>
         <ul data-mode-only="doc" style="margin:24px 0 0; padding:0; list-style:none; display:flex; flex-direction:column; gap:14px;">
-          <li style="font:400 24px/1.4 var(--font-sans); color:var(--tha-navy-600); padding-left:28px; position:relative;"><span style="position:absolute; left:0; top:9px; width:12px; height:12px; border-radius:999px; background:var(--tha-lime);"></span>Team lead who evaluates and rolls out tools across the org — and lives with the results.</li>
-          <li style="font:400 24px/1.4 var(--font-sans); color:var(--tha-navy-600); padding-left:28px; position:relative;"><span style="position:absolute; left:0; top:9px; width:12px; height:12px; border-radius:999px; background:var(--tha-lime);"></span>Tries the product early, but defaults back to the incumbent when the story doesn’t stick.</li>
+          <li style="font:400 30px/1.35 var(--font-sans); color:var(--tha-navy-600); padding-left:28px; position:relative;"><span style="position:absolute; left:0; top:14px; width:12px; height:12px; border-radius:999px; background:var(--tha-lime);"></span>Team lead who evaluates and rolls out tools across the org — and lives with the results.</li>
+          <li style="font:400 30px/1.35 var(--font-sans); color:var(--tha-navy-600); padding-left:28px; position:relative;"><span style="position:absolute; left:0; top:14px; width:12px; height:12px; border-radius:999px; background:var(--tha-lime);"></span>Tries the product early, but defaults back to the incumbent when the story doesn’t stick.</li>
         </ul>
         <div data-mode-only="doc" style="display:flex; flex-direction:column; gap:16px; margin-top:26px;">
-          <div style="background:var(--tha-lime); border-radius:18px; padding:20px 30px; text-align:center; font:italic 600 24px/1.36 var(--font-sans); color:var(--tha-navy);">&ldquo;I’ve tried most of the options. Is there a real reason to switch — one I can defend to my team?&rdquo;</div>
-          <div style="background:var(--tha-lime); border-radius:18px; padding:20px 30px; text-align:center; font:italic 600 24px/1.36 var(--font-sans); color:var(--tha-navy);">&ldquo;I don’t need more features. I need to know this will still be the right call a year from now.&rdquo;</div>
-          <div style="background:var(--tha-navy); border-radius:18px; padding:22px 30px; text-align:center;"><span style="font:italic 700 21px/1 var(--font-sans); color:var(--tha-paper);">We want them to…</span><p style="font:italic 600 24px/1.34 var(--font-sans); color:var(--tha-lime); margin:11px 0 0;">See it as the standard they build on — and the choice they’d recommend without hesitating.</p></div>
+          <div style="background:var(--tha-lime); border-radius:18px; padding:20px 30px; text-align:center; font:italic 600 30px/1.3 var(--font-sans); color:var(--tha-navy);">&ldquo;I’ve tried most of the options. Is there a real reason to switch — one I can defend to my team?&rdquo;</div>
+          <div style="background:var(--tha-lime); border-radius:18px; padding:20px 30px; text-align:center; font:italic 600 30px/1.3 var(--font-sans); color:var(--tha-navy);">&ldquo;I don’t need more features. I need to know this will still be the right call a year from now.&rdquo;</div>
+          <div style="background:var(--tha-navy); border-radius:18px; padding:22px 30px; text-align:center;"><span style="font:italic 700 30px/1 var(--font-sans); color:var(--tha-paper);">We want them to…</span><p style="font:italic 600 30px/1.3 var(--font-sans); color:var(--tha-lime); margin:11px 0 0;">See it as the standard they build on — and the choice they’d recommend without hesitating.</p></div>
         </div>
       </div>
     </div>
     <div class="chrome-page">15</div>
   </section>
 
-  <!-- @layout code="L15" name="Team roster" use="Show the whole team at once, grouped by role/market — a full 12-card board." point="The shape and seniority of the team. Photo + name + role + one remit line — no bios. Fill the grid, then DELETE the cards you don't need." slots="Column pill: role/market, 1–2 words. Card: photo slot · name · role · one ≤8-word remit." surfaces="Paper; first pill lime, rest navy." -->
+  <!-- @layout code="L15" name="Team roster" use="Show the whole team at once, grouped by role/market — a full 12-card board." point="The shape and seniority of the team. Photo + name + role + one remit line — no bios. Fill the grid, then DELETE the cards you don't need." slots="Column pill: role/market, 1–2 words. Card: photo slot · name · role · one ≤4-word remit." surfaces="Paper; first pill lime, rest navy." -->
   <section class="slide" data-label="L15 Roster" data-screen-label="L15 Team roster" style="background:var(--tha-paper); padding:72px 88px;">
     <div class="lay-note"><b>L15 · Team roster</b><span><i>Use:</i> the whole team at once</span><span><i>Point:</i> 12-card board. Delete extras you don't need.</span></div>
     <h2 style="font:700 64px/1.0 var(--font-sans); letter-spacing:-.025em; color:var(--tha-navy); margin:0;">Your <em class="em" style="color:var(--tha-purple);">team.</em></h2>
@@ -638,9 +641,9 @@
       <div class="team-col">
         <div class="team-pill is-lead">Senior Counsel</div>
         <div class="team-cards">
-          <div class="member-card"><div class="tha-placeholder tha-placeholder--1x1 member-photo" data-slot="deck-l15-1"></div><div style="min-width:0;"><div class="member-name">Full Name</div><div class="member-role">Managing Director</div><div class="member-remit">Strategic counsel, account leadership.</div></div></div>
-          <div class="member-card"><div class="tha-placeholder tha-placeholder--1x1 member-photo" data-slot="deck-l15-2"></div><div style="min-width:0;"><div class="member-name">Full Name</div><div class="member-role">General Manager</div><div class="member-remit">Market lead, senior client counsel.</div></div></div>
-          <div class="member-card"><div class="tha-placeholder tha-placeholder--1x1 member-photo" data-slot="deck-l15-3"></div><div style="min-width:0;"><div class="member-name">Full Name</div><div class="member-role">Senior Partner</div><div class="member-remit">Executive sponsor, strategic oversight.</div></div></div>
+          <div class="member-card"><div class="tha-placeholder tha-placeholder--1x1 member-photo" data-slot="deck-l15-1"></div><div style="min-width:0;"><div class="member-name">Full Name</div><div class="member-role">Managing Director</div><div class="member-remit">Senior counsel</div></div></div>
+          <div class="member-card"><div class="tha-placeholder tha-placeholder--1x1 member-photo" data-slot="deck-l15-2"></div><div style="min-width:0;"><div class="member-name">Full Name</div><div class="member-role">General Manager</div><div class="member-remit">Market lead</div></div></div>
+          <div class="member-card"><div class="tha-placeholder tha-placeholder--1x1 member-photo" data-slot="deck-l15-3"></div><div style="min-width:0;"><div class="member-name">Full Name</div><div class="member-role">Senior Partner</div><div class="member-remit">Sponsor</div></div></div>
         </div>
       </div>
 
@@ -648,9 +651,9 @@
       <div class="team-col">
         <div class="team-pill is-navy">Regional Lead</div>
         <div class="team-cards">
-          <div class="member-card"><div class="tha-placeholder tha-placeholder--1x1 member-photo" data-slot="deck-l15-4"></div><div style="min-width:0;"><div class="member-name">Full Name</div><div class="member-role">VP, Client Partnerships</div><div class="member-remit">Regional account driver, hub lead.</div></div></div>
-          <div class="member-card"><div class="tha-placeholder tha-placeholder--1x1 member-photo" data-slot="deck-l15-5"></div><div style="min-width:0;"><div class="member-name">Full Name</div><div class="member-role">Regional Director</div><div class="member-remit">Cross-market delivery and quality.</div></div></div>
-          <div class="member-card"><div class="tha-placeholder tha-placeholder--1x1 member-photo" data-slot="deck-l15-6"></div><div style="min-width:0;"><div class="member-name">Full Name</div><div class="member-role">Strategy Lead</div><div class="member-remit">Planning, insight, measurement.</div></div></div>
+          <div class="member-card"><div class="tha-placeholder tha-placeholder--1x1 member-photo" data-slot="deck-l15-4"></div><div style="min-width:0;"><div class="member-name">Full Name</div><div class="member-role">VP, Client Partnerships</div><div class="member-remit">Regional hub</div></div></div>
+          <div class="member-card"><div class="tha-placeholder tha-placeholder--1x1 member-photo" data-slot="deck-l15-5"></div><div style="min-width:0;"><div class="member-name">Full Name</div><div class="member-role">Regional Director</div><div class="member-remit">Delivery, quality</div></div></div>
+          <div class="member-card"><div class="tha-placeholder tha-placeholder--1x1 member-photo" data-slot="deck-l15-6"></div><div style="min-width:0;"><div class="member-name">Full Name</div><div class="member-role">Strategy Lead</div><div class="member-remit">Planning, insight</div></div></div>
         </div>
       </div>
 
@@ -658,9 +661,9 @@
       <div class="team-col">
         <div class="team-pill is-navy">Market A Team</div>
         <div class="team-cards">
-          <div class="member-card"><div class="tha-placeholder tha-placeholder--1x1 member-photo" data-slot="deck-l15-7"></div><div style="min-width:0;"><div class="member-name">Full Name</div><div class="member-role">Account Director</div><div class="member-remit">Strategic counsel, account management.</div></div></div>
-          <div class="member-card"><div class="tha-placeholder tha-placeholder--1x1 member-photo" data-slot="deck-l15-8"></div><div style="min-width:0;"><div class="member-name">Full Name</div><div class="member-role">Senior Account Executive</div><div class="member-remit">Media relations, content, daily contact.</div></div></div>
-          <div class="member-card"><div class="tha-placeholder tha-placeholder--1x1 member-photo" data-slot="deck-l15-9"></div><div style="min-width:0;"><div class="member-name">Full Name</div><div class="member-role">Associate Account Executive</div><div class="member-remit">Media relations, content development.</div></div></div>
+          <div class="member-card"><div class="tha-placeholder tha-placeholder--1x1 member-photo" data-slot="deck-l15-7"></div><div style="min-width:0;"><div class="member-name">Full Name</div><div class="member-role">Account Director</div><div class="member-remit">Account lead</div></div></div>
+          <div class="member-card"><div class="tha-placeholder tha-placeholder--1x1 member-photo" data-slot="deck-l15-8"></div><div style="min-width:0;"><div class="member-name">Full Name</div><div class="member-role">Senior Account Executive</div><div class="member-remit">Daily contact</div></div></div>
+          <div class="member-card"><div class="tha-placeholder tha-placeholder--1x1 member-photo" data-slot="deck-l15-9"></div><div style="min-width:0;"><div class="member-name">Full Name</div><div class="member-role">Account Executive</div><div class="member-remit">Media, content</div></div></div>
         </div>
       </div>
 
@@ -668,9 +671,9 @@
       <div class="team-col">
         <div class="team-pill is-navy">Market B Team</div>
         <div class="team-cards">
-          <div class="member-card"><div class="tha-placeholder tha-placeholder--1x1 member-photo" data-slot="deck-l15-10"></div><div style="min-width:0;"><div class="member-name">Full Name</div><div class="member-role">Senior Account Manager</div><div class="member-remit">Strategic counsel, account management.</div></div></div>
-          <div class="member-card"><div class="tha-placeholder tha-placeholder--1x1 member-photo" data-slot="deck-l15-11"></div><div style="min-width:0;"><div class="member-name">Full Name</div><div class="member-role">Account Manager</div><div class="member-remit">Media relations, content, daily contact.</div></div></div>
-          <div class="member-card"><div class="tha-placeholder tha-placeholder--1x1 member-photo" data-slot="deck-l15-12"></div><div style="min-width:0;"><div class="member-name">Full Name</div><div class="member-role">Associate Account Executive</div><div class="member-remit">Media relations, content development.</div></div></div>
+          <div class="member-card"><div class="tha-placeholder tha-placeholder--1x1 member-photo" data-slot="deck-l15-10"></div><div style="min-width:0;"><div class="member-name">Full Name</div><div class="member-role">Senior Account Manager</div><div class="member-remit">Account lead</div></div></div>
+          <div class="member-card"><div class="tha-placeholder tha-placeholder--1x1 member-photo" data-slot="deck-l15-11"></div><div style="min-width:0;"><div class="member-name">Full Name</div><div class="member-role">Account Manager</div><div class="member-remit">Daily contact</div></div></div>
+          <div class="member-card"><div class="tha-placeholder tha-placeholder--1x1 member-photo" data-slot="deck-l15-12"></div><div style="min-width:0;"><div class="member-name">Full Name</div><div class="member-role">Account Executive</div><div class="member-remit">Media, content</div></div></div>
         </div>
       </div>
 
@@ -682,28 +685,27 @@
   <section class="slide" data-label="L16 Bio" data-screen-label="L16 Single bio" style="background:var(--tha-lime); padding:56px 64px; flex-direction:column; gap:0;">
     <div class="lay-note"><b>L16 · Single bio</b><span><i>Use:</i> one senior person</span><span><i>Point:</i> lead with the credible fact.</span></div>
     <div style="display:flex; align-items:center; gap:36px;">
-      <h2 style="font:800 60px/1 var(--font-sans); letter-spacing:-.03em; color:var(--tha-navy); margin:0;">Your team</h2>
-      <span style="background:rgba(255,255,255,.4); color:var(--tha-navy); font:700 28px/1 var(--font-sans); padding:18px 40px; border-radius:999px;">Senior counsel</span>
+      <h2 style="font:800 72px/1 var(--font-sans); letter-spacing:-.03em; color:var(--tha-navy); margin:0;">Your team</h2>
+      <span style="background:rgba(255,255,255,.4); color:var(--tha-navy); font:700 34px/1 var(--font-sans); padding:18px 40px; border-radius:999px;">Senior counsel</span>
     </div>
     <div class="stretch" style="margin-top:30px; display:grid; grid-template-columns:0.6fr 1fr; gap:32px; min-height:0;">
       <!-- portrait card -->
       <div style="background:var(--tha-white); border-radius:30px; padding:48px 40px; display:flex; flex-direction:column; align-items:center;">
         <div class="tha-placeholder tha-placeholder--1x1" data-slot="deck-l16-portrait" style="width:300px; max-width:100%; border-radius:999px; padding:0;">
-          <div class="tha-placeholder__label">Headshot &middot; 1:1 &middot; generate 1280&times;1280px</div>
-          <div class="tha-placeholder__hint">Friendly, credible headshot, shoulders up, soft background. B&amp;W is fine for gravitas.</div>
-          <div class="tha-placeholder__prompt">Professional headshot of a senior communications executive, shoulders up, warm confident smile, soft neutral studio background, natural light. Square 1:1, 1280&times;1280px.</div>
+          <div class="tha-placeholder__label">Real headshot &middot; 1:1 &middot; 1280&times;1280px</div>
+          <div class="tha-placeholder__hint">The person’s own photo, supplied by them. Never a generated one. B&amp;W is fine.</div>
         </div>
         <div style="margin-top:auto; padding-top:36px; text-align:center;">
-          <div style="font:700 40px/1.05 var(--font-sans); letter-spacing:-.02em; color:var(--tha-navy);">Maureen Tseng</div>
-          <div style="font:500 24px/1.32 var(--font-sans); color:var(--tha-navy-500); margin-top:10px;">Managing Director,<br>Southeast Asia</div>
+          <div style="font:700 40px/1.05 var(--font-sans); letter-spacing:-.02em; color:var(--tha-navy);">Full Name</div>
+          <div style="font:500 30px/1.32 var(--font-sans); color:var(--tha-navy-500); margin-top:10px;">Role title,<br>office or region</div>
         </div>
       </div>
       <!-- bio card -->
       <div style="background:var(--tha-white); border-radius:30px; padding:48px 54px; display:flex; flex-direction:column; justify-content:center;">
-        <p style="font:400 24px/1.55 var(--font-sans); color:var(--tha-navy-700); margin:0; text-align:justify;">Close to 30 years driving results-led communications for Fortune 500 organisations — as both an in-house practitioner and a multinational agency consultant — counselling brands across technology, consumer and enterprise.</p>
-        <p style="font:400 24px/1.55 var(--font-sans); color:var(--tha-navy-700); margin:20px 0 0; text-align:justify;">At The Hoffman Agency she heads the Singapore operation, which also acts as a regional hub for Southeast Asia and the wider Asia-Pacific. Part of her remit is to develop campaigns that make a difference to the brands Hoffman represents, across the region.</p>
-        <p style="font:400 24px/1.55 var(--font-sans); color:var(--tha-navy-700); margin:20px 0 0; text-align:justify;">Her counsel spans the full spectrum of communications — corporate branding and positioning, crisis and issues, M&amp;A, and B2B, consumer and digital-focused outreach — through continual disruption online and offline.</p>
-        <p style="font:400 24px/1.55 var(--font-sans); color:var(--tha-navy-700); margin:20px 0 0; text-align:justify;">As one of the agency's lead trainers, she works closely with CEOs and senior executives to position themselves and tell their companies' stories, and speaks and runs workshops regularly at tertiary institutions.</p>
+        <p style="font:400 30px/1.5 var(--font-sans); color:var(--tha-navy-700); margin:0;">Sample text. Open with the most credible fact about this person: a result, a type of client or a role that earns the room’s trust.</p>
+        <p style="font:400 30px/1.5 var(--font-sans); color:var(--tha-navy-700); margin:20px 0 0;">Say what they do at The Hoffman Agency: the office or team they lead, and what they will be responsible for on this account.</p>
+        <p style="font:400 30px/1.5 var(--font-sans); color:var(--tha-navy-700); margin:20px 0 0;">Add the experience that fits this brief, in two or three fields. Leave out the rest of the CV.</p>
+        <p style="font:400 30px/1.5 var(--font-sans); color:var(--tha-navy-700); margin:20px 0 0;">Close with something they teach, speak about or are known for. Ask the person to approve the text.</p>
       </div>
     </div>
     <div class="chrome-page" style="color:var(--tha-navy);">17</div>
@@ -714,14 +716,14 @@
     <div class="lay-note"><b>L17 · Idea detail</b><span><i>Use:</i> unpack one idea</span><span><i>Point:</i> name + one mechanic. Lists ≤3.</span></div>
     <div style="flex:1; display:flex; flex-direction:column; justify-content:center;">
       <span class="eyebrow" style="color:var(--tha-purple);"><span class="dot" style="background:var(--tha-purple);"></span>Builders &middot; Hero idea</span>
-      <h2 style="font:700 60px/1.04 var(--font-sans); letter-spacing:-.02em; color:var(--tha-navy); margin:20px 0 0; max-width:877px;">The Build <em class="em" style="color:var(--tha-purple);">Story.</em></h2>
+      <h2 style="font:700 72px/1.04 var(--font-sans); letter-spacing:-.02em; color:var(--tha-navy); margin:20px 0 0; max-width:877px;">The Build <em class="em" style="color:var(--tha-purple);">Story.</em></h2>
       <p style="font:400 30px/1.55 var(--font-sans); color:var(--tha-navy-500); margin:24px 0 0; max-width:42ch;">Take the unsexy work behind the product and turn it into a story the market actually wants to read.</p>
       <div style="margin-top:28px;">
         <div style="font:700 20px/1 var(--font-mono); letter-spacing:.1em; color:var(--tha-navy); text-transform:uppercase;">Content &amp; engagements</div>
         <div style="display:flex; flex-direction:column; gap:10px; margin-top:16px;">
-          <div style="display:flex; gap:12px; align-items:baseline; font:500 24px/1.3 var(--font-sans); color:var(--tha-navy);"><span style="color:var(--tha-purple);">&rarr;</span>Hero feature story + data hook</div>
-          <div style="display:flex; gap:12px; align-items:baseline; font:500 24px/1.3 var(--font-sans); color:var(--tha-navy);"><span style="color:var(--tha-purple);">&rarr;</span>Original research report</div>
-          <div style="display:flex; gap:12px; align-items:baseline; font:500 24px/1.3 var(--font-sans); color:var(--tha-navy);"><span style="color:var(--tha-purple);">&rarr;</span>Analyst &amp; media toolkit</div>
+          <div style="display:flex; gap:12px; align-items:baseline; font:500 30px/1.3 var(--font-sans); color:var(--tha-navy);"><span style="color:var(--tha-purple);">&rarr;</span>Hero feature story + data hook</div>
+          <div style="display:flex; gap:12px; align-items:baseline; font:500 30px/1.3 var(--font-sans); color:var(--tha-navy);"><span style="color:var(--tha-purple);">&rarr;</span>Original research report</div>
+          <div style="display:flex; gap:12px; align-items:baseline; font:500 30px/1.3 var(--font-sans); color:var(--tha-navy);"><span style="color:var(--tha-purple);">&rarr;</span>Analyst &amp; media toolkit</div>
         </div>
       </div>
     </div>
@@ -735,21 +737,21 @@
   <section class="slide" data-label="L18 Two-story" data-screen-label="L18 Two-story" style="background:var(--tha-purple); padding:64px 88px;">
     <div class="lay-note"><b>L18 · Two-story</b><span><i>Use:</i> two angles, one theme</span><span><i>Point:</i> equal weight. Don't let one balloon.</span></div>
     <span class="eyebrow on-dark" style="color:var(--tha-aqua);"><span class="dot"></span>Ongoing stories</span>
-    <h2 style="font:700 56px/1.04 var(--font-sans); letter-spacing:-.025em; color:var(--tha-paper); margin:16px 0 0;">Two stories already in <em class="em" style="color:var(--tha-aqua);">motion.</em></h2>
+    <h2 style="font:700 72px/1.04 var(--font-sans); letter-spacing:-.025em; color:var(--tha-paper); margin:16px 0 0;">Two stories already in <em class="em" style="color:var(--tha-aqua);">motion.</em></h2>
     <div class="stretch" style="margin-top:34px; display:grid; grid-template-columns:1fr 1fr; gap:36px; min-height:0;">
       <div style="background:rgba(255,255,255,.08); border-radius:20px; padding:40px 44px; display:flex; flex-direction:column;">
         <div style="display:flex; align-items:center; gap:14px;"><div style="font:700 22px/1 var(--font-mono); letter-spacing:.1em; color:var(--tha-aqua); text-transform:uppercase;">Story 01</div><fluent-emoji name="cross-mark" size="44" style="margin-left:auto;"></fluent-emoji></div>
         <h3 style="font:700 44px/1.08 var(--font-sans); letter-spacing:-.01em; color:var(--tha-paper); margin:18px 0 0; max-width:766px;">When the old way<br>breaks down</h3>
-        <p style="font:400 24px/1.5 var(--font-sans); color:#EBDDFB; margin:22px 0 0;">As the old approach stops keeping up, teams quietly lose time, budget and momentum to workarounds no one signed off on.</p>
-        <p style="font:400 24px/1.5 var(--font-sans); color:#EBDDFB; margin:16px 0 0;">The angle: a timely, data-led take on what the smartest teams do differently when the old way breaks.</p>
-        <div style="margin-top:auto; padding-top:26px; border-top:1px solid rgba(255,255,255,.2);"><div style="font:700 20px/1 var(--font-mono); letter-spacing:.06em; color:var(--tha-aqua); text-transform:uppercase;">Targets</div><div style="font:500 24px/1.4 var(--font-sans); color:var(--tha-paper); margin-top:10px;">(Market A) National daily &middot; (Market B) National daily</div></div>
+        <p style="font:400 30px/1.45 var(--font-sans); color:#EBDDFB; margin:22px 0 0;">As the old approach stops keeping up, teams quietly lose time, budget and momentum to workarounds no one signed off on.</p>
+        <p style="font:400 30px/1.45 var(--font-sans); color:#EBDDFB; margin:16px 0 0;">The angle: a timely, data-led take on what the smartest teams do differently when the old way breaks.</p>
+        <div style="margin-top:auto; padding-top:26px; border-top:1px solid rgba(255,255,255,.2);"><div style="font:700 20px/1 var(--font-mono); letter-spacing:.06em; color:var(--tha-aqua); text-transform:uppercase;">Targets</div><div style="font:500 30px/1.35 var(--font-sans); color:var(--tha-paper); margin-top:10px;">(Market A) National daily<br>(Market B) National daily</div></div>
       </div>
       <div style="background:rgba(255,255,255,.08); border-radius:20px; padding:40px 44px; display:flex; flex-direction:column;">
         <div style="display:flex; align-items:center; gap:14px;"><div style="font:700 22px/1 var(--font-mono); letter-spacing:.1em; color:var(--tha-aqua); text-transform:uppercase;">Story 02</div><fluent-emoji name="money-with-wings" size="44" style="margin-left:auto;"></fluent-emoji></div>
         <h3 style="font:700 44px/1.08 var(--font-sans); letter-spacing:-.01em; color:var(--tha-paper); margin:18px 0 0; max-width:766px;">What good looks like now</h3>
-        <p style="font:400 24px/1.5 var(--font-sans); color:#EBDDFB; margin:22px 0 0;">Buyers now time decisions around the trend — watching the market and deciding when to commit. Timing has become part of the strategy.</p>
-        <p style="font:400 24px/1.5 var(--font-sans); color:#EBDDFB; margin:16px 0 0;">The angle: how a savvier generation of buyers gets more from every budget by choosing when and how to invest.</p>
-        <div style="margin-top:auto; padding-top:26px; border-top:1px solid rgba(255,255,255,.2);"><div style="font:700 20px/1 var(--font-mono); letter-spacing:.06em; color:var(--tha-aqua); text-transform:uppercase;">Targets</div><div style="font:500 24px/1.4 var(--font-sans); color:var(--tha-paper); margin-top:10px;">(Market B) Business daily &middot; (Market A) Business weekly</div></div>
+        <p style="font:400 30px/1.45 var(--font-sans); color:#EBDDFB; margin:22px 0 0;">Buyers now time decisions around the trend — watching the market and deciding when to commit. Timing has become part of the strategy.</p>
+        <p style="font:400 30px/1.45 var(--font-sans); color:#EBDDFB; margin:16px 0 0;">The angle: how a savvier generation of buyers gets more from every budget by choosing when and how to invest.</p>
+        <div style="margin-top:auto; padding-top:26px; border-top:1px solid rgba(255,255,255,.2);"><div style="font:700 20px/1 var(--font-mono); letter-spacing:.06em; color:var(--tha-aqua); text-transform:uppercase;">Targets</div><div style="font:500 30px/1.35 var(--font-sans); color:var(--tha-paper); margin-top:10px;">(Market B) Business daily<br>(Market A) Business weekly</div></div>
       </div>
     </div>
     <div class="chrome-page" style="color:var(--tha-aqua);">19</div>
@@ -759,9 +761,9 @@
   <section class="slide" data-label="L39 Story engagement" data-screen-label="L39 Ongoing story engagement" style="background:var(--tha-lime); padding:60px 64px; flex-direction:row; gap:48px;">
     <div class="lay-note"><b>L39 · Story engagement</b><span><i>Use:</i> two story angles + media</span><span><i>Point:</i> equal weight; each names target media.</span></div>
     <!-- left rail -->
-    <div style="flex:0 0 28%; display:flex; flex-direction:column; min-height:0;">
+    <div style="flex:0 0 31%; display:flex; flex-direction:column; min-height:0;">
       <span style="font:700 30px/1 var(--font-sans); letter-spacing:.06em; color:var(--tha-navy);">OPERATORS</span>
-      <h2 style="font:800 62px/1.0 var(--font-sans); letter-spacing:-.025em; color:var(--tha-navy); margin:24px 0 0; max-width:502px;">Ongoing story<br>engagement</h2>
+      <h2 style="font:800 72px/1.0 var(--font-sans); letter-spacing:-.025em; color:var(--tha-navy); margin:24px 0 0; max-width:555px;">Ongoing story<br>engagement</h2>
       <div class="tha-placeholder tha-placeholder--4x3" data-slot="deck-l39-art" style="margin-top:auto; width:100%; background:rgba(24,45,67,.06); border-color:var(--tha-navy-400);">
         <div class="tha-placeholder__label">Story illustration &middot; 4:3 &middot; generate 1440&times;1080px</div>
         <div class="tha-placeholder__hint">A candid moment that anchors this audience's story — a real person at work. Warm, natural, business-casual.</div>
@@ -772,17 +774,17 @@
     <div style="flex:1; display:grid; grid-template-columns:1fr 1fr; gap:32px; min-height:0;">
       <div style="background:var(--tha-white); border-radius:28px; padding:38px 38px; display:flex; flex-direction:column;">
         <span style="align-self:flex-start; background:var(--tha-navy); color:var(--tha-paper); font:700 22px/1 var(--font-sans); padding:13px 26px; border-radius:999px;">Story</span>
-        <div style="font:700 30px/1.18 var(--font-sans); color:var(--tha-navy); margin:26px 0 0;">For more teams, the mandate goes beyond the day job</div>
-        <p style="font:400 24px/1.45 var(--font-sans); color:var(--tha-navy-600); margin:22px 0 0;">As pressure and new tools reshape how work gets done, more teams take on mandates that used to sit outside their remit.</p>
-        <p style="font:400 24px/1.45 var(--font-sans); color:var(--tha-navy-600); margin:14px 0 0;">A chance to position the brand as the smarter enabler for a more ambitious, adaptive generation of teams.</p>
-        <div style="margin-top:auto; padding-top:24px;"><div style="font:700 26px/1.1 var(--font-sans); color:var(--tha-navy);">Targets:</div><div style="font:700 26px/1.1 var(--font-sans); color:var(--tha-navy); margin-top:6px;">(Market B) Business daily</div></div>
+        <div style="font:700 34px/1.18 var(--font-sans); color:var(--tha-navy); margin:26px 0 0;">The mandate now goes beyond the day job</div>
+        <p style="font:400 30px/1.4 var(--font-sans); color:var(--tha-navy-600); margin:22px 0 0;">As pressure and new tools reshape how work gets done, more teams take on mandates that used to sit outside their remit.</p>
+        <p style="font:400 30px/1.4 var(--font-sans); color:var(--tha-navy-600); margin:14px 0 0;">A chance to position the brand as the smarter enabler for a more ambitious, adaptive generation of teams.</p>
+        <div style="margin-top:auto; padding-top:24px;"><div style="font:700 30px/1.1 var(--font-sans); color:var(--tha-navy);">Targets:</div><div style="font:700 30px/1.1 var(--font-sans); color:var(--tha-navy); margin-top:6px;">(Market B) Business daily</div></div>
       </div>
       <div style="background:var(--tha-navy); border-radius:28px; padding:38px 38px; display:flex; flex-direction:column;">
         <span style="align-self:flex-start; background:var(--tha-lime); color:var(--tha-navy); font:700 22px/1 var(--font-sans); padding:13px 26px; border-radius:999px;">Story</span>
-        <div style="font:700 30px/1.18 var(--font-sans); color:var(--tha-paper); margin:26px 0 0;">Expect the unexpected: navigating an uncertain market</div>
-        <p style="font:400 24px/1.45 var(--font-sans); color:var(--tha-navy-200); margin:22px 0 0;">As the landscape turns cautious, teams and leaders look beyond the obvious for growth, stability and opportunity.</p>
-        <p style="font:400 24px/1.45 var(--font-sans); color:var(--tha-navy-200); margin:14px 0 0;">A strong opening for data-led insight on where smart teams are placing their bets next.</p>
-        <div style="margin-top:auto; padding-top:24px;"><div style="font:700 26px/1.1 var(--font-sans); color:var(--tha-lime);">Targets:</div><div style="font:700 26px/1.1 var(--font-sans); color:var(--tha-lime); margin-top:6px;">(Market A) Business weekly</div></div>
+        <div style="font:700 34px/1.18 var(--font-sans); color:var(--tha-paper); margin:26px 0 0;">Finding growth in an uncertain market</div>
+        <p style="font:400 30px/1.4 var(--font-sans); color:var(--tha-navy-200); margin:22px 0 0;">As the landscape turns cautious, teams and leaders look beyond the obvious for growth, stability and opportunity.</p>
+        <p style="font:400 30px/1.4 var(--font-sans); color:var(--tha-navy-200); margin:14px 0 0;">A strong opening for data-led insight on where smart teams are placing their bets next.</p>
+        <div style="margin-top:auto; padding-top:24px;"><div style="font:700 30px/1.1 var(--font-sans); color:var(--tha-lime);">Targets:</div><div style="font:700 30px/1.1 var(--font-sans); color:var(--tha-lime); margin-top:6px;">(Market A) Business weekly</div></div>
       </div>
     </div>
     <div class="chrome-page" style="color:var(--tha-navy);">20</div>
@@ -794,10 +796,10 @@
     <div style="flex:1 1 52%; padding:72px 56px 72px 80px; display:flex; flex-direction:column; justify-content:center;">
       <span style="font:700 26px/1 var(--font-sans); letter-spacing:.06em; color:var(--tha-purple);">OPERATORS</span>
       <h2 style="font:800 70px/1.02 var(--font-sans); letter-spacing:-.03em; color:var(--tha-navy); margin:22px 0 0; max-width:882px;">For a new generation<br>of teams, the old<br>playbook is a <em class="em" style="color:var(--tha-purple);">bug</em>,<br>not a feature.</h2>
-      <p style="font:400 24px/1.5 var(--font-sans); color:var(--tha-navy-600); margin:28px 0 0; max-width:42ch;">A new generation of teams is rising — faster, leaner, more ambitious — but the category still treats them like occasional users, not the engine of where it’s heading.</p>
-      <div style="margin-top:34px; background:var(--tha-navy); border-radius:18px; padding:24px 30px; max-width:46ch;">
+      <p style="font:400 30px/1.45 var(--font-sans); color:var(--tha-navy-600); margin:28px 0 0; max-width:42ch;">A new generation of teams is rising — faster, leaner, more ambitious — but the category still treats them like occasional users, not the engine of where it’s heading.</p>
+      <div style="margin-top:34px; background:var(--tha-navy); border-radius:18px; padding:24px 30px; max-width:780px;">
         <span style="font:700 20px/1 var(--font-mono); letter-spacing:.1em; color:var(--tha-lime); text-transform:uppercase;">Our role</span>
-        <p style="font:600 24px/1.34 var(--font-sans); color:var(--tha-paper); margin:10px 0 0;">Be the platform that moves as fast as their ambition — so the hard part isn't the tool, it's just how they operate.</p>
+        <p style="font:600 30px/1.3 var(--font-sans); color:var(--tha-paper); margin:10px 0 0;">Be the platform that moves as fast as their ambition — so the hard part isn't the tool, it's just how they operate.</p>
       </div>
     </div>
     <div style="flex:1 1 48%; padding:52px 64px 52px 24px; display:flex;">
@@ -815,15 +817,15 @@
   <section class="slide" data-label="L21 Journey" data-screen-label="L21 Process / journey" style="background:var(--tha-lime); padding:80px 96px;">
     <div class="lay-note"><b>L21 · Process / journey</b><span><i>Use:</i> a methodology / journey</span><span><i>Point:</i> name each stage. The diagram is the point.</span></div>
     <span style="font:700 20px/1 var(--font-mono); letter-spacing:.1em; color:var(--tha-navy); text-transform:uppercase;">Our planning approach</span>
-    <h2 style="font:700 52px/1.06 var(--font-sans); letter-spacing:-.02em; color:var(--tha-navy); margin:16px 0 0; max-width:1728px;">Mapped to the<br><em class="em" style="color:var(--tha-purple);">customer</em> journey.</h2>
+    <h2 style="font:700 72px/1.06 var(--font-sans); letter-spacing:-.02em; color:var(--tha-navy); margin:16px 0 0; max-width:1728px;">Mapped to the<br><em class="em" style="color:var(--tha-purple);">customer</em> journey.</h2>
     <div class="stretch" style="display:flex; align-items:center;">
       <div style="display:grid; grid-template-columns:repeat(6,1fr); gap:0; width:100%; border:1.5px solid var(--tha-navy);">
-        <div style="padding:28px 20px; border-right:1.5px solid var(--tha-navy);"><div style="font:700 22px/1.1 var(--font-sans); color:var(--tha-navy);">Awareness</div><div style="font:400 italic 24px/1.3 var(--font-serif); color:var(--tha-purple); margin-top:10px;">&ldquo;I know&rdquo;</div></div>
-        <div style="padding:28px 20px; border-right:1.5px solid var(--tha-navy);"><div style="font:700 22px/1.1 var(--font-sans); color:var(--tha-navy);">Interest</div><div style="font:400 italic 24px/1.3 var(--font-serif); color:var(--tha-purple); margin-top:10px;">&ldquo;I research&rdquo;</div></div>
-        <div style="padding:28px 20px; border-right:1.5px solid var(--tha-navy);"><div style="font:700 22px/1.1 var(--font-sans); color:var(--tha-navy);">Compare</div><div style="font:400 italic 24px/1.3 var(--font-serif); color:var(--tha-purple); margin-top:10px;">&ldquo;I compare&rdquo;</div></div>
-        <div style="padding:28px 20px; border-right:1.5px solid var(--tha-navy);"><div style="font:700 22px/1.1 var(--font-sans); color:var(--tha-navy);">Convert</div><div style="font:400 italic 24px/1.3 var(--font-serif); color:var(--tha-purple); margin-top:10px;">&ldquo;I buy&rdquo;</div></div>
-        <div style="padding:28px 20px; border-right:1.5px solid var(--tha-navy);"><div style="font:700 22px/1.1 var(--font-sans); color:var(--tha-navy);">Experience</div><div style="font:400 italic 24px/1.3 var(--font-serif); color:var(--tha-purple); margin-top:10px;">&ldquo;I use&rdquo;</div></div>
-        <div style="padding:28px 20px;"><div style="font:700 22px/1.1 var(--font-sans); color:var(--tha-navy);">Advocacy</div><div style="font:400 italic 24px/1.3 var(--font-serif); color:var(--tha-purple); margin-top:10px;">&ldquo;I recommend&rdquo;</div></div>
+        <div style="padding:28px 20px; border-right:1.5px solid var(--tha-navy);"><div style="font:700 34px/1.1 var(--font-sans); color:var(--tha-navy);">Awareness</div><div style="font:400 italic 30px/1.3 var(--font-serif); color:var(--tha-purple); margin-top:10px;">&ldquo;I know&rdquo;</div></div>
+        <div style="padding:28px 20px; border-right:1.5px solid var(--tha-navy);"><div style="font:700 34px/1.1 var(--font-sans); color:var(--tha-navy);">Interest</div><div style="font:400 italic 30px/1.3 var(--font-serif); color:var(--tha-purple); margin-top:10px;">&ldquo;I research&rdquo;</div></div>
+        <div style="padding:28px 20px; border-right:1.5px solid var(--tha-navy);"><div style="font:700 34px/1.1 var(--font-sans); color:var(--tha-navy);">Compare</div><div style="font:400 italic 30px/1.3 var(--font-serif); color:var(--tha-purple); margin-top:10px;">&ldquo;I compare&rdquo;</div></div>
+        <div style="padding:28px 20px; border-right:1.5px solid var(--tha-navy);"><div style="font:700 34px/1.1 var(--font-sans); color:var(--tha-navy);">Convert</div><div style="font:400 italic 30px/1.3 var(--font-serif); color:var(--tha-purple); margin-top:10px;">&ldquo;I buy&rdquo;</div></div>
+        <div style="padding:28px 20px; border-right:1.5px solid var(--tha-navy);"><div style="font:700 34px/1.1 var(--font-sans); color:var(--tha-navy);">Experience</div><div style="font:400 italic 30px/1.3 var(--font-serif); color:var(--tha-purple); margin-top:10px;">&ldquo;I use&rdquo;</div></div>
+        <div style="padding:28px 20px;"><div style="font:700 34px/1.1 var(--font-sans); color:var(--tha-navy);">Advocacy</div><div style="font:400 italic 30px/1.3 var(--font-serif); color:var(--tha-purple); margin-top:10px;">&ldquo;I recommend&rdquo;</div></div>
       </div>
     </div>
     <div class="chrome-page" style="color:var(--tha-navy);">22</div>
@@ -832,7 +834,7 @@
   <!-- @layout code="L20" name="Timeline / measurement" use="A sequence, phases, or a set of measures read left-to-right." point="The progression or the set of dimensions. Notes are captions, not paragraphs." surfaces="Paper with a lime/teal accent line." -->
   <section class="slide" data-label="L20 Timeline" data-screen-label="L20 Timeline" style="background:var(--tha-paper); padding:64px 88px;">
     <div class="lay-note"><b>L20 · Measurement arc</b><span><i>Use:</i> a sequence / measures</span><span><i>Point:</i> the rising arc; 4–6 nodes, icon + caption.</span></div>
-    <h2 style="font:800 60px/1 var(--font-sans); letter-spacing:-.03em; color:var(--tha-navy); margin:0;">Measurement of <em class="em" style="color:var(--tha-purple);">success.</em></h2>
+    <h2 style="font:800 72px/1 var(--font-sans); letter-spacing:-.03em; color:var(--tha-navy); margin:0;">Measurement of <em class="em" style="color:var(--tha-purple);">success.</em></h2>
     <div class="stretch" style="display:flex; flex-direction:column;">
       <!-- rising arc (Hoffman gradient line, not a painterly texture) -->
       <div style="flex:1; position:relative; min-height:0;">
@@ -854,28 +856,28 @@
       <div style="flex:none; display:grid; grid-template-columns:repeat(5,1fr); gap:36px; align-items:start;">
         <div style="display:flex; flex-direction:column; gap:16px;">
           <div style="width:74px; height:74px; border-radius:999px; background:var(--tha-navy); display:flex; align-items:center; justify-content:center; color:var(--tha-paper);"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v4M8 7v10M12 4v16M16 8v8M20 11v2"/></svg></div>
-          <div style="font:700 27px/1.15 var(--font-sans); color:var(--tha-navy);">Share of voice</div>
-          <p style="font:400 24px/1.42 var(--font-sans); color:var(--tha-navy-600); margin:0;">Quality content against competitors, overall and in key conversations.</p>
+          <div style="font:700 34px/1.15 var(--font-sans); color:var(--tha-navy);">Share of voice</div>
+          <p style="font:400 30px/1.35 var(--font-sans); color:var(--tha-navy-600); margin:0;">Quality content against competitors, overall and in key conversations.</p>
         </div>
         <div style="display:flex; flex-direction:column; gap:16px;">
           <div style="width:74px; height:74px; border-radius:999px; background:var(--tha-navy); display:flex; align-items:center; justify-content:center; color:var(--tha-paper);"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.4-9.2-9C1.3 8 3 4.5 6.5 4.5c2 0 3.2 1.2 4 2.3.8-1.1 2-2.3 4-2.3 3.5 0 5.2 3.5 3.7 6.5C19 15.6 12 20 12 20Z"/></svg></div>
-          <div style="font:700 27px/1.15 var(--font-sans); color:var(--tha-navy);">Sentiment</div>
-          <p style="font:400 24px/1.42 var(--font-sans); color:var(--tha-navy-600); margin:0;">Analysis of conversation as positive, negative or neutral.</p>
+          <div style="font:700 34px/1.15 var(--font-sans); color:var(--tha-navy);">Sentiment</div>
+          <p style="font:400 30px/1.35 var(--font-sans); color:var(--tha-navy-600); margin:0;">Analysis of conversation as positive, negative or neutral.</p>
         </div>
         <div style="display:flex; flex-direction:column; gap:16px;">
           <div style="width:74px; height:74px; border-radius:999px; background:var(--tha-navy); display:flex; align-items:center; justify-content:center; color:var(--tha-paper);"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8 8 0 0 1-11.4 7.2L3 21l2.3-6.6A8 8 0 1 1 21 11.5Z"/></svg></div>
-          <div style="font:700 27px/1.15 var(--font-sans); color:var(--tha-navy);">Key messages</div>
-          <p style="font:400 24px/1.42 var(--font-sans); color:var(--tha-navy-600); margin:0;">Filter-through on agreed messages in individual pieces of coverage.</p>
+          <div style="font:700 34px/1.15 var(--font-sans); color:var(--tha-navy);">Key messages</div>
+          <p style="font:400 30px/1.35 var(--font-sans); color:var(--tha-navy-600); margin:0;">Filter-through on agreed messages in individual pieces of coverage.</p>
         </div>
         <div style="display:flex; flex-direction:column; gap:16px;">
           <div style="width:74px; height:74px; border-radius:999px; background:var(--tha-navy); display:flex; align-items:center; justify-content:center; color:var(--tha-paper);"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.4 5 5.6.6-4 3.9 1 5.5L12 16l-5 2.5 1-5.5-4-3.9 5.6-.6Z"/></svg></div>
-          <div style="font:700 27px/1.15 var(--font-sans); color:var(--tha-navy);">Quality scoring</div>
-          <p style="font:400 24px/1.42 var(--font-sans); color:var(--tha-navy-600); margin:0;">Key content shared, links, mentions and placement tier.</p>
+          <div style="font:700 34px/1.15 var(--font-sans); color:var(--tha-navy);">Quality scoring</div>
+          <p style="font:400 30px/1.35 var(--font-sans); color:var(--tha-navy-600); margin:0;">Key content shared, links, mentions and placement tier.</p>
         </div>
         <div style="display:flex; flex-direction:column; gap:16px;">
           <div style="width:74px; height:74px; border-radius:999px; background:var(--tha-navy); display:flex; align-items:center; justify-content:center; color:var(--tha-paper);"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 11v9H4a1 1 0 0 1-1-1v-7a1 1 0 0 1 1-1h3Zm0 0 4-7a2 2 0 0 1 2 2v3h5a2 2 0 0 1 2 2.3l-1 6a2 2 0 0 1-2 1.7H7"/></svg></div>
-          <div style="font:700 27px/1.15 var(--font-sans); color:var(--tha-navy);">Criteria scoring</div>
-          <p style="font:400 24px/1.42 var(--font-sans); color:var(--tha-navy-600); margin:0;">Other KPIs and shares across other social platforms.</p>
+          <div style="font:700 34px/1.15 var(--font-sans); color:var(--tha-navy);">Criteria scoring</div>
+          <p style="font:400 30px/1.35 var(--font-sans); color:var(--tha-navy-600); margin:0;">Other KPIs and shares across other social platforms.</p>
         </div>
       </div>
     </div>
@@ -886,23 +888,23 @@
   <section class="slide" data-label="L34 Orbit" data-screen-label="L34 Orbit / ring overview" style="background:var(--tha-paper); padding:72px 96px;">
     <div class="lay-note"><b>L34 · Orbit / ring</b><span><i>Use:</i> one core, six parts</span><span><i>Point:</i> the whole at a glance. Icon above label.</span></div>
     <span class="eyebrow"><span class="dot"></span>The whole offer</span>
-    <h2 style="font:700 48px/1.06 var(--font-sans); letter-spacing:-.02em; color:var(--tha-navy); margin:14px 0 0; max-width:1728px;">One core. <em class="em" style="color:var(--tha-purple);">Six</em> ways in.</h2>
+    <h2 style="font:700 72px/1.06 var(--font-sans); letter-spacing:-.02em; color:var(--tha-navy); margin:14px 0 0; max-width:1728px;">One core. <em class="em" style="color:var(--tha-purple);">Six</em> ways in.</h2>
     <div class="stretch" style="position:relative; display:flex; align-items:center; justify-content:center;">
       <div style="position:relative; width:840px; height:560px;">
         <!-- ring + centre -->
         <div style="position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); width:300px; height:300px;">
           <div class="amb-spin" style="position:absolute; inset:0; border-radius:999px; border:2px dashed var(--tha-navy-200);"></div>
           <div style="position:absolute; inset:0; display:flex; align-items:center; justify-content:center;">
-            <div class="amb-breathe" style="width:188px; height:188px; border-radius:999px; background:var(--tha-navy); display:flex; align-items:center; justify-content:center; text-align:center; padding:20px;"><span style="font:700 26px/1.12 var(--font-sans); color:var(--tha-paper);">Your<br/>core idea</span></div>
+            <div class="amb-breathe" style="width:220px; height:220px; border-radius:999px; background:var(--tha-navy); display:flex; align-items:center; justify-content:center; text-align:center; padding:20px;"><span style="font:700 34px/1.12 var(--font-sans); color:var(--tha-paper);">Your<br/>core idea</span></div>
           </div>
         </div>
         <!-- 6 orbiting items: icon-circle above label -->
-        <div style="position:absolute; left:420px; top:42px; transform:translate(-50%,-50%); display:flex; flex-direction:column; align-items:center; gap:12px; width:170px; text-align:center; color:var(--tha-violet);"><div class="icon-circle" style="width:64px; height:64px;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18 14 14 0 0 1 0-18Z"/></svg></div><span style="font:700 23px/1.15 var(--font-sans); color:var(--tha-navy);">Reach</span></div>
-        <div style="position:absolute; left:718px; top:188px; transform:translate(-50%,-50%); display:flex; flex-direction:column; align-items:center; gap:12px; width:170px; text-align:center; color:var(--tha-teal);"><div class="icon-circle" style="width:64px; height:64px;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8 8 0 0 1-11.4 7.2L3 21l2.3-6.6A8 8 0 1 1 21 11.5Z"/></svg></div><span style="font:700 23px/1.15 var(--font-sans); color:var(--tha-navy);">Story</span></div>
-        <div style="position:absolute; left:718px; top:372px; transform:translate(-50%,-50%); display:flex; flex-direction:column; align-items:center; gap:12px; width:170px; text-align:center; color:var(--tha-purple);"><div class="icon-circle" style="width:64px; height:64px;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 20V11M10 20V5M15 20V8M20 20V13"/><path d="M3 20h18"/></svg></div><span style="font:700 23px/1.15 var(--font-sans); color:var(--tha-navy);">Proof</span></div>
-        <div style="position:absolute; left:420px; top:518px; transform:translate(-50%,-50%); display:flex; flex-direction:column; align-items:center; gap:12px; width:170px; text-align:center; color:var(--tha-lime-600);"><div class="icon-circle" style="width:64px; height:64px;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.4"/></svg></div><span style="font:700 23px/1.15 var(--font-sans); color:var(--tha-navy);">Focus</span></div>
-        <div style="position:absolute; left:122px; top:372px; transform:translate(-50%,-50%); display:flex; flex-direction:column; align-items:center; gap:12px; width:170px; text-align:center; color:var(--tha-teal);"><div class="icon-circle" style="width:64px; height:64px;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 19v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2"/><circle cx="9.5" cy="7" r="3"/><path d="M21 19v-2a4 4 0 0 0-3-3.9"/></svg></div><span style="font:700 23px/1.15 var(--font-sans); color:var(--tha-navy);">People</span></div>
-        <div style="position:absolute; left:122px; top:188px; transform:translate(-50%,-50%); display:flex; flex-direction:column; align-items:center; gap:12px; width:170px; text-align:center; color:var(--tha-purple);"><div class="icon-circle" style="width:64px; height:64px;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3Z"/></svg></div><span style="font:700 23px/1.15 var(--font-sans); color:var(--tha-navy);">Trust</span></div>
+        <div style="position:absolute; left:420px; top:42px; transform:translate(-50%,-50%); display:flex; flex-direction:column; align-items:center; gap:12px; width:170px; text-align:center; color:var(--tha-violet);"><div class="icon-circle" style="width:64px; height:64px;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18 14 14 0 0 1 0-18Z"/></svg></div><span style="font:700 34px/1.15 var(--font-sans); color:var(--tha-navy);">Reach</span></div>
+        <div style="position:absolute; left:718px; top:188px; transform:translate(-50%,-50%); display:flex; flex-direction:column; align-items:center; gap:12px; width:170px; text-align:center; color:var(--tha-teal);"><div class="icon-circle" style="width:64px; height:64px;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8 8 0 0 1-11.4 7.2L3 21l2.3-6.6A8 8 0 1 1 21 11.5Z"/></svg></div><span style="font:700 34px/1.15 var(--font-sans); color:var(--tha-navy);">Story</span></div>
+        <div style="position:absolute; left:718px; top:372px; transform:translate(-50%,-50%); display:flex; flex-direction:column; align-items:center; gap:12px; width:170px; text-align:center; color:var(--tha-purple);"><div class="icon-circle" style="width:64px; height:64px;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 20V11M10 20V5M15 20V8M20 20V13"/><path d="M3 20h18"/></svg></div><span style="font:700 34px/1.15 var(--font-sans); color:var(--tha-navy);">Proof</span></div>
+        <div style="position:absolute; left:420px; top:518px; transform:translate(-50%,-50%); display:flex; flex-direction:column; align-items:center; gap:12px; width:170px; text-align:center; color:var(--tha-lime-600);"><div class="icon-circle" style="width:64px; height:64px;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.4"/></svg></div><span style="font:700 34px/1.15 var(--font-sans); color:var(--tha-navy);">Focus</span></div>
+        <div style="position:absolute; left:122px; top:372px; transform:translate(-50%,-50%); display:flex; flex-direction:column; align-items:center; gap:12px; width:170px; text-align:center; color:var(--tha-teal);"><div class="icon-circle" style="width:64px; height:64px;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 19v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2"/><circle cx="9.5" cy="7" r="3"/><path d="M21 19v-2a4 4 0 0 0-3-3.9"/></svg></div><span style="font:700 34px/1.15 var(--font-sans); color:var(--tha-navy);">People</span></div>
+        <div style="position:absolute; left:122px; top:188px; transform:translate(-50%,-50%); display:flex; flex-direction:column; align-items:center; gap:12px; width:170px; text-align:center; color:var(--tha-purple);"><div class="icon-circle" style="width:64px; height:64px;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3Z"/></svg></div><span style="font:700 34px/1.15 var(--font-sans); color:var(--tha-navy);">Trust</span></div>
       </div>
     </div>
     <div class="chrome-page">24</div>
@@ -912,24 +914,24 @@
   <section class="slide" data-label="L35 Flow diagram" data-screen-label="L35 Highlight box + arrows" style="background:var(--tha-paper); padding:80px 96px;">
     <div class="lay-note"><b>L35 · Highlight + arrows</b><span><i>Use:</i> before → key → after</span><span><i>Point:</i> the highlighted middle box is the idea.</span></div>
     <span class="eyebrow"><span class="dot"></span>How it works</span>
-    <h2 style="font:700 52px/1.06 var(--font-sans); letter-spacing:-.02em; color:var(--tha-navy); margin:16px 0 0; max-width:1728px;">From scattered noise<br>to a <em class="em" style="color:var(--tha-purple);">single</em> signal.</h2>
+    <h2 style="font:700 72px/1.06 var(--font-sans); letter-spacing:-.02em; color:var(--tha-navy); margin:16px 0 0; max-width:1728px;">From scattered noise<br>to a <em class="em" style="color:var(--tha-purple);">single</em> signal.</h2>
     <div class="stretch" style="display:flex; align-items:center; gap:8px;">
       <div class="flowbox">
         <div style="color:var(--tha-navy-400);"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 20V11M10 20V5M15 20V8M20 20V13"/><path d="M3 20h18"/></svg></div>
-        <div style="font:700 27px/1.15 var(--font-sans); color:var(--tha-navy);">The before</div>
-        <p style="font:400 24px/1.45 var(--font-sans); color:var(--tha-navy-500); margin:0;">Effort spread thin across too many messages.</p>
+        <div style="font:700 34px/1.15 var(--font-sans); color:var(--tha-navy);">The before</div>
+        <p style="font:400 30px/1.4 var(--font-sans); color:var(--tha-navy-500); margin:0;">Effort spread thin across too many messages.</p>
       </div>
       <div class="flowarrow"><svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
       <div class="flowbox is-hi">
         <div style="color:var(--tha-navy);"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/></svg></div>
-        <div style="font:700 27px/1.15 var(--font-sans); color:var(--tha-navy);">The shift</div>
-        <p style="font:400 24px/1.45 var(--font-sans); color:var(--tha-navy-600); margin:0;">One sharp idea everything else can hang from.</p>
+        <div style="font:700 34px/1.15 var(--font-sans); color:var(--tha-navy);">The shift</div>
+        <p style="font:400 30px/1.4 var(--font-sans); color:var(--tha-navy-600); margin:0;">One sharp idea everything else can hang from.</p>
       </div>
       <div class="flowarrow"><svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
       <div class="flowbox">
         <div style="color:var(--tha-navy-400);"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 7-7"/><path d="M17 8h4v4"/></svg></div>
-        <div style="font:700 27px/1.15 var(--font-sans); color:var(--tha-navy);">The after</div>
-        <p style="font:400 24px/1.45 var(--font-sans); color:var(--tha-navy-500); margin:0;">Attention compounds because the story is clear.</p>
+        <div style="font:700 34px/1.15 var(--font-sans); color:var(--tha-navy);">The after</div>
+        <p style="font:400 30px/1.4 var(--font-sans); color:var(--tha-navy-500); margin:0;">Attention compounds because the story is clear.</p>
       </div>
     </div>
     <div class="chrome-page">25</div>
@@ -939,23 +941,23 @@
   <section class="slide" data-label="L36 Pill rows" data-screen-label="L36 Pill rows + icon-circles" style="background:var(--tha-paper); padding:80px 96px;">
     <div class="lay-note"><b>L36 · Pill rows</b><span><i>Use:</i> 3–5 supported points</span><span><i>Point:</i> icon-circle + title + one line each.</span></div>
     <span class="eyebrow"><span class="dot"></span>How we'll work</span>
-    <h2 style="font:700 52px/1.06 var(--font-sans); letter-spacing:-.02em; color:var(--tha-navy); margin:16px 0 0; max-width:1728px;">Four moves that <em class="em" style="color:var(--tha-purple);">compound.</em></h2>
+    <h2 style="font:700 72px/1.06 var(--font-sans); letter-spacing:-.02em; color:var(--tha-navy); margin:16px 0 0; max-width:1728px;">Four moves that <em class="em" style="color:var(--tha-purple);">compound.</em></h2>
     <div class="stretch" style="margin-top:36px; display:flex; flex-direction:column; gap:20px; justify-content:center;">
       <div class="pillrow">
         <div class="icon-circle" style="width:62px; height:62px; color:var(--tha-purple);"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5 5-2Z"/></svg></div>
-        <div style="min-width:0;"><div style="font:700 28px/1.15 var(--font-sans); color:var(--tha-navy);">Find the north star</div><p style="font:400 24px/1.4 var(--font-sans); color:var(--tha-navy-500); margin:4px 0 0;">One idea the whole programme can orient around.</p></div>
+        <div style="min-width:0;"><div style="font:700 34px/1.15 var(--font-sans); color:var(--tha-navy);">Find the north star</div><p style="font:400 30px/1.35 var(--font-sans); color:var(--tha-navy-500); margin:4px 0 0;">One idea the whole programme can orient around.</p></div>
       </div>
       <div class="pillrow is-hi">
         <div class="icon-circle" style="width:62px; height:62px; color:var(--tha-navy);"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/></svg></div>
-        <div style="min-width:0;"><div style="font:700 28px/1.15 var(--font-sans); color:var(--tha-navy);">Make it unmissable</div><p style="font:400 24px/1.4 var(--font-sans); color:var(--tha-navy-600); margin:4px 0 0;">Turn the idea into work that earns attention, not just impressions.</p></div>
+        <div style="min-width:0;"><div style="font:700 34px/1.15 var(--font-sans); color:var(--tha-navy);">Make it unmissable</div><p style="font:400 30px/1.35 var(--font-sans); color:var(--tha-navy-600); margin:4px 0 0;">Turn the idea into work that earns attention, not just impressions.</p></div>
       </div>
       <div class="pillrow">
         <div class="icon-circle" style="width:62px; height:62px; color:var(--tha-teal);"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 19v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2"/><circle cx="9.5" cy="7" r="3"/><path d="M21 19v-2a4 4 0 0 0-3-3.9"/></svg></div>
-        <div style="min-width:0;"><div style="font:700 28px/1.15 var(--font-sans); color:var(--tha-navy);">Put it in the right rooms</div><p style="font:400 24px/1.4 var(--font-sans); color:var(--tha-navy-500); margin:4px 0 0;">Local experts place the story where it actually moves.</p></div>
+        <div style="min-width:0;"><div style="font:700 34px/1.15 var(--font-sans); color:var(--tha-navy);">Put it in the right rooms</div><p style="font:400 30px/1.35 var(--font-sans); color:var(--tha-navy-500); margin:4px 0 0;">Local experts place the story where it actually moves.</p></div>
       </div>
       <div class="pillrow">
         <div class="icon-circle" style="width:62px; height:62px; color:var(--tha-lime-600);"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 7-7"/><path d="M17 8h4v4"/></svg></div>
-        <div style="min-width:0;"><div style="font:700 28px/1.15 var(--font-sans); color:var(--tha-navy);">Prove what worked</div><p style="font:400 24px/1.4 var(--font-sans); color:var(--tha-navy-500); margin:4px 0 0;">Measure outcomes, not outputs — then double down.</p></div>
+        <div style="min-width:0;"><div style="font:700 34px/1.15 var(--font-sans); color:var(--tha-navy);">Prove what worked</div><p style="font:400 30px/1.35 var(--font-sans); color:var(--tha-navy-500); margin:4px 0 0;">Measure outcomes, not outputs — then double down.</p></div>
       </div>
     </div>
     <div class="chrome-page">26</div>
@@ -965,12 +967,12 @@
   <section class="slide" data-label="L37 Numbered points" data-screen-label="L37 Numbered points (vertical rules)" style="background:var(--tha-paper); padding:80px 96px;">
     <div class="lay-note"><b>L37 · Numbered points</b><span><i>Use:</i> 3–4 parallel points, light touch</span><span><i>Point:</i> big mono number paces the set.</span></div>
     <span class="eyebrow"><span class="dot"></span>Our approach</span>
-    <h2 style="font:700 52px/1.06 var(--font-sans); letter-spacing:-.02em; color:var(--tha-navy); margin:16px 0 0; max-width:1728px;">Three beats, <em class="em" style="color:var(--tha-purple);">one</em> rhythm.</h2>
+    <h2 style="font:700 72px/1.06 var(--font-sans); letter-spacing:-.02em; color:var(--tha-navy); margin:16px 0 0; max-width:1728px;">Three beats, <em class="em" style="color:var(--tha-purple);">one</em> rhythm.</h2>
     <div class="stretch" style="display:flex; align-items:center;">
       <div style="display:grid; grid-template-columns:repeat(3,1fr); width:100%;">
-        <div class="vcol"><div style="display:flex; align-items:center; justify-content:space-between;"><div style="font:500 80px/1 var(--font-mono); color:var(--tha-purple); letter-spacing:-.02em;">01</div><fluent-emoji name="eyes" size="56"></fluent-emoji></div><div style="font:700 30px/1.12 var(--font-sans); color:var(--tha-navy); margin-top:22px;">Listen first</div><p style="font:400 24px/1.5 var(--font-sans); color:var(--tha-navy-500); margin:14px 0 0;">Start from the market, not the brief.</p></div>
-        <div class="vcol"><div style="display:flex; align-items:center; justify-content:space-between;"><div style="font:500 80px/1 var(--font-mono); color:var(--tha-purple); letter-spacing:-.02em;">02</div><fluent-emoji name="light-bulb" size="56"></fluent-emoji></div><div style="font:700 30px/1.12 var(--font-sans); color:var(--tha-navy); margin-top:22px;">Sharpen the idea</div><p style="font:400 24px/1.5 var(--font-sans); color:var(--tha-navy-500); margin:14px 0 0;">Cut until one thing is unmistakable.</p></div>
-        <div class="vcol"><div style="display:flex; align-items:center; justify-content:space-between;"><div style="font:500 80px/1 var(--font-mono); color:var(--tha-purple); letter-spacing:-.02em;">03</div><fluent-emoji name="globe-asia" size="56"></fluent-emoji></div><div style="font:700 30px/1.12 var(--font-sans); color:var(--tha-navy); margin-top:22px;">Make it travel</div><p style="font:400 24px/1.5 var(--font-sans); color:var(--tha-navy-500); margin:14px 0 0;">Build it to move across every market.</p></div>
+        <div class="vcol"><div style="display:flex; align-items:center; justify-content:space-between;"><div style="font:500 80px/1 var(--font-mono); color:var(--tha-purple); letter-spacing:-.02em;">01</div><fluent-emoji name="eyes" size="56"></fluent-emoji></div><div style="font:700 34px/1.12 var(--font-sans); color:var(--tha-navy); margin-top:22px;">Listen first</div><p style="font:400 30px/1.4 var(--font-sans); color:var(--tha-navy-500); margin:14px 0 0;">Start from the market, not the brief.</p></div>
+        <div class="vcol"><div style="display:flex; align-items:center; justify-content:space-between;"><div style="font:500 80px/1 var(--font-mono); color:var(--tha-purple); letter-spacing:-.02em;">02</div><fluent-emoji name="light-bulb" size="56"></fluent-emoji></div><div style="font:700 34px/1.12 var(--font-sans); color:var(--tha-navy); margin-top:22px;">Sharpen the idea</div><p style="font:400 30px/1.4 var(--font-sans); color:var(--tha-navy-500); margin:14px 0 0;">Cut until one thing is unmistakable.</p></div>
+        <div class="vcol"><div style="display:flex; align-items:center; justify-content:space-between;"><div style="font:500 80px/1 var(--font-mono); color:var(--tha-purple); letter-spacing:-.02em;">03</div><fluent-emoji name="globe-asia" size="56"></fluent-emoji></div><div style="font:700 34px/1.12 var(--font-sans); color:var(--tha-navy); margin-top:22px;">Make it travel</div><p style="font:400 30px/1.4 var(--font-sans); color:var(--tha-navy-500); margin:14px 0 0;">Build it to move across every market.</p></div>
       </div>
     </div>
     <div class="chrome-page">27</div>
@@ -981,14 +983,14 @@
     <div class="lay-note"><b>L22 · Benefit grid</b><span><i>Use:</i> 6–8 reasons to believe</span><span><i>Point:</i> the sum. Titles ≤4 words.</span></div>
     <span class="eyebrow on-dark"><span class="dot"></span>Why Hoffman</span>
     <div class="stretch" style="margin-top:28px; display:grid; grid-template-columns:repeat(4,1fr); grid-template-rows:1fr 1fr; gap:20px;">
-      <div style="background:var(--tha-navy-800); padding:26px 28px; display:flex; flex-direction:column; gap:12px;"><div style="width:40px; height:40px; border:2px solid var(--tha-lime); display:flex; align-items:center; justify-content:center; font:700 20px/1 var(--font-mono); color:var(--tha-lime);">01</div><div style="font:700 21px/1.15 var(--font-sans); color:var(--tha-paper);">Made in the Valley</div><p style="font:400 24px/1.45 var(--font-sans); color:var(--tha-navy-200); margin:0;">Born in San Jose 37 years ago.</p></div>
-      <div style="background:var(--tha-navy-800); padding:26px 28px; display:flex; flex-direction:column; gap:12px;"><div style="width:40px; height:40px; border:2px solid var(--tha-aqua); display:flex; align-items:center; justify-content:center; font:700 20px/1 var(--font-mono); color:var(--tha-aqua);">02</div><div style="font:700 21px/1.15 var(--font-sans); color:var(--tha-paper);">Local-market experts</div><p style="font:400 24px/1.45 var(--font-sans); color:var(--tha-navy-200); margin:0;">99% of offices staffed by locals.</p></div>
-      <div style="background:var(--tha-navy-800); padding:26px 28px; display:flex; flex-direction:column; gap:12px;"><div style="width:40px; height:40px; border:2px solid var(--tha-lime); display:flex; align-items:center; justify-content:center; font:700 20px/1 var(--font-mono); color:var(--tha-lime);">03</div><div style="font:700 21px/1.15 var(--font-sans); color:var(--tha-paper);">Multi-market</div><p style="font:400 24px/1.45 var(--font-sans); color:var(--tha-navy-200); margin:0;">One global team, no silos.</p></div>
-      <div style="background:var(--tha-navy-800); padding:26px 28px; display:flex; flex-direction:column; gap:12px;"><div style="width:40px; height:40px; border:2px solid var(--tha-aqua); display:flex; align-items:center; justify-content:center; font:700 20px/1 var(--font-mono); color:var(--tha-aqua);">04</div><div style="font:700 21px/1.15 var(--font-sans); color:var(--tha-paper);">Inclusively diverse</div><p style="font:400 24px/1.45 var(--font-sans); color:var(--tha-navy-200); margin:0;">300+ storytellers, same DNA.</p></div>
-      <div style="background:var(--tha-navy-800); padding:26px 28px; display:flex; flex-direction:column; gap:12px;"><div style="width:40px; height:40px; border:2px solid var(--tha-aqua); display:flex; align-items:center; justify-content:center; font:700 20px/1 var(--font-mono); color:var(--tha-aqua);">05</div><div style="font:700 21px/1.15 var(--font-sans); color:var(--tha-paper);">High touch</div><p style="font:400 24px/1.45 var(--font-sans); color:var(--tha-navy-200); margin:0;">All hands. Even the CEO.</p></div>
-      <div style="background:var(--tha-navy-800); padding:26px 28px; display:flex; flex-direction:column; gap:12px;"><div style="width:40px; height:40px; border:2px solid var(--tha-lime); display:flex; align-items:center; justify-content:center; font:700 20px/1 var(--font-mono); color:var(--tha-lime);">06</div><div style="font:700 21px/1.15 var(--font-sans); color:var(--tha-paper);">One P&amp;L</div><p style="font:400 24px/1.45 var(--font-sans); color:var(--tha-navy-200); margin:0;">Less bureaucracy, more flexibility.</p></div>
-      <div style="background:var(--tha-navy-800); padding:26px 28px; display:flex; flex-direction:column; gap:12px;"><div style="width:40px; height:40px; border:2px solid var(--tha-lime); display:flex; align-items:center; justify-content:center; font:700 20px/1 var(--font-mono); color:var(--tha-lime);">07</div><div style="font:700 21px/1.15 var(--font-sans); color:var(--tha-paper);">Sweet-spot agency</div><p style="font:400 24px/1.45 var(--font-sans); color:var(--tha-navy-200); margin:0;">Global reach, independent spirit.</p></div>
-      <div style="background:var(--tha-navy-800); padding:26px 28px; display:flex; flex-direction:column; gap:12px;"><div style="width:40px; height:40px; border:2px solid var(--tha-aqua); display:flex; align-items:center; justify-content:center; font:700 20px/1 var(--font-mono); color:var(--tha-aqua);">08</div><div style="font:700 21px/1.15 var(--font-sans); color:var(--tha-paper);">No catfishing</div><p style="font:400 24px/1.45 var(--font-sans); color:var(--tha-navy-200); margin:0;">The team you meet delivers.</p></div>
+      <div style="background:var(--tha-navy-800); padding:26px 20px 26px 22px; display:flex; flex-direction:column; gap:12px;"><div style="width:40px; height:40px; border:2px solid var(--tha-lime); display:flex; align-items:center; justify-content:center; font:700 20px/1 var(--font-mono); color:var(--tha-lime);">01</div><div style="font:700 34px/1.15 var(--font-sans); letter-spacing:-.02em; color:var(--tha-paper);">Made in the Valley</div><p style="font:400 30px/1.4 var(--font-sans); color:var(--tha-navy-200); margin:0;">Born in San Jose in 1987.</p></div>
+      <div style="background:var(--tha-navy-800); padding:26px 20px 26px 22px; display:flex; flex-direction:column; gap:12px;"><div style="width:40px; height:40px; border:2px solid var(--tha-aqua); display:flex; align-items:center; justify-content:center; font:700 20px/1 var(--font-mono); color:var(--tha-aqua);">02</div><div style="font:700 34px/1.15 var(--font-sans); letter-spacing:-.02em; color:var(--tha-paper);">Local-market experts</div><p style="font:400 30px/1.4 var(--font-sans); color:var(--tha-navy-200); margin:0;">99% of offices staffed by locals.</p></div>
+      <div style="background:var(--tha-navy-800); padding:26px 20px 26px 22px; display:flex; flex-direction:column; gap:12px;"><div style="width:40px; height:40px; border:2px solid var(--tha-lime); display:flex; align-items:center; justify-content:center; font:700 20px/1 var(--font-mono); color:var(--tha-lime);">03</div><div style="font:700 34px/1.15 var(--font-sans); letter-spacing:-.02em; color:var(--tha-paper);">Multi-market</div><p style="font:400 30px/1.4 var(--font-sans); color:var(--tha-navy-200); margin:0;">One global team, no silos.</p></div>
+      <div style="background:var(--tha-navy-800); padding:26px 20px 26px 22px; display:flex; flex-direction:column; gap:12px;"><div style="width:40px; height:40px; border:2px solid var(--tha-aqua); display:flex; align-items:center; justify-content:center; font:700 20px/1 var(--font-mono); color:var(--tha-aqua);">04</div><div style="font:700 34px/1.15 var(--font-sans); letter-spacing:-.02em; color:var(--tha-paper);">Inclusively diverse</div><p style="font:400 30px/1.4 var(--font-sans); color:var(--tha-navy-200); margin:0;">300+ storytellers, same DNA.</p></div>
+      <div style="background:var(--tha-navy-800); padding:26px 20px 26px 22px; display:flex; flex-direction:column; gap:12px;"><div style="width:40px; height:40px; border:2px solid var(--tha-aqua); display:flex; align-items:center; justify-content:center; font:700 20px/1 var(--font-mono); color:var(--tha-aqua);">05</div><div style="font:700 34px/1.15 var(--font-sans); letter-spacing:-.02em; color:var(--tha-paper);">High touch</div><p style="font:400 30px/1.4 var(--font-sans); color:var(--tha-navy-200); margin:0;">All hands. Even the CEO.</p></div>
+      <div style="background:var(--tha-navy-800); padding:26px 20px 26px 22px; display:flex; flex-direction:column; gap:12px;"><div style="width:40px; height:40px; border:2px solid var(--tha-lime); display:flex; align-items:center; justify-content:center; font:700 20px/1 var(--font-mono); color:var(--tha-lime);">06</div><div style="font:700 34px/1.15 var(--font-sans); letter-spacing:-.02em; color:var(--tha-paper);">One P&amp;L</div><p style="font:400 30px/1.4 var(--font-sans); color:var(--tha-navy-200); margin:0;">Less bureaucracy, more flexibility.</p></div>
+      <div style="background:var(--tha-navy-800); padding:26px 20px 26px 22px; display:flex; flex-direction:column; gap:12px;"><div style="width:40px; height:40px; border:2px solid var(--tha-lime); display:flex; align-items:center; justify-content:center; font:700 20px/1 var(--font-mono); color:var(--tha-lime);">07</div><div style="font:700 34px/1.15 var(--font-sans); letter-spacing:-.02em; color:var(--tha-paper);">Sweet-spot agency</div><p style="font:400 30px/1.4 var(--font-sans); color:var(--tha-navy-200); margin:0;">Global reach, independent spirit.</p></div>
+      <div style="background:var(--tha-navy-800); padding:26px 20px 26px 22px; display:flex; flex-direction:column; gap:12px;"><div style="width:40px; height:40px; border:2px solid var(--tha-aqua); display:flex; align-items:center; justify-content:center; font:700 20px/1 var(--font-mono); color:var(--tha-aqua);">08</div><div style="font:700 34px/1.15 var(--font-sans); letter-spacing:-.02em; color:var(--tha-paper);">No catfishing</div><p style="font:400 30px/1.4 var(--font-sans); color:var(--tha-navy-200); margin:0;">The team you meet delivers.</p></div>
     </div>
     <div class="chrome-page" style="color:var(--tha-navy-200);">28</div>
   </section>
@@ -997,14 +999,14 @@
   <section class="slide" data-label="L23 Capability grid" data-screen-label="L23 Capability grid" style="background:var(--tha-paper); padding:80px 96px;">
     <div class="lay-note"><b>L23 · Capability grid</b><span><i>Use:</i> named frameworks</span><span><i>Point:</i> the names are the stars.</span></div>
     <span class="eyebrow"><span class="dot"></span>Our secret sauces</span>
-    <h2 style="font:700 52px/1.06 var(--font-sans); letter-spacing:-.02em; color:var(--tha-navy); margin:16px 0 0; max-width:1728px;">We don't just<br>think differently.<br>We <em class="em" style="color:var(--tha-purple);">solve</em> differently.</h2>
+    <h2 style="font:700 72px/1.06 var(--font-sans); letter-spacing:-.02em; color:var(--tha-navy); margin:16px 0 0; max-width:1728px;">We don't just<br>think differently.<br>We <em class="em" style="color:var(--tha-purple);">solve</em> differently.</h2>
     <div class="stretch" style="margin-top:36px; display:grid; grid-template-columns:repeat(3,1fr); gap:0; border-top:1.5px solid var(--tha-navy); border-left:1px solid var(--tha-navy-200);">
-      <div style="padding:24px 28px; border-right:1px solid var(--tha-navy-200); border-bottom:1px solid var(--tha-navy-200);"><div style="font:700 24px/1.1 var(--font-sans); color:var(--tha-navy);">VIBE</div><p style="font:400 24px/1.45 var(--font-sans); color:var(--tha-navy-500); margin:8px 0 0;">Your brand isn't seen. It's felt.</p></div>
-      <div style="padding:24px 28px; border-right:1px solid var(--tha-navy-200); border-bottom:1px solid var(--tha-navy-200);"><div style="font:700 24px/1.1 var(--font-sans); color:var(--tha-navy);">Creative Codex</div><p style="font:400 24px/1.45 var(--font-sans); color:var(--tha-navy-500); margin:8px 0 0;">Our formula for cracking the creative.</p></div>
-      <div style="padding:24px 28px; border-right:1px solid var(--tha-navy-200); border-bottom:1px solid var(--tha-navy-200);"><div style="font:700 24px/1.1 var(--font-sans); color:var(--tha-navy);">Periodic Table</div><p style="font:400 24px/1.45 var(--font-sans); color:var(--tha-navy-500); margin:8px 0 0;">The science behind sticky stories.</p></div>
-      <div style="padding:24px 28px; border-right:1px solid var(--tha-navy-200); border-bottom:1px solid var(--tha-navy-200);"><div style="font:700 24px/1.1 var(--font-sans); color:var(--tha-navy);">Hive Jive</div><p style="font:400 24px/1.45 var(--font-sans); color:var(--tha-navy-500); margin:8px 0 0;">Multi-market, done right.</p></div>
-      <div style="padding:24px 28px; border-right:1px solid var(--tha-navy-200); border-bottom:1px solid var(--tha-navy-200);"><div style="font:700 24px/1.1 var(--font-sans); color:var(--tha-navy);">Campaign Blueprint</div><p style="font:400 24px/1.45 var(--font-sans); color:var(--tha-navy-500); margin:8px 0 0;">Strategy that drives action.</p></div>
-      <div style="padding:24px 28px; border-right:1px solid var(--tha-navy-200); border-bottom:1px solid var(--tha-navy-200);"><div style="font:700 24px/1.1 var(--font-sans); color:var(--tha-navy);">Story Studio</div><p style="font:400 24px/1.45 var(--font-sans); color:var(--tha-navy-500); margin:8px 0 0;">High-stakes storytelling.</p></div>
+      <div style="padding:24px 28px; border-right:1px solid var(--tha-navy-200); border-bottom:1px solid var(--tha-navy-200);"><div style="font:700 34px/1.1 var(--font-sans); color:var(--tha-navy);">VIBE</div><p style="font:400 30px/1.4 var(--font-sans); color:var(--tha-navy-500); margin:8px 0 0;">Your brand isn't seen. It's felt.</p></div>
+      <div style="padding:24px 28px; border-right:1px solid var(--tha-navy-200); border-bottom:1px solid var(--tha-navy-200);"><div style="font:700 34px/1.1 var(--font-sans); color:var(--tha-navy);">Creative Codex</div><p style="font:400 30px/1.4 var(--font-sans); color:var(--tha-navy-500); margin:8px 0 0;">Our formula for cracking the creative.</p></div>
+      <div style="padding:24px 28px; border-right:1px solid var(--tha-navy-200); border-bottom:1px solid var(--tha-navy-200);"><div style="font:700 34px/1.1 var(--font-sans); color:var(--tha-navy);">Periodic Table</div><p style="font:400 30px/1.4 var(--font-sans); color:var(--tha-navy-500); margin:8px 0 0;">The science behind sticky stories.</p></div>
+      <div style="padding:24px 28px; border-right:1px solid var(--tha-navy-200); border-bottom:1px solid var(--tha-navy-200);"><div style="font:700 34px/1.1 var(--font-sans); color:var(--tha-navy);">Hive Jive</div><p style="font:400 30px/1.4 var(--font-sans); color:var(--tha-navy-500); margin:8px 0 0;">Multi-market, done right.</p></div>
+      <div style="padding:24px 28px; border-right:1px solid var(--tha-navy-200); border-bottom:1px solid var(--tha-navy-200);"><div style="font:700 34px/1.1 var(--font-sans); color:var(--tha-navy);">Campaign Blueprint</div><p style="font:400 30px/1.4 var(--font-sans); color:var(--tha-navy-500); margin:8px 0 0;">Strategy that drives action.</p></div>
+      <div style="padding:24px 28px; border-right:1px solid var(--tha-navy-200); border-bottom:1px solid var(--tha-navy-200);"><div style="font:700 34px/1.1 var(--font-sans); color:var(--tha-navy);">Story Studio</div><p style="font:400 30px/1.4 var(--font-sans); color:var(--tha-navy-500); margin:8px 0 0;">High-stakes storytelling.</p></div>
     </div>
     <div class="chrome-page">29</div>
   </section>
@@ -1031,17 +1033,17 @@
     <div class="lay-note"><b>L24b · Pain ↔ Solutions</b><span><i>Use:</i> pains → offers</span><span><i>Point:</i> pair 1:1. Pains in their voice.</span></div>
     <div style="display:grid; grid-template-columns:1fr 1fr; gap:64px; margin-bottom:8px;"><span class="eyebrow on-dark"><span class="dot"></span>Your pain</span><span class="eyebrow on-dark" style="color:var(--tha-lime);"><span class="dot"></span>Our solutions</span></div>
     <div class="stretch" style="display:grid; grid-template-columns:1fr 1fr; gap:64px; align-content:center;">
-      <div style="display:flex; flex-direction:column; gap:18px;">
-        <div style="font:400 italic 24px/1.35 var(--font-serif); color:var(--tha-paper); padding-bottom:18px; border-bottom:1px solid var(--tha-navy-600);">&ldquo;Regulations change fast. We need to move faster.&rdquo;</div>
-        <div style="font:400 italic 24px/1.35 var(--font-serif); color:var(--tha-paper); padding-bottom:18px; border-bottom:1px solid var(--tha-navy-600);">&ldquo;We don't want to be a company. We want to be the brand.&rdquo;</div>
-        <div style="font:400 italic 24px/1.35 var(--font-serif); color:var(--tha-paper); padding-bottom:18px; border-bottom:1px solid var(--tha-navy-600);">&ldquo;We want our launch to land — and dominate.&rdquo;</div>
-        <div style="font:400 italic 24px/1.35 var(--font-serif); color:var(--tha-paper);">&ldquo;We need content that actually performs.&rdquo;</div>
+      <div style="display:flex; flex-direction:column; gap:24px;">
+        <div style="font:400 italic 30px/1.35 var(--font-serif); color:var(--tha-paper); padding-bottom:24px; border-bottom:1px solid var(--tha-navy-600);">&ldquo;Regulations change fast. We need to move faster.&rdquo;</div>
+        <div style="font:400 italic 30px/1.35 var(--font-serif); color:var(--tha-paper); padding-bottom:24px; border-bottom:1px solid var(--tha-navy-600);">&ldquo;We don't want to be a company. We want to be the brand.&rdquo;</div>
+        <div style="font:400 italic 30px/1.35 var(--font-serif); color:var(--tha-paper); padding-bottom:24px; border-bottom:1px solid var(--tha-navy-600);">&ldquo;We want our launch to land — and dominate.&rdquo;</div>
+        <div style="font:400 italic 30px/1.35 var(--font-serif); color:var(--tha-paper);">&ldquo;We need content that actually performs.&rdquo;</div>
       </div>
       <div style="display:flex; flex-direction:column; gap:18px; align-items:flex-start;">
-        <span style="background:var(--tha-lime); color:var(--tha-navy); font:700 22px/1.3 var(--font-sans); padding:14px 20px;">Techplomacy</span>
-        <span style="background:var(--tha-lime); color:var(--tha-navy); font:700 22px/1.3 var(--font-sans); padding:14px 20px;">Branding &amp; identity</span>
-        <span style="background:var(--tha-lime); color:var(--tha-navy); font:700 22px/1.3 var(--font-sans); padding:14px 20px;">Go-to-market &amp; launches</span>
-        <span style="background:var(--tha-lime); color:var(--tha-navy); font:700 22px/1.3 var(--font-sans); padding:14px 20px;">Performance content</span>
+        <span style="background:var(--tha-lime); color:var(--tha-navy); font:700 34px/1.3 var(--font-sans); padding:14px 20px;">Techplomacy</span>
+        <span style="background:var(--tha-lime); color:var(--tha-navy); font:700 34px/1.3 var(--font-sans); padding:14px 20px;">Branding &amp; identity</span>
+        <span style="background:var(--tha-lime); color:var(--tha-navy); font:700 34px/1.3 var(--font-sans); padding:14px 20px;">Go-to-market &amp; launches</span>
+        <span style="background:var(--tha-lime); color:var(--tha-navy); font:700 34px/1.3 var(--font-sans); padding:14px 20px;">Performance content</span>
       </div>
     </div>
     <div class="chrome-page" style="color:var(--tha-navy-200);">31</div>
@@ -1055,10 +1057,10 @@
       <h2 style="font:700 64px/1.02 var(--font-sans); letter-spacing:-.025em; color:var(--tha-paper); margin:18px 0 0;">Your brand &times; Hoffman<br><em class="em" style="color:var(--tha-aqua);">partnership.</em></h2>
     </div>
     <div style="flex:1; display:flex; flex-direction:column; justify-content:center; gap:0;">
-      <div style="padding:24px 0; border-top:1px solid rgba(255,255,255,.25); font:500 24px/1.35 var(--font-sans); color:var(--tha-paper);">A partnership built on trust and candour — we challenge ideas to reach the strongest outcomes.</div>
-      <div style="padding:24px 0; border-top:1px solid rgba(255,255,255,.25); font:500 24px/1.35 var(--font-sans); color:var(--tha-paper);">Respect, transparency and professionalism guide every interaction.</div>
-      <div style="padding:24px 0; border-top:1px solid rgba(255,255,255,.25); font:500 24px/1.35 var(--font-sans); color:var(--tha-paper);">A collaborative partner to your success — efficiency aligned to business priorities.</div>
-      <div style="padding:24px 0; border-top:1px solid rgba(255,255,255,.25); border-bottom:1px solid rgba(255,255,255,.25); font:500 24px/1.35 var(--font-sans); color:var(--tha-paper);">Communication above all — proactive, clear and consistent.</div>
+      <div style="padding:24px 0; border-top:1px solid rgba(255,255,255,.25); font:500 30px/1.35 var(--font-sans); color:var(--tha-paper);">A partnership built on trust and candour — we challenge ideas to reach the strongest outcomes.</div>
+      <div style="padding:24px 0; border-top:1px solid rgba(255,255,255,.25); font:500 30px/1.35 var(--font-sans); color:var(--tha-paper);">Respect, transparency and professionalism guide every interaction.</div>
+      <div style="padding:24px 0; border-top:1px solid rgba(255,255,255,.25); font:500 30px/1.35 var(--font-sans); color:var(--tha-paper);">A collaborative partner to your success — efficiency aligned to business priorities.</div>
+      <div style="padding:24px 0; border-top:1px solid rgba(255,255,255,.25); border-bottom:1px solid rgba(255,255,255,.25); font:500 30px/1.35 var(--font-sans); color:var(--tha-paper);">Communication above all — proactive, clear and consistent.</div>
     </div>
     <div class="chrome-page" style="color:var(--tha-aqua);">32</div>
   </section>
@@ -1071,7 +1073,7 @@
     </div>
     <div style="flex:1; display:flex; flex-direction:column; justify-content:center;">
       <span class="eyebrow on-dark" style="color:var(--tha-lime);"><span class="dot"></span>Our footprint</span>
-      <h2 style="font:700 46px/1.08 var(--font-sans); letter-spacing:-.02em; color:var(--tha-paper); margin:18px 0 0; max-width:760px;">You don't need<br>the biggest network.<br>Just the <em class="em" style="color:var(--tha-lime);">right</em> one.</h2>
+      <h2 style="font:700 72px/1.06 var(--font-sans); letter-spacing:-.02em; color:var(--tha-paper); margin:18px 0 0; max-width:760px;">You don't need<br>the biggest network.<br>Just the <em class="em" style="color:var(--tha-lime);">right</em> one.</h2>
       <p style="font:400 30px/1.5 var(--font-sans); color:var(--tha-navy-200); margin:22px 0 0; max-width:38ch;">Every office is staffed by locals who live the market — connected by one regional team. Global consistency, local precision.</p>
       <div style="margin-top:24px; font:500 20px/1.9 var(--font-mono); color:var(--tha-navy-300);">SAN JOSE &middot; LONDON &middot; SINGAPORE &middot; KL &middot; BANGKOK &middot; TAIPEI &middot; TOKYO &middot; SEOUL &middot; BEIJING</div>
     </div>
@@ -1112,12 +1114,12 @@
     <div class="lay-note"><b>L33 · Cascade stat boxes</b><span><i>Use:</i> proof points, designed</span><span><i>Point:</i> 3 numbers as one cascading form. Rainbow/navy toggle.</span></div>
     <div style="flex:0 0 42%; display:flex; flex-direction:column; justify-content:center;">
       <span class="eyebrow"><span class="dot"></span>The proof</span>
-      <h2 style="font:700 64px/1.04 var(--font-sans); letter-spacing:-.02em; color:var(--tha-navy); margin:22px 0 0; max-width:726px;">Numbers that<br><em class="em" style="color:var(--tha-purple);">earn</em> the room.</h2>
-      <p style="font:400 24px/1.5 var(--font-sans); color:var(--tha-navy-500); margin:26px 0 0; max-width:34ch;">Lead with the punchline, then let the speaker walk the detail. Three figures, one designed object.</p>
+      <h2 style="font:700 72px/1.04 var(--font-sans); letter-spacing:-.02em; color:var(--tha-navy); margin:22px 0 0; max-width:726px;">Numbers that<br><em class="em" style="color:var(--tha-purple);">earn</em> the room.</h2>
+      <p style="font:400 30px/1.45 var(--font-sans); color:var(--tha-navy-500); margin:26px 0 0; max-width:34ch;">Lead with the punchline, then let the speaker walk the detail. Three figures, one designed object.</p>
       <div style="display:flex; flex-direction:column; gap:12px; margin-top:28px;">
-        <div style="display:flex; gap:12px; align-items:baseline; font:500 24px/1.3 var(--font-sans); color:var(--tha-navy);"><span style="color:var(--tha-purple);">&rarr;</span>One hero metric, two in support</div>
-        <div style="display:flex; gap:12px; align-items:baseline; font:500 24px/1.3 var(--font-sans); color:var(--tha-navy);"><span style="color:var(--tha-purple);">&rarr;</span>Labels in four words or fewer</div>
-        <div style="display:flex; gap:12px; align-items:baseline; font:500 24px/1.3 var(--font-sans); color:var(--tha-navy);"><span style="color:var(--tha-purple);">&rarr;</span>The rest lives in the appendix</div>
+        <div style="display:flex; gap:12px; align-items:baseline; font:500 30px/1.3 var(--font-sans); color:var(--tha-navy);"><span style="color:var(--tha-purple);">&rarr;</span>One hero metric, two in support</div>
+        <div style="display:flex; gap:12px; align-items:baseline; font:500 30px/1.3 var(--font-sans); color:var(--tha-navy);"><span style="color:var(--tha-purple);">&rarr;</span>Labels in four words or fewer</div>
+        <div style="display:flex; gap:12px; align-items:baseline; font:500 30px/1.3 var(--font-sans); color:var(--tha-navy);"><span style="color:var(--tha-purple);">&rarr;</span>The rest lives in the appendix</div>
       </div>
     </div>
     <div style="flex:1; display:flex; align-items:center;">
@@ -1134,7 +1136,7 @@
   <section class="slide" data-label="L38 Stat grid" data-screen-label="L38 Stat grid (light slide)" style="background:var(--tha-stone-100); padding:80px 96px;">
     <div class="lay-note"><b>L38 · Stat grid</b><span><i>Use:</i> a board of equal figures</span><span><i>Point:</i> the spread of evidence. Icon + number + label.</span></div>
     <span class="eyebrow"><span class="dot"></span>By the numbers</span>
-    <h2 style="font:700 56px/1.04 var(--font-sans); letter-spacing:-.02em; color:var(--tha-navy); margin:14px 0 0;">The shape of the <em class="em" style="color:var(--tha-purple);">year.</em></h2>
+    <h2 style="font:700 72px/1.04 var(--font-sans); letter-spacing:-.02em; color:var(--tha-navy); margin:14px 0 0;">The shape of the <em class="em" style="color:var(--tha-purple);">year.</em></h2>
     <div class="stretch" style="margin-top:36px; display:grid; grid-template-columns:repeat(4,1fr); grid-template-rows:1fr 1fr; gap:22px;">
       <div class="statcard"><div class="icon-circle" style="width:70px; height:70px; color:var(--tha-purple);"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 7-7"/><path d="M17 8h4v4"/></svg></div><div style="font:800 102px/0.9 var(--font-sans); letter-spacing:-.035em; color:var(--tha-navy); margin-top:auto;" data-count="2.3" data-decimals="1" data-suffix="×">2.3&times;</div><div style="font:600 22px/1.25 var(--font-mono); color:var(--tha-teal); margin-top:12px;">TIER-1 PICKUP</div></div>
       <div class="statcard"><div class="icon-circle" style="width:70px; height:70px; color:var(--tha-teal);"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18 14 14 0 0 1 0-18Z"/></svg></div><div style="font:800 102px/0.9 var(--font-sans); letter-spacing:-.035em; color:var(--tha-navy); margin-top:auto;" data-count="38" data-suffix="M">38M</div><div style="font:600 22px/1.25 var(--font-mono); color:var(--tha-teal); margin-top:12px;">EARNED REACH</div></div>
@@ -1152,48 +1154,50 @@
   <section class="slide" data-label="L41 Data dashboard" data-screen-label="L41 Data dashboard" style="background:var(--tha-paper); padding:60px 88px;">
     <div class="lay-note"><b>L41 · Data dashboard</b><span><i>Use:</i> survey / results / KPIs</span><span><i>Point:</i> headline finding big; charts read at a glance. Donut + bars + callouts.</span></div>
     <span class="eyebrow"><span class="dot"></span>By the numbers</span>
-    <h2 style="font:700 56px/1.04 var(--font-sans); letter-spacing:-.02em; color:var(--tha-navy); margin:14px 0 0;">The <em class="em" style="color:var(--tha-purple);">pulse</em> check.</h2>
+    <h2 style="font:700 72px/1.04 var(--font-sans); letter-spacing:-.02em; color:var(--tha-navy); margin:14px 0 0;">The <em class="em" style="color:var(--tha-purple);">pulse</em> check.</h2>
     <div class="stretch" style="margin-top:34px; display:grid; grid-template-columns:0.85fr 1.15fr; gap:56px; min-height:0;">
       <!-- DONUT -->
       <div style="display:flex; flex-direction:column; align-items:center; justify-content:center; gap:40px; background:var(--tha-white); border:1px solid var(--tha-stone-200); border-radius:20px; padding:48px 40px;">
         <div style="position:relative; width:440px; height:440px;">
           <svg viewBox="0 0 320 320" style="width:440px; height:440px; transform:rotate(-90deg);">
             <circle cx="160" cy="160" r="120" fill="none" stroke="var(--tha-stone-200)" stroke-width="34"/>
-            <circle class="amb-draw" style="--dash:753.98;" cx="160" cy="160" r="120" fill="none" stroke="var(--tha-purple)" stroke-width="34" stroke-linecap="round" stroke-dasharray="671 753.98"/>
+            <!-- Ring length: --dash = the percentage × 7.54. 60% is 60 × 7.54 = 452.4. Change it with the number below. -->
+            <circle class="amb-draw" style="--dash:452.4;" cx="160" cy="160" r="120" fill="none" stroke="var(--tha-purple)" stroke-width="34"/>
           </svg>
           <div style="position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; pointer-events:none;">
-            <div data-count="89" data-suffix="%" style="font:800 128px/0.9 var(--font-sans); letter-spacing:-.03em; color:var(--tha-navy);">89%</div>
-            <div style="font:600 24px/1.3 var(--font-mono); color:var(--tha-teal); margin-top:10px;">ON THE AI<br>SUPERHIGHWAY</div>
+            <div data-count="60" data-suffix="%" style="font:800 108px/0.9 var(--font-sans); letter-spacing:-.03em; color:var(--tha-navy);">60%</div>
+            <div style="font:600 24px/1.3 var(--font-mono); color:var(--tha-teal); margin-top:10px;">SAMPLE<br>HEADLINE</div>
           </div>
         </div>
-        <div style="font:500 28px/1.4 var(--font-sans); color:var(--tha-navy-500); text-align:center; max-width:20ch;">Nearly everyone is already reaching for AI, day to day.</div>
+        <div style="font:500 30px/1.4 var(--font-sans); color:var(--tha-navy-500); text-align:center; max-width:20ch;">Sample figures: replace every number.</div>
       </div>
       <!-- BARS + CALLOUTS -->
       <div style="display:flex; flex-direction:column; justify-content:center; gap:34px;">
         <div>
-          <div style="font:700 30px/1.1 var(--font-sans); color:var(--tha-navy); margin-bottom:24px;">How often you reach for AI</div>
+          <div style="font:700 34px/1.1 var(--font-sans); color:var(--tha-navy); margin-bottom:24px;">Your survey question goes here</div>
           <div style="display:flex; flex-direction:column; gap:18px;">
-            <div style="display:flex; align-items:center; gap:20px;"><span style="flex:0 0 130px; font:600 22px/1.2 var(--font-sans); color:var(--tha-navy);">Daily</span><div style="flex:1; height:34px; background:var(--tha-stone-100); border-radius:8px; overflow:hidden;"><div style="height:100%; width:86%; background:var(--tha-purple); border-radius:8px;"></div></div><span data-count="86" data-suffix="%" style="flex:0 0 92px; text-align:right; font:800 30px/1 var(--font-sans); color:var(--tha-navy);">86%</span></div>
-            <div style="display:flex; align-items:center; gap:20px;"><span style="flex:0 0 130px; font:600 22px/1.2 var(--font-sans); color:var(--tha-navy);">Weekly</span><div style="flex:1; height:34px; background:var(--tha-stone-100); border-radius:8px; overflow:hidden;"><div style="height:100%; width:10%; background:var(--tha-teal); border-radius:8px;"></div></div><span data-count="10" data-suffix="%" style="flex:0 0 92px; text-align:right; font:800 30px/1 var(--font-sans); color:var(--tha-navy);">10%</span></div>
-            <div style="display:flex; align-items:center; gap:20px;"><span style="flex:0 0 130px; font:600 22px/1.2 var(--font-sans); color:var(--tha-navy);">Monthly</span><div style="flex:1; height:34px; background:var(--tha-stone-100); border-radius:8px; overflow:hidden;"><div style="height:100%; width:3%; background:var(--tha-aqua); border-radius:8px;"></div></div><span data-count="3" data-suffix="%" style="flex:0 0 92px; text-align:right; font:800 30px/1 var(--font-sans); color:var(--tha-navy);">3%</span></div>
-            <div style="display:flex; align-items:center; gap:20px;"><span style="flex:0 0 130px; font:600 22px/1.2 var(--font-sans); color:var(--tha-navy);">Never</span><div style="flex:1; height:34px; background:var(--tha-stone-100); border-radius:8px; overflow:hidden;"><div style="height:100%; width:2%; background:var(--tha-navy-300); border-radius:8px;"></div></div><span data-count="2" data-suffix="%" style="flex:0 0 92px; text-align:right; font:800 30px/1 var(--font-sans); color:var(--tha-navy);">2%</span></div>
+            <div style="display:flex; align-items:center; gap:20px;"><span style="flex:0 0 130px; font:600 24px/1.2 var(--font-sans); color:var(--tha-navy);">Answer A</span><div style="flex:1; height:34px; background:var(--tha-stone-100); border-radius:8px; overflow:hidden;"><div style="height:100%; width:60%; background:var(--tha-purple); border-radius:8px;"></div></div><span data-count="60" data-suffix="%" style="flex:0 0 92px; text-align:right; font:800 30px/1 var(--font-sans); color:var(--tha-navy);">60%</span></div>
+            <div style="display:flex; align-items:center; gap:20px;"><span style="flex:0 0 130px; font:600 24px/1.2 var(--font-sans); color:var(--tha-navy);">Answer B</span><div style="flex:1; height:34px; background:var(--tha-stone-100); border-radius:8px; overflow:hidden;"><div style="height:100%; width:20%; background:var(--tha-teal); border-radius:8px;"></div></div><span data-count="20" data-suffix="%" style="flex:0 0 92px; text-align:right; font:800 30px/1 var(--font-sans); color:var(--tha-navy);">20%</span></div>
+            <div style="display:flex; align-items:center; gap:20px;"><span style="flex:0 0 130px; font:600 24px/1.2 var(--font-sans); color:var(--tha-navy);">Answer C</span><div style="flex:1; height:34px; background:var(--tha-stone-100); border-radius:8px; overflow:hidden;"><div style="height:100%; width:15%; background:var(--tha-aqua); border-radius:8px;"></div></div><span data-count="15" data-suffix="%" style="flex:0 0 92px; text-align:right; font:800 30px/1 var(--font-sans); color:var(--tha-navy);">15%</span></div>
+            <div style="display:flex; align-items:center; gap:20px;"><span style="flex:0 0 130px; font:600 24px/1.2 var(--font-sans); color:var(--tha-navy);">Answer D</span><div style="flex:1; height:34px; background:var(--tha-stone-100); border-radius:8px; overflow:hidden;"><div style="height:100%; width:5%; background:var(--tha-navy-300); border-radius:8px;"></div></div><span data-count="5" data-suffix="%" style="flex:0 0 92px; text-align:right; font:800 30px/1 var(--font-sans); color:var(--tha-navy);">5%</span></div>
           </div>
         </div>
         <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:20px; border-top:1px solid var(--tha-stone-200); padding-top:30px;">
-          <div><div data-count="218" style="font:800 60px/0.9 var(--font-sans); letter-spacing:-.03em; color:var(--tha-navy);">218</div><div style="font:600 19px/1.25 var(--font-mono); color:var(--tha-teal); margin-top:10px;">EMPLOYEES SURVEYED</div></div>
-          <div><div data-count="71" data-suffix="%" style="font:800 60px/0.9 var(--font-sans); letter-spacing:-.03em; color:var(--tha-navy);">71%</div><div style="font:600 19px/1.25 var(--font-mono); color:var(--tha-teal); margin-top:10px;">RESPONSE RATE</div></div>
-          <div><div data-count="62" data-suffix="%" style="font:800 60px/0.9 var(--font-sans); letter-spacing:-.03em; color:var(--tha-navy);">62%</div><div style="font:600 19px/1.25 var(--font-mono); color:var(--tha-teal); margin-top:10px;">USE AI &gt;HALF THEIR SCOPE</div></div>
+          <div><div data-count="100" style="font:800 60px/0.9 var(--font-sans); letter-spacing:-.03em; color:var(--tha-navy);">100</div><div style="font:600 20px/1.25 var(--font-mono); color:var(--tha-teal); margin-top:10px;">PEOPLE ASKED</div></div>
+          <div><div data-count="50" data-suffix="%" style="font:800 60px/0.9 var(--font-sans); letter-spacing:-.03em; color:var(--tha-navy);">50%</div><div style="font:600 20px/1.25 var(--font-mono); color:var(--tha-teal); margin-top:10px;">RESPONSE RATE</div></div>
+          <div><div data-count="10" style="font:800 60px/0.9 var(--font-sans); letter-spacing:-.03em; color:var(--tha-navy);">10</div><div style="font:600 20px/1.25 var(--font-mono); color:var(--tha-teal); margin-top:10px;">QUESTIONS ASKED</div></div>
         </div>
+        <div style="font:500 20px/1.4 var(--font-mono); color:var(--tha-navy-500);">[REAL DATA · survey name, sample size, date · who supplies it]</div>
       </div>
     </div>
     <div class="chrome-page">37</div>
   </section>
 
   <!-- @layout code="L42" name="Bento collage (4)" use="A bento collage for laying out 4 photos/images as one composed object — moments, work, people, places. Mixed cell sizes give rhythm; one cell can lead." point="The set as a single textured collage, not 4 separate pictures. Let the largest cell carry the hero image." slots="Eyebrow + title. 4 image cells, mixed aspects — fill the biggest first." surfaces="Paper or navy; images bled into square cells; tight gaps." -->
-  <section class="slide" data-label="L42 Bento collage (4)" data-screen-label="L42 Bento collage (4)" style="background:var(--tha-paper); padding:56px 88px;">
+  <section class="slide" data-label="L42 Bento collage (4)" data-screen-label="L42 Bento collage (4)" style="background:var(--tha-paper); padding:56px 88px 68px;">
     <div class="lay-note"><b>L42 · Bento collage (4)</b><span><i>Use:</i> 4-image collage</span><span><i>Point:</i> one composed object; biggest cell leads.</span></div>
     <span class="eyebrow"><span class="dot"></span>In pictures</span>
-    <h2 style="font:700 52px/1.04 var(--font-sans); letter-spacing:-.02em; color:var(--tha-navy); margin:12px 0 0;">The work, in <em class="em" style="color:var(--tha-purple);">frames.</em></h2>
+    <h2 style="font:700 72px/1.04 var(--font-sans); letter-spacing:-.02em; color:var(--tha-navy); margin:12px 0 0;">The work, in <em class="em" style="color:var(--tha-purple);">frames.</em></h2>
     <div class="stretch" style="margin-top:30px; display:grid; gap:16px; grid-template-columns:1.5fr 1fr 1fr; grid-template-rows:1fr 1fr; min-height:0;">
       <div class="tha-placeholder" data-slot="deck-bento-1" style="grid-area:1 / 1 / 3 / 2; width:100%; height:100%; aspect-ratio:auto; min-height:0;">
         <div class="tha-placeholder__label">Photo · 3:4 · generate 1080×1440px</div>
@@ -1220,10 +1224,10 @@
   </section>
 
   <!-- @layout code="L43" name="Bento collage (5)" use="A bento collage for laying out 5 photos/images as one composed object — moments, work, people, places. Mixed cell sizes give rhythm; one cell can lead." point="The set as a single textured collage, not 5 separate pictures. Let the largest cell carry the hero image." slots="Eyebrow + title. 5 image cells, mixed aspects — fill the biggest first." surfaces="Paper or navy; images bled into square cells; tight gaps." -->
-  <section class="slide" data-label="L43 Bento collage (5)" data-screen-label="L43 Bento collage (5)" style="background:var(--tha-paper); padding:56px 88px;">
+  <section class="slide" data-label="L43 Bento collage (5)" data-screen-label="L43 Bento collage (5)" style="background:var(--tha-paper); padding:56px 88px 68px;">
     <div class="lay-note"><b>L43 · Bento collage (5)</b><span><i>Use:</i> 5-image collage</span><span><i>Point:</i> one composed object; biggest cell leads.</span></div>
     <span class="eyebrow"><span class="dot"></span>In pictures</span>
-    <h2 style="font:700 52px/1.04 var(--font-sans); letter-spacing:-.02em; color:var(--tha-navy); margin:12px 0 0;">A year, in <em class="em" style="color:var(--tha-purple);">moments.</em></h2>
+    <h2 style="font:700 72px/1.04 var(--font-sans); letter-spacing:-.02em; color:var(--tha-navy); margin:12px 0 0;">A year, in <em class="em" style="color:var(--tha-purple);">moments.</em></h2>
     <div class="stretch" style="margin-top:30px; display:grid; gap:16px; grid-template-columns:1.4fr 1fr 1fr; grid-template-rows:1fr 1fr; min-height:0;">
       <div class="tha-placeholder" data-slot="deck-bento-5" style="grid-area:1 / 1 / 3 / 2; width:100%; height:100%; aspect-ratio:auto; min-height:0;">
         <div class="tha-placeholder__label">Photo · 3:4 · generate 1080×1440px</div>
@@ -1255,10 +1259,10 @@
   </section>
 
   <!-- @layout code="L44" name="Bento collage (7)" use="A bento collage for laying out 7 photos/images as one composed object — moments, work, people, places. Mixed cell sizes give rhythm; one cell can lead." point="The set as a single textured collage, not 7 separate pictures. Let the largest cell carry the hero image." slots="Eyebrow + title. 7 image cells, mixed aspects — fill the biggest first." surfaces="Paper or navy; images bled into square cells; tight gaps." -->
-  <section class="slide" data-label="L44 Bento collage (7)" data-screen-label="L44 Bento collage (7)" style="background:var(--tha-paper); padding:56px 88px;">
+  <section class="slide" data-label="L44 Bento collage (7)" data-screen-label="L44 Bento collage (7)" style="background:var(--tha-paper); padding:56px 88px 68px;">
     <div class="lay-note"><b>L44 · Bento collage (7)</b><span><i>Use:</i> 7-image collage</span><span><i>Point:</i> one composed object; biggest cell leads.</span></div>
     <span class="eyebrow"><span class="dot"></span>In pictures</span>
-    <h2 style="font:700 52px/1.04 var(--font-sans); letter-spacing:-.02em; color:var(--tha-navy); margin:12px 0 0;">Everything, all at <em class="em" style="color:var(--tha-purple);">once.</em></h2>
+    <h2 style="font:700 72px/1.04 var(--font-sans); letter-spacing:-.02em; color:var(--tha-navy); margin:12px 0 0;">Everything, all at <em class="em" style="color:var(--tha-purple);">once.</em></h2>
     <div class="stretch" style="margin-top:30px; display:grid; gap:16px; grid-template-columns:repeat(6,1fr); grid-template-rows:1fr 1fr; min-height:0;">
       <div class="tha-placeholder" data-slot="deck-bento-10" style="grid-area:1 / 1 / 3 / 3; width:100%; height:100%; aspect-ratio:auto; min-height:0;">
         <div class="tha-placeholder__label">Photo · 1:1 · generate 1280×1280px</div>
@@ -1304,10 +1308,10 @@
   <section class="slide" data-label="L45 Punchline" data-screen-label="L45 Punchline (giant word)" style="background:var(--tha-navy); padding:64px 88px; justify-content:center;" data-comment-anchor="9c506de93d-section">
     <div class="lay-note"><b>L45 · Punchline</b><span><i>Use:</i> culture beat / hinge word</span><span><i>Point:</i> one giant word; setup is a whisper.</span></div>
     <span style="align-self:flex-start; font:600 40px/1.1 var(--font-sans); color:var(--tha-paper);">Yes. There's always a</span>
-    <div style="font:800 360px/0.86 var(--font-sans); letter-spacing:-.04em; color:var(--tha-lime); margin:4px 0 0;">BUT</div>
+    <h2 style="font:800 360px/0.86 var(--font-sans); letter-spacing:-.04em; color:var(--tha-lime); margin:4px 0 0;">BUT</h2>
     <div style="position:absolute; right:96px; bottom:80px; display:flex; align-items:flex-end; gap:18px;">
       <fluent-emoji name="eyes" size="84"></fluent-emoji>
-      <span style="font:italic 600 24px/1.35 var(--font-sans); color:var(--tha-navy-200); text-align:right;">An aside, in a stage whisper.<br>One small line, max.</span>
+      <span style="font:italic 600 30px/1.35 var(--font-sans); color:var(--tha-navy-200); text-align:right;">An aside, in a stage whisper.<br>One small line, max.</span>
     </div>
     <div class="chrome-page" style="color:var(--tha-navy-200);">41</div>
   </section>
@@ -1315,10 +1319,10 @@
   <!-- @layout code="L46" name="Two-beat statement" use="A setup → turn on one coloured surface — two short phrases that play off each other, each with a Fluent emoji." point="The pivot between the two lines (often a 'not'). Emphasise the hinge word; let the emoji react." slots="Beat 1: ≤6 words, top-left. Beat 2: ≤6 words, lower-right. Hinge word in white; rest in lime/aqua. 2 emoji max." surfaces="A full secondary surface (purple/teal); type in lime + white + aqua." -->
   <section class="slide" data-label="L46 Two-beat" data-screen-label="L46 Two-beat statement" style="background:var(--tha-purple); padding:80px 96px;">
     <div class="lay-note"><b>L46 · Two-beat statement</b><span><i>Use:</i> setup → turn</span><span><i>Point:</i> the pivot between the lines. Emphasise the hinge.</span></div>
-    <div style="position:absolute; left:96px; top:150px; max-width:20ch; font:800 76px/1.05 var(--font-sans); letter-spacing:-.02em; color:var(--tha-violet);">Let's <span style="color:var(--tha-paper);">not</span> pop the champagne yet.</div>
+    <h2 style="position:absolute; left:96px; top:150px; max-width:1300px; font:800 76px/1.05 var(--font-sans); letter-spacing:-.02em; color:var(--tha-lime); margin:0;">Let's <span style="color:var(--tha-paper);">not</span> pop<br>the champagne yet.</h2>
     <fluent-emoji name="party-popper" size="150" style="position:absolute; right:130px; top:120px;"></fluent-emoji>
     <fluent-emoji name="sparkles" size="120" style="position:absolute; left:150px; bottom:150px;"></fluent-emoji>
-    <div style="position:absolute; right:96px; bottom:160px; max-width:20ch; text-align:right; font:800 76px/1.05 var(--font-sans); letter-spacing:-.02em; color:var(--tha-aqua);">Cuz we're <span style="color:var(--tha-paper);">not quite</span> out of the woods.</div>
+    <h2 style="position:absolute; right:96px; bottom:160px; max-width:1300px; text-align:right; font:800 76px/1.05 var(--font-sans); letter-spacing:-.02em; color:var(--tha-aqua); margin:0;">Cuz we're <span style="color:var(--tha-paper);">not quite</span><br>out of the woods.</h2>
     <div class="chrome-page" style="color:var(--tha-paper);">42</div>
   </section>
 
@@ -1327,7 +1331,7 @@
     <div class="lay-note"><b>L47 · Centered motif</b><span><i>Use:</i> light opener / rally cry</span><span><i>Point:</i> emoji sets mood; headline lands.</span></div>
     <div style="font:700 44px/1.15 var(--font-sans); color:var(--tha-paper); margin-bottom:18px;"><span style="color:var(--tha-aqua);">Final stretch.</span> Eyes on the prize.</div>
     <fluent-emoji name="rocket" variant="animated" size="150"></fluent-emoji>
-    <div style="font:800 150px/0.92 var(--font-sans); letter-spacing:-.03em; color:var(--tha-lime); margin-top:18px;">Let's GO</div>
+    <h2 style="font:800 150px/0.92 var(--font-sans); letter-spacing:-.03em; color:var(--tha-lime); margin:18px 0 0;">Let's GO</h2>
     <div class="chrome-page" style="color:var(--tha-navy-200);">43</div>
   </section>
 
@@ -1346,10 +1350,10 @@
       </div>
     </div>
     <div style="flex:1; padding:56px 72px; display:flex; flex-direction:column; justify-content:center; gap:30px;">
-      <div><div style="display:flex; align-items:baseline; gap:14px;"><span style="font:800 34px/1 var(--font-sans); color:var(--tha-navy);">1.</span><span style="font:800 34px/1.05 var(--font-sans); color:var(--tha-navy);">Thought leadership</span></div><ul style="margin:14px 0 0 0; padding-left:30px; display:flex; flex-direction:column; gap:8px; font:400 24px/1.35 var(--font-sans); color:var(--tha-navy-600);"><li>Leaders' insights shaping a unique POV</li><li>Positioning us as the go-to in the region</li></ul></div>
-      <div><div style="display:flex; align-items:baseline; gap:14px;"><span style="font:800 34px/1 var(--font-sans); color:var(--tha-navy);">2.</span><span style="font:800 34px/1.05 var(--font-sans); color:var(--tha-navy);">Product launches</span></div><ul style="margin:14px 0 0 0; padding-left:30px; display:flex; flex-direction:column; gap:8px; font:400 24px/1.35 var(--font-sans); color:var(--tha-navy-600);"><li>Flagship launches in new markets</li><li>Reinforcing growth momentum</li></ul></div>
-      <div><div style="display:flex; align-items:baseline; gap:14px;"><span style="font:800 34px/1 var(--font-sans); color:var(--tha-navy);">3.</span><span style="font:800 34px/1.05 var(--font-sans); color:var(--tha-navy);">Creative campaigns</span></div><ul style="margin:14px 0 0 0; padding-left:30px; display:flex; flex-direction:column; gap:8px; font:400 24px/1.35 var(--font-sans); color:var(--tha-navy-600);"><li>Multimarket, culture-led work</li><li>Turning recognition into reach</li></ul></div>
-      <div style="align-self:flex-start; background:var(--tha-lime); padding:16px 22px; font:700 24px/1.3 var(--font-sans); color:var(--tha-navy); max-width:32ch;">More partnerships and event stages coming soon</div>
+      <div><div style="display:flex; align-items:baseline; gap:14px;"><span style="font:800 34px/1 var(--font-sans); color:var(--tha-navy);">1.</span><span style="font:800 34px/1.05 var(--font-sans); color:var(--tha-navy);">Thought leadership</span></div><ul style="margin:14px 0 0 0; padding-left:30px; display:flex; flex-direction:column; gap:8px; font:400 30px/1.35 var(--font-sans); color:var(--tha-navy-600);"><li>Leaders' insights shaping a unique POV</li><li>Positioning us as the go-to in the region</li></ul></div>
+      <div><div style="display:flex; align-items:baseline; gap:14px;"><span style="font:800 34px/1 var(--font-sans); color:var(--tha-navy);">2.</span><span style="font:800 34px/1.05 var(--font-sans); color:var(--tha-navy);">Product launches</span></div><ul style="margin:14px 0 0 0; padding-left:30px; display:flex; flex-direction:column; gap:8px; font:400 30px/1.35 var(--font-sans); color:var(--tha-navy-600);"><li>Flagship launches in new markets</li><li>Reinforcing growth momentum</li></ul></div>
+      <div><div style="display:flex; align-items:baseline; gap:14px;"><span style="font:800 34px/1 var(--font-sans); color:var(--tha-navy);">3.</span><span style="font:800 34px/1.05 var(--font-sans); color:var(--tha-navy);">Creative campaigns</span></div><ul style="margin:14px 0 0 0; padding-left:30px; display:flex; flex-direction:column; gap:8px; font:400 30px/1.35 var(--font-sans); color:var(--tha-navy-600);"><li>Multimarket, culture-led work</li><li>Turning recognition into reach</li></ul></div>
+      <div style="align-self:flex-start; background:var(--tha-lime); padding:16px 22px; font:700 30px/1.3 var(--font-sans); color:var(--tha-navy); max-width:32ch;">More partnerships and event stages coming soon</div>
     </div>
     <div class="chrome-page">44</div>
   </section>
@@ -1357,22 +1361,22 @@
   <!-- @layout code="L49" name="Three photo + bullets" use="Three parallel programmes/initiatives, each with a photo, an emoji-marked heading, and a short bullet list. The 'what we're building' update." point="Three efforts, equal weight; the photo makes each real, the bullets give the proof." slots="Title + optional emoji. 3 columns: photo (4:3) + heading (Fluent emoji ok) + ≤4 bullets, ≤8 words each." surfaces="Paper; photos in square cells; navy headings." -->
   <section class="slide" data-label="L49 Three photo + bullets" data-screen-label="L49 Three photo + bullets" style="background:var(--tha-paper); padding:56px 88px;">
     <div class="lay-note"><b>L49 · Three photo + bullets</b><span><i>Use:</i> 3 programmes / initiatives</span><span><i>Point:</i> photo makes each real; bullets prove it.</span></div>
-    <h2 style="font:700 52px/1.04 var(--font-sans); letter-spacing:-.02em; color:var(--tha-navy); margin:0 0 32px;">What we're <em class="em" style="color:var(--tha-purple);">building</em> <fluent-emoji name="seedling" size="48"></fluent-emoji></h2>
+    <h2 style="font:700 72px/1.04 var(--font-sans); letter-spacing:-.02em; color:var(--tha-navy); margin:0 0 32px;">What we're <em class="em" style="color:var(--tha-purple);">building</em> <fluent-emoji name="seedling" size="60" style="display:inline-flex; vertical-align:-12px;"></fluent-emoji></h2>
     <div class="stretch" style="display:grid; grid-template-columns:repeat(3,1fr); gap:40px; min-height:0;">
       <div style="display:flex; flex-direction:column;">
         <div class="tha-placeholder tha-placeholder--4x3" data-slot="deck-l49-academy" style="width:100%;"><div class="tha-placeholder__label">Photo · 4:3 · generate 1440×1080px</div><div class="tha-placeholder__hint">Candid shot of this programme in action — real people, warm light.</div><div class="tha-placeholder__prompt">Candid documentary photo of colleagues collaborating in a bright modern workspace, genuine interaction, warm natural light. Horizontal 4:3, 1440×1080px.</div></div>
-        <div style="display:flex; align-items:center; gap:10px; margin:22px 0 14px;"><span style="font:700 30px/1.1 var(--font-sans); color:var(--tha-navy);">Academy</span><fluent-emoji name="light-bulb" size="36"></fluent-emoji></div>
-        <ul style="margin:0; padding-left:26px; display:flex; flex-direction:column; gap:10px; font:400 23px/1.35 var(--font-sans); color:var(--tha-navy-600);"><li>Platform secured, content in build</li><li>Trainers creating high-impact modules</li><li>Rollout coming soon</li></ul>
+        <div style="display:flex; align-items:center; gap:10px; margin:22px 0 14px;"><span style="font:700 34px/1.1 var(--font-sans); color:var(--tha-navy);">Academy</span><fluent-emoji name="light-bulb" size="36"></fluent-emoji></div>
+        <ul style="margin:0; padding-left:26px; display:flex; flex-direction:column; gap:10px; font:400 30px/1.3 var(--font-sans); color:var(--tha-navy-600);"><li>Platform secured, content in build</li><li>Trainers creating high-impact modules</li><li>Rollout coming soon</li></ul>
       </div>
       <div style="display:flex; flex-direction:column;">
         <div class="tha-placeholder tha-placeholder--4x3" data-slot="deck-l49-amplify" style="width:100%;"><div class="tha-placeholder__label">Photo · 4:3 · generate 1440×1080px</div><div class="tha-placeholder__hint">Candid shot of this programme in action — real people, warm light.</div><div class="tha-placeholder__prompt">Candid documentary photo of colleagues collaborating in a bright modern workspace, genuine interaction, warm natural light. Horizontal 4:3, 1440×1080px.</div></div>
-        <div style="display:flex; align-items:center; gap:10px; margin:22px 0 14px;"><span style="font:700 30px/1.1 var(--font-sans); color:var(--tha-navy);">Amplify</span><fluent-emoji name="handshake" size="36"></fluent-emoji></div>
-        <ul style="margin:0; padding-left:26px; display:flex; flex-direction:column; gap:10px; font:400 23px/1.35 var(--font-sans); color:var(--tha-navy-600);"><li>First cohort graduated</li><li>New members already joining</li><li>Building a pipeline of leaders</li></ul>
+        <div style="display:flex; align-items:center; gap:10px; margin:22px 0 14px;"><span style="font:700 34px/1.1 var(--font-sans); color:var(--tha-navy);">Amplify</span><fluent-emoji name="handshake" size="36"></fluent-emoji></div>
+        <ul style="margin:0; padding-left:26px; display:flex; flex-direction:column; gap:10px; font:400 30px/1.3 var(--font-sans); color:var(--tha-navy-600);"><li>First cohort graduated</li><li>New members already joining</li><li>Building a pipeline of leaders</li></ul>
       </div>
       <div style="display:flex; flex-direction:column;">
         <div class="tha-placeholder tha-placeholder--4x3" data-slot="deck-l49-bridges" style="width:100%;"><div class="tha-placeholder__label">Photo · 4:3 · generate 1440×1080px</div><div class="tha-placeholder__hint">Candid shot of this programme in action — real people, warm light.</div><div class="tha-placeholder__prompt">Candid documentary photo of colleagues collaborating in a bright modern workspace, genuine interaction, warm natural light. Horizontal 4:3, 1440×1080px.</div></div>
-        <div style="display:flex; align-items:center; gap:10px; margin:22px 0 14px;"><span style="font:700 30px/1.1 var(--font-sans); color:var(--tha-navy);">Bridges</span><fluent-emoji name="globe-asia" size="36"></fluent-emoji></div>
-        <ul style="margin:0; padding-left:26px; display:flex; flex-direction:column; gap:10px; font:400 23px/1.35 var(--font-sans); color:var(--tha-navy-600);"><li>Region-wide program kicks off</li><li>Experience another culture</li><li>Investing in global perspective</li></ul>
+        <div style="display:flex; align-items:center; gap:10px; margin:22px 0 14px;"><span style="font:700 34px/1.1 var(--font-sans); color:var(--tha-navy);">Bridges</span><fluent-emoji name="globe-asia" size="36"></fluent-emoji></div>
+        <ul style="margin:0; padding-left:26px; display:flex; flex-direction:column; gap:10px; font:400 30px/1.3 var(--font-sans); color:var(--tha-navy-600);"><li>Region-wide program kicks off</li><li>Experience another culture</li><li>Investing in global perspective</li></ul>
       </div>
     </div>
     <div class="chrome-page">45</div>
@@ -1382,7 +1386,7 @@
   <section class="slide" data-label="L50 Script + acronym" data-screen-label="L50 Script + acronym opener" style="background:var(--tha-lime); padding:72px 96px; align-items:center; justify-content:center; text-align:center;">
     <div class="lay-note"><b>L50 · Script + acronym</b><span><i>Use:</i> playful region / section opener</span><span><i>Point:</i> big acronym is the slide; script adds warmth.</span></div>
     <div style="font:italic 700 84px/1 var(--font-serif); color:var(--tha-navy);">hel<span style="color:var(--tha-aqua);">l</span><span style="color:var(--tha-violet);">l</span><span style="color:var(--tha-purple);">l</span><span style="color:var(--tha-teal);">l</span>o</div>
-    <div style="font:800 300px/0.9 var(--font-sans); letter-spacing:-.04em; color:var(--tha-navy); margin:10px 0 0;">AMEA</div>
+    <h2 style="font:800 300px/0.9 var(--font-sans); letter-spacing:-.04em; color:var(--tha-navy); margin:10px 0 0;">AMEA</h2>
     <div style="display:flex; gap:56px; font:700 36px/1.1 var(--font-sans); color:var(--tha-purple); margin-top:18px;"><span>Asia</span><span>Middle-East</span><span>&amp; Africa</span></div>
     <div class="chrome-page" style="color:var(--tha-navy);">46</div>
   </section>
@@ -1390,7 +1394,7 @@
   <!-- @layout code="L51" name="Q&amp;A / hands closer" use="The discussion / questions moment near the end. One short label, a row of Fluent emoji for warmth." point="An invitation to talk. Almost no text — the emoji carry the energy." slots="Label: Q&amp;A / Discussion / Over to you. Emoji row: raised hands or faces." surfaces="A full colour surface; label in white + accent; emoji along the base." -->
   <section class="slide" data-label="L51 Q&amp;A" data-screen-label="L51 Q&amp;A / hands closer" style="background:var(--tha-purple); padding:80px 96px; align-items:center; justify-content:center; text-align:center;">
     <div class="lay-note"><b>L51 · Q&amp;A closer</b><span><i>Use:</i> questions / discussion</span><span><i>Point:</i> an invitation to talk. Emoji carry it.</span></div>
-    <div style="font:800 180px/0.95 var(--font-sans); letter-spacing:-.03em; color:var(--tha-paper);">Q<span style="color:var(--tha-violet);">&amp;</span>A</div>
+    <h2 style="font:800 180px/0.95 var(--font-sans); letter-spacing:-.03em; color:var(--tha-paper); margin:0;">Q<span style="color:var(--tha-violet);">&amp;</span>A</h2>
     <div style="position:absolute; left:50%; bottom:0; transform:translateX(-50%); display:flex; align-items:flex-end; pointer-events:none;">
       <fluent-emoji name="woman-raising-hand" variant="animated" tone="medium-dark" size="200" style="z-index:2; transform:translateY(30px);"></fluent-emoji>
       <fluent-emoji name="man-raising-hand" variant="animated" tone="light" size="224" style="margin-left:-48px; z-index:4; transform:translateY(12px);"></fluent-emoji>
@@ -1418,7 +1422,7 @@
             <div style="display:flex; gap:18px; font:400 26px/1.4 var(--font-sans); color:var(--tha-navy-600);"><span style="font:700 26px/1.4 var(--font-mono); color:var(--tha-navy); flex:none;">1</span><span>Everything in A.</span></div>
             <div style="display:flex; gap:18px; font:400 26px/1.4 var(--font-sans); color:var(--tha-navy-600);"><span style="font:700 26px/1.4 var(--font-mono); color:var(--tha-navy); flex:none;">2</span><span>How Audience 2 sees the client at every stage, against Audience 1.</span></div>
             <div style="display:flex; gap:18px; font:400 26px/1.4 var(--font-sans); color:var(--tha-navy-600);"><span style="font:700 26px/1.4 var(--font-mono); color:var(--tha-navy); flex:none;">3</span><span>How the client compares with both rivals in each market, on every criterion.</span></div>
-            <div style="display:flex; gap:18px; font:400 26px/1.4 var(--font-sans); color:var(--tha-navy-600);"><span style="font:700 26px/1.4 var(--font-mono); color:var(--tha-navy); flex:none;">4</span><span>Whether the client is named for Attribute X, and how engines describe it.</span></div>
+            <div style="display:flex; gap:18px; font:400 26px/1.4 var(--font-sans); color:var(--tha-navy-600);"><span style="font:700 26px/1.4 var(--font-mono); color:var(--tha-navy); flex:none;">4</span><span>Whether engines link it to Attribute X.</span></div>
           </div>
           <div style="background:var(--tha-white); border:1px solid var(--tha-stone-200); padding:28px 30px; display:flex; flex-direction:column; gap:14px; min-height:0; border-top:6px solid var(--tha-purple); flex:2;"><span style="font:700 20px/1 var(--font-sans); letter-spacing:.14em; text-transform:uppercase; color:var(--tha-navy-500);">What it leaves open</span>
             <div style="display:flex; gap:18px; font:400 26px/1.4 var(--font-sans); color:var(--tha-navy-600);"><span style="font:700 26px/1.4 var(--font-mono); color:var(--tha-navy); flex:none;">–</span><span>How the client performs for specific sub-segments.</span></div>
@@ -1519,7 +1523,7 @@
     <div class="stretch" style="padding:36px 72px 24px; display:grid; grid-template-columns:55fr 45fr; gap:56px; min-height:0;">
       <div style="display:flex; flex-direction:column; min-height:0;">
         <span style="font:700 20px/1 var(--font-sans); letter-spacing:.14em; text-transform:uppercase; color:var(--tha-navy-500);">AI answers per funnel stage, all markets</span>
-        <div style="flex:1; min-height:0; margin-top:16px;"><svg viewBox="0 0 940 560" width="100%" height="100%" style="max-height:600px; font-family:var(--font-sans);" role="img" aria-label="AI answers per funnel stage by scope"><text x="196" y="50" text-anchor="end" font-size="20" fill="#182D43">Awareness</text><rect x="210" y="10" width="197.1" height="22" fill="#B9C2CC"/><text x="415.1" y="26" font-size="16" fill="#35526F">180</text><rect x="210" y="36" width="197.1" height="22" fill="#D2EB00"/><text x="415.1" y="52" font-size="16" fill="#35526F">180</text><rect x="210" y="62" width="542.1" height="22" fill="#182D43"/><text x="760.1" y="78" font-size="16" fill="#35526F">495</text><text x="196" y="136" text-anchor="end" font-size="20" fill="#182D43">Interest</text><rect x="210" y="96" width="65.7" height="22" fill="#B9C2CC"/><text x="283.7" y="112" font-size="16" fill="#35526F">60</text><rect x="210" y="122" width="131.4" height="22" fill="#D2EB00"/><text x="349.4" y="138" font-size="16" fill="#35526F">120</text><rect x="210" y="148" width="295.7" height="22" fill="#182D43"/><text x="513.7" y="164" font-size="16" fill="#35526F">270</text><text x="196" y="222" text-anchor="end" font-size="20" fill="#182D43">Consideration</text><rect x="210" y="182" width="262.9" height="22" fill="#B9C2CC"/><text x="480.9" y="198" font-size="16" fill="#35526F">240</text><rect x="210" y="208" width="394.3" height="22" fill="#D2EB00"/><text x="612.3" y="224" font-size="16" fill="#35526F">360</text><rect x="210" y="234" width="690.0" height="22" fill="#182D43"/><text x="908.0" y="250" font-size="16" fill="#35526F">630</text><text x="196" y="308" text-anchor="end" font-size="20" fill="#182D43">Intent</text><rect x="210" y="268" width="197.1" height="22" fill="#B9C2CC"/><text x="415.1" y="284" font-size="16" fill="#35526F">180</text><rect x="210" y="294" width="262.9" height="22" fill="#D2EB00"/><text x="480.9" y="310" font-size="16" fill="#35526F">240</text><rect x="210" y="320" width="262.9" height="22" fill="#182D43"/><text x="480.9" y="336" font-size="16" fill="#35526F">240</text><text x="196" y="394" text-anchor="end" font-size="20" fill="#182D43">Choose</text><rect x="210" y="354" width="65.7" height="22" fill="#B9C2CC"/><text x="283.7" y="370" font-size="16" fill="#35526F">60</text><rect x="210" y="380" width="65.7" height="22" fill="#D2EB00"/><text x="283.7" y="396" font-size="16" fill="#35526F">60</text><rect x="210" y="406" width="65.7" height="22" fill="#182D43"/><text x="283.7" y="422" font-size="16" fill="#35526F">60</text><text x="196" y="480" text-anchor="end" font-size="20" fill="#182D43">Sites, entities</text><rect x="210" y="440" width="109.5" height="22" fill="#B9C2CC"/><text x="327.5" y="456" font-size="16" fill="#35526F">100</text><rect x="210" y="466" width="109.5" height="22" fill="#D2EB00"/><text x="327.5" y="482" font-size="16" fill="#35526F">100</text><rect x="210" y="492" width="109.5" height="22" fill="#182D43"/><text x="327.5" y="508" font-size="16" fill="#35526F">100</text><rect x="210" y="518" width="18" height="18" fill="#B9C2CC"/><text x="236" y="533" font-size="18" fill="#182D43">A · Lean core</text><rect x="470" y="518" width="18" height="18" fill="#D2EB00"/><text x="496" y="533" font-size="18" fill="#182D43">B · Full core</text><rect x="730" y="518" width="18" height="18" fill="#182D43"/><text x="756" y="533" font-size="18" fill="#182D43">C · Full core + modules</text></svg></div>
+        <div style="flex:1; min-height:0; margin-top:16px;"><svg viewBox="0 0 940 560" width="100%" height="100%" style="max-height:600px; font-family:var(--font-sans);" role="img" aria-label="AI answers per funnel stage by scope"><text x="196" y="50" text-anchor="end" font-size="20" fill="#182D43">Awareness</text><rect x="210" y="10" width="197.1" height="22" fill="#B9C2CC"/><text x="415.1" y="26" font-size="16" fill="#35526F">180</text><rect x="210" y="36" width="197.1" height="22" fill="#D2EB00"/><text x="415.1" y="52" font-size="16" fill="#35526F">180</text><rect x="210" y="62" width="542.1" height="22" fill="#182D43"/><text x="760.1" y="78" font-size="16" fill="#35526F">495</text><text x="196" y="136" text-anchor="end" font-size="20" fill="#182D43">Interest</text><rect x="210" y="96" width="65.7" height="22" fill="#B9C2CC"/><text x="283.7" y="112" font-size="16" fill="#35526F">60</text><rect x="210" y="122" width="131.4" height="22" fill="#D2EB00"/><text x="349.4" y="138" font-size="16" fill="#35526F">120</text><rect x="210" y="148" width="295.7" height="22" fill="#182D43"/><text x="513.7" y="164" font-size="16" fill="#35526F">270</text><text x="196" y="222" text-anchor="end" font-size="20" fill="#182D43">Consideration</text><rect x="210" y="182" width="262.9" height="22" fill="#B9C2CC"/><text x="480.9" y="198" font-size="16" fill="#35526F">240</text><rect x="210" y="208" width="394.3" height="22" fill="#D2EB00"/><text x="612.3" y="224" font-size="16" fill="#35526F">360</text><rect x="210" y="234" width="690.0" height="22" fill="#182D43"/><text x="908.0" y="250" font-size="16" fill="#35526F">630</text><text x="196" y="308" text-anchor="end" font-size="20" fill="#182D43">Intent</text><rect x="210" y="268" width="197.1" height="22" fill="#B9C2CC"/><text x="415.1" y="284" font-size="16" fill="#35526F">180</text><rect x="210" y="294" width="262.9" height="22" fill="#D2EB00"/><text x="480.9" y="310" font-size="16" fill="#35526F">240</text><rect x="210" y="320" width="262.9" height="22" fill="#182D43"/><text x="480.9" y="336" font-size="16" fill="#35526F">240</text><text x="196" y="394" text-anchor="end" font-size="20" fill="#182D43">Choose</text><rect x="210" y="354" width="65.7" height="22" fill="#B9C2CC"/><text x="283.7" y="370" font-size="16" fill="#35526F">60</text><rect x="210" y="380" width="65.7" height="22" fill="#D2EB00"/><text x="283.7" y="396" font-size="16" fill="#35526F">60</text><rect x="210" y="406" width="65.7" height="22" fill="#182D43"/><text x="283.7" y="422" font-size="16" fill="#35526F">60</text><text x="196" y="480" text-anchor="end" font-size="20" fill="#182D43">Sites, entities</text><rect x="210" y="440" width="109.5" height="22" fill="#B9C2CC"/><text x="327.5" y="456" font-size="16" fill="#35526F">100</text><rect x="210" y="466" width="109.5" height="22" fill="#D2EB00"/><text x="327.5" y="482" font-size="16" fill="#35526F">100</text><rect x="210" y="492" width="109.5" height="22" fill="#182D43"/><text x="327.5" y="508" font-size="16" fill="#35526F">100</text><rect x="210" y="530" width="18" height="18" fill="#B9C2CC"/><text x="236" y="545" font-size="18" fill="#182D43">A · Lean core</text><rect x="430" y="530" width="18" height="18" fill="#D2EB00"/><text x="456" y="545" font-size="18" fill="#182D43">B · Full core</text><rect x="650" y="530" width="18" height="18" fill="#182D43"/><text x="676" y="545" font-size="18" fill="#182D43">C · Full core + modules</text></svg></div>
         <p style="font:italic 400 16px/1.4 var(--font-sans); color:var(--tha-navy-400); margin:8px 0 0;">Each question runs three times on five engines, so 15 answers per question per market. Totals: A 600 &middot; B 780 &middot; C 1,230.</p>
       </div>
       <div data-mode-only="doc" style="display:flex; flex-direction:column; justify-content:center; gap:36px;">
@@ -1570,7 +1574,7 @@
         <span style="font:700 20px/1 var(--font-sans); letter-spacing:.14em; text-transform:uppercase; color:var(--tha-navy-500);">How the scopes build</span>
         <div style="flex:1; display:flex; align-items:flex-end; gap:18px; margin-top:16px; min-height:0;">
           <div style="flex:1; display:flex; flex-direction:column; justify-content:flex-end; gap:10px;"><div style="font:700 24px/1.2 var(--font-sans); color:var(--tha-navy);">+US$22,000 = <span style="color:var(--tha-purple);">US$48,000</span></div><div style="height:150px; background:var(--tha-navy-200); padding:18px; font:600 20px/1.3 var(--font-sans); color:var(--tha-navy); position:relative;">A &middot; Lean core<br><span style="font-weight:400;">12 questions per market across all five stages</span></div></div>
-          <div style="flex:1; display:flex; flex-direction:column; justify-content:flex-end; gap:10px;"><div style="font:700 24px/1.2 var(--font-sans); color:var(--tha-navy);">+US$10,000 = <span style="color:var(--tha-purple);">US$58,000</span></div><div style="height:220px; background:var(--tha-lime); padding:18px; font:600 20px/1.3 var(--font-sans); color:var(--tha-navy); position:relative;"><span class="chip" style="position:absolute; top:-18px; right:12px; background:var(--tha-navy); color:var(--tha-lime);">RECOMMENDED</span>B &middot; Full core<br><span style="font-weight:400;">Audience 2 at every stage, a second rival, Attribute X</span></div></div>
+          <div style="flex:1; display:flex; flex-direction:column; justify-content:flex-end; gap:10px;"><div style="font:700 24px/1.2 var(--font-sans); color:var(--tha-navy);">+US$10,000 = <span style="color:var(--tha-purple);">US$58,000</span></div><div style="height:220px; background:var(--tha-lime); padding:18px; font:600 20px/1.3 var(--font-sans); color:var(--tha-navy); position:relative;"><span class="chip" style="position:absolute; left:18px; bottom:18px; background:var(--tha-navy); color:var(--tha-lime);">RECOMMENDED</span>B &middot; Full core<br><span style="font-weight:400;">Audience 2 at every stage, a second rival, Attribute X</span></div></div>
           <div style="flex:1; display:flex; flex-direction:column; justify-content:flex-end; gap:10px;"><div style="font:700 24px/1.2 var(--font-sans); color:var(--tha-navy);">+US$28,000 = <span style="color:var(--tha-purple);">US$86,000</span></div><div style="height:420px; border:3px solid var(--tha-navy); background:var(--tha-white); padding:18px; font:600 20px/1.3 var(--font-sans); color:var(--tha-navy); position:relative;">C &middot; Full core + modules<br><span style="font-weight:400;">Sub-segments, who to avoid, second-language versions, claim-by-claim sources</span></div></div>
         </div>
         <div style="height:96px; background:var(--tha-navy); display:flex; align-items:center; justify-content:space-between; padding:0 24px; flex:none;"><span style="font:600 24px/1.2 var(--font-sans); color:var(--tha-paper);">Foundation &middot; method, report, sites, entity check, strategy</span><span style="font:700 30px/1 var(--font-sans); color:var(--tha-lime);">US$26,000</span></div>
@@ -1594,7 +1598,7 @@
       <div style="font:800 168px/0.9 var(--font-sans); letter-spacing:-.04em; color:var(--tha-lime);">1<span style="color:var(--tha-lime);">.</span></div>
     </div>
     <div class="stretch" style="padding:88px 72px 88px 88px; display:flex; flex-direction:column; justify-content:center; min-height:0;">
-      <h2 style="font:700 66px/1.08 var(--font-sans); letter-spacing:-.02em; color:var(--tha-navy); margin:0; max-width:1440px;">The brief lands on our doorstep<br><span style="font-weight:400; color:var(--tha-navy-500);">(and the first <em class="em" style="color:var(--tha-navy); background:var(--tha-lime); padding:0 .12em;">hour</em> decides the week).</span></h2>
+      <h2 style="font:700 66px/1.14 var(--font-sans); letter-spacing:-.02em; color:var(--tha-navy); margin:0; max-width:1440px;">The brief lands on our doorstep<br><span style="font-weight:400; color:var(--tha-navy-500);">(and the first <em class="em" style="color:var(--tha-navy); background:var(--tha-lime); display:inline-block; line-height:1.05; padding:0 .12em .12em;">hour</em> decides the week).</span></h2>
       <ul data-mode-only="doc" style="list-style:none; margin:48px 0 0; padding:0; display:flex; flex-direction:column; gap:34px; max-width:1360px;">
         <li style="font:400 36px/1.4 var(--font-sans); color:var(--tha-navy); display:flex; gap:24px;"><span style="color:var(--tha-navy-400); flex:none;">&bull;</span><span>The recipient runs the basic vetting before anyone else is pulled in:
           <ul style="list-style:none; margin:18px 0 0; padding:0; display:flex; flex-direction:column; gap:14px;">
@@ -1625,13 +1629,13 @@
     <div class="chrome-page" style="color:var(--tha-violet);">55</div>
   </section>
 
-  <!-- @layout code="L30" name="Closing" use="The sign-off / hand to conversation." point="The invitation — a short imperative. A verb + a way to reach you. No recap." surfaces="Navy + storyline line, or lime." -->
+  <!-- @layout code="L30" name="Closing" use="The sign-off / hand to conversation." point="The invitation — a short imperative. A verb + a way to reach you. No recap." surfaces="Navy + storyline line faded to 12% (the cover carries the full-strength one), or lime." -->
   <section class="slide" data-label="L30 Closing" data-screen-label="L30 Closing" style="background:var(--tha-navy);">
-    <img src="../../assets/storyline-line-lime.svg" alt="" style="position:absolute; inset:0; width:100%; height:100%; display:block; pointer-events:none;"/>
+    <img src="../../assets/storyline-line-lime.svg" alt="" style="position:absolute; inset:0; width:100%; height:100%; display:block; pointer-events:none; opacity:.12;"/>
     <div class="lay-note"><b>L30 · Closing</b><span><i>Use:</i> sign off</span><span><i>Point:</i> a verb + contact. No recap.</span></div>
     <div class="stretch" style="position:relative; display:flex; flex-direction:column; justify-content:center;">
       <h2 style="font:800 120px/1 var(--font-sans); letter-spacing:-.03em; color:var(--tha-paper); margin:0; max-width:1776px;">Let's tell your<br><em class="em" style="color:var(--tha-lime); display:inline-block;">story.</em></h2>
-      <p style="font:400 26px/1.45 var(--font-sans); color:var(--tha-navy-200); margin:36px 0 0;">hello@hoffman.com &middot; hoffman.com</p>
+      <p style="font:400 32px/1.45 var(--font-sans); color:var(--tha-navy-200); margin:36px 0 0;">hello@hoffman.com &middot; hoffman.com</p>
     </div>
     <img src="../../assets/logo-horizontal-white-lime.svg" class="chrome-logo" alt="The Hoffman Agency"/>
     <div class="chrome-page" style="color:var(--tha-navy-200);">56</div>

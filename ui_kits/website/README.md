@@ -14,7 +14,7 @@ A near-fit recreation of what a Hoffman marketing site could look like, built fr
 - The quote, the person and company it names, the case studies and the stats are demo copy, not verified results. Replace them with real, sourced content before anything ships (`CHECKLIST.md` → Content integrity).
 - All type via Poppins + Baskerville italic `<em>`.
 - Icons: use `assets/icons/` (Fluent Flat). Lucide is retired.
-- Imagery: house photos, listed in `assets/photography/README.md` — swap in real campaign photography when you have it.
+- Imagery: house photos, listed in `assets/photography/README.md`. They are AI-generated, for mood only: never show one as our team, our office or a client. Swap in real campaign photography when you have it.
 
 ---
 

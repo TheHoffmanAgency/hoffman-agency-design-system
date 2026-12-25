@@ -46,6 +46,10 @@ SCHEME = {NAVY: 'tx1', WHITE: 'bg1', PAPER: 'bg2', LIME: 'accent1', LAV: 'accent
           PURPLE: 'accent3', CYAN: 'accent4', TEAL: 'accent5', LIME600: 'accent6'}
 CUSTOM = [('Navy 800', NAVY800), ('Navy 500', NAVY500), ('Navy 400', NAVY400), ('Navy 200', NAVY200),
           ('Sand', SAND), ('Stone 100', STONE100)]
+# The font for each script, as in colors_and_type.css > Other languages. PowerPoint picks one by its language settings
+# as long as <a:ea> stays empty: a name there would put one font on Japanese, Korean and Chinese alike.
+SCRIPTS = [('Jpan', 'M PLUS 2'), ('Hang', 'Noto Sans KR'), ('Hans', 'Noto Sans SC'), ('Hant', 'Noto Sans TC'),
+           ('Thai', 'Noto Sans Thai'), ('Viet', 'Noto Sans')]
 
 # Slide type tiers in pt (layout-manifest.json > typeTiers; px / 2), biased to the top of each range.
 # A layout uses at most three of these; a stat or giant word is the allowed fourth.
@@ -503,7 +507,8 @@ def build_layouts():
 # ============================================================ package parts
 def theme_xml():
     colours = ''.join('<a:%s><a:srgbClr val="%s"/></a:%s>' % (k, v, k) for k, v in THEME)
-    fonts = ''.join('<a:%sFont><a:latin typeface="Poppins"/><a:ea typeface=""/><a:cs typeface=""/></a:%sFont>' % (k, k) for k in ('major', 'minor'))
+    scripts = ''.join('<a:font script="%s" typeface="%s"/>' % s for s in SCRIPTS)
+    fonts = ''.join('<a:%sFont><a:latin typeface="Poppins"/><a:ea typeface=""/><a:cs typeface="Noto Sans Thai"/>%s</a:%sFont>' % (k, scripts, k) for k in ('major', 'minor'))
     custom = ''.join('<a:custClr name="%s"><a:srgbClr val="%s"/></a:custClr>' % (escape(n), v) for n, v in CUSTOM)
     fmt = ('<a:fmtScheme name="Hoffman"><a:fillStyleLst>' + '<a:solidFill><a:schemeClr val="phClr"/></a:solidFill>' * 3 + '</a:fillStyleLst>'
            '<a:lnStyleLst>' + ''.join('<a:ln w="%d" cap="flat" cmpd="sng" algn="ctr"><a:solidFill><a:schemeClr val="phClr"/></a:solidFill><a:prstDash val="solid"/></a:ln>' % w for w in (9525, 19050, 28575)) + '</a:lnStyleLst>'
@@ -522,6 +527,10 @@ def theme_xml():
 
 def master_xml(n_layouts):
     paper = Layout('master', 'paper', '')
+
+    def scripts(levels, k):
+        """Point Asian and Thai text at the theme fonts too. Every layout inherits this."""
+        return levels.replace('<a:latin typeface="+%s-lt"/>' % k, '<a:latin typeface="+{0}-lt"/><a:ea typeface="+{0}-ea"/><a:cs typeface="+{0}-cs"/>'.format(k))
 
     def ph(sid, name, attr, x, y, w, h, anchor, levels, prompt, field=None):
         run = ('<a:fld id="{B6F15528-21DE-4FAA-801E-634DDDAF4B2B}" type="slidenum"><a:rPr lang="en-US"/><a:t>&#8249;#&#8250;</a:t></a:fld><a:endParaRPr lang="en-US"/>'
@@ -543,7 +552,7 @@ def master_xml(n_layouts):
             '<p:nvGrpSpPr><p:cNvPr id="1" name=""/><p:cNvGrpSpPr/><p:nvPr/></p:nvGrpSpPr><p:grpSpPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="0" cy="0"/><a:chOff x="0" y="0"/><a:chExt cx="0" cy="0"/></a:xfrm></p:grpSpPr>'
             '%s</p:spTree></p:cSld><p:clrMap bg1="lt1" tx1="dk1" bg2="lt2" tx2="dk2" accent1="accent1" accent2="accent2" accent3="accent3" accent4="accent4" accent5="accent5" accent6="accent6" hlink="hlink" folHlink="folHlink"/>'
             '<p:sldLayoutIdLst>%s</p:sldLayoutIdLst><p:txStyles><p:titleStyle>%s</p:titleStyle><p:bodyStyle>%s</p:bodyStyle><p:otherStyle>%s</p:otherStyle></p:txStyles></p:sldMaster>'
-            % (A, R, P, shapes, ids, title_style, body_style, other))
+            % (A, R, P, shapes, ids, scripts(title_style, 'mj'), scripts(body_style, 'mn'), scripts(other, 'mn')))
 
 
 def presentation_xml():
@@ -670,7 +679,8 @@ COPY = {
     'L24': {'Eyebrow': 'Scope of work', 'Title': 'What we *commit* to.'},
     'L45': {'Setup': 'Yes. There’s always a', 'Title': 'BUT', 'Emoji': 'eyes'},
     'L30': {'Title': 'Let’s tell|your *story.*', 'Contact': 'name@hoffman.com · hoffman.com'},
-    'Chart + takeaway': {'Eyebrow': 'By the numbers', 'Title': 'Nine in ten already reach for *AI.*', 'Takeaway': 'What this means\n\tAdoption is no longer the story. Trust is.\n\t\tDaily use leads weekly use\n\t\tOnly 2% never use it'},
+    'Chart + takeaway': {'Eyebrow': 'By the numbers', 'Title': 'Six in ten chose *Answer A.*',
+                         'Takeaway': 'Sample figures: replace every number.\n\tThen say what they mean.\n\t\tA leads B by three to one\n\t\tOnly 5% chose D'},
     'Title only': {'Eyebrow': 'How it works', 'Title': 'A headline over your own *diagram.*'},
     'Blank': {},
 }
@@ -766,8 +776,8 @@ def add_examples(layouts, src, out, cards=False):
                             run.font.color.rgb = RGBColor.from_string(PAPER if r == 0 else NAVY)
                 else:
                     data = CategoryChartData()
-                    data.categories = ['Daily', 'Weekly', 'Monthly', 'Never']
-                    data.add_series('How often you reach for AI (%)', (86, 10, 2, 2))
+                    data.categories = ['Answer A', 'Answer B', 'Answer C', 'Answer D']   # made up, the same as deck layout L41
+                    data.add_series('Sample figures: your survey question (%)', (60, 20, 15, 5))
                     chart = slide.shapes.add_chart(XL_CHART_TYPE.BAR_CLUSTERED, ph.left, ph.top, ph.width, ph.height, data).chart
                     chart.has_legend, chart.has_title = False, False
                     chart.font.size = Pt(14)

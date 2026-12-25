@@ -1,7 +1,7 @@
 export function StatsStrip() {
   const stats = [
     { num: '39', unit: 'years', label: 'Tech comms, specifically.', color: 'var(--tha-violet)' },
-    { num: '7',  unit: 'offices',label: 'SJ · LDN · SG · TPE · TKY · BJ · SEL.', color: 'var(--tha-aqua)' },
+    { num: '16', unit: 'offices',label: 'Asia, the US and Europe.', color: 'var(--tha-aqua)' },
     { num: '312',unit: 'clients',label: 'From pre-seed to Fortune 50.', color: 'var(--tha-lime)' },
     { num: '4.2B',unit: 'reach', label: 'Earned impressions in 2025.', color: 'var(--tha-teal)' },
   ];

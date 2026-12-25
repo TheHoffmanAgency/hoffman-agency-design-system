@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -2104,7 +2104,7 @@
       <span style="font:700 22px/1 var(--font-mono); letter-spacing:.1em; color:var(--tha-navy-400);">THE COUNT</span>
       <div style="margin:auto 0 0; display:grid; grid-template-columns:1fr 1fr; gap:16px 20px;">
         <div><div style="font:800 44px/1 var(--font-mono); letter-spacing:-.02em;">23</div><div style="font:500 18px/1.3 var(--font-sans); color:var(--tha-navy-500); margin-top:6px;">screens</div></div>
-        <div><div style="font:800 44px/1 var(--font-mono); letter-spacing:-.02em;">49</div><div style="font:500 18px/1.3 var(--font-sans); color:var(--tha-navy-500); margin-top:6px;">photographs</div></div>
+        <div><div style="font:800 44px/1 var(--font-mono); letter-spacing:-.02em;">49</div><div style="font:500 18px/1.3 var(--font-sans); color:var(--tha-navy-500); margin-top:6px;">house photos</div></div>
         <div><div style="font:800 44px/1 var(--font-mono); letter-spacing:-.02em;">16</div><div style="font:500 18px/1.3 var(--font-sans); color:var(--tha-navy-500); margin-top:6px;">offices</div></div>
         <div><div style="font:800 44px/1 var(--font-mono); letter-spacing:-.02em;">75</div><div style="font:500 18px/1.3 var(--font-sans); color:var(--tha-navy-500); margin-top:6px;">Fluent emoji</div></div>
       </div>
@@ -2563,10 +2563,13 @@
     <span style="font:700 22px/1 var(--font-mono); letter-spacing:.14em; color:var(--tha-lime);">IMAGERY · 17 · THE LIBRARY</span>
     <span style="font:700 22px/1 var(--font-mono); letter-spacing:.1em; color:var(--tha-navy-300);">{{ libCount }}</span>
   </div>
-  <h2 data-ent="2" style="margin:32px 0 0; font:700 72px/1.02 var(--font-sans); letter-spacing:-.025em; color:#FFFFFF;">Forty-nine photographs, <em style="font-family:var(--font-serif); font-style:italic; font-weight:400; color:var(--tha-lime);">already shot.</em></h2>
+  <h2 data-ent="2" style="margin:32px 0 0; font:700 72px/1.02 var(--font-sans); letter-spacing:-.025em; color:#FFFFFF;">Forty-nine house photos, <em style="font-family:var(--font-serif); font-style:italic; font-weight:400; color:var(--tha-lime);">ready to use.</em></h2>
   <div data-ent="3" style="display:flex; gap:12px; margin-top:28px; flex-wrap:wrap;"><sc-for list="{{ famChips }}" as="c" hint-placeholder-count="6"><button onClick="{{ act }}" data-fam="{{ c.k }}" style="{{ c.st }}">{{ c.label }}</button></sc-for></div>
   <div data-ent="4" style="flex:1; min-height:0; margin:26px 0 64px; display:grid; grid-template-columns:1fr 640px; gap:36px;">
-    <div style="{{ libGridSt }}"><sc-for list="{{ libCells }}" as="p" hint-placeholder-count="49"><div onClick="{{ act }}" data-photo="{{ p.f }}" role="img" aria-label="{{ p.n }}" style="{{ p.st }}"></div></sc-for></div>
+    <div style="display:flex; flex-direction:column; min-height:0; gap:14px;">
+      <div style="{{ libGridSt }}"><sc-for list="{{ libCells }}" as="p" hint-placeholder-count="49"><div onClick="{{ act }}" data-photo="{{ p.f }}" role="img" aria-label="{{ p.n }}" style="{{ p.st }}"></div></sc-for></div>
+      <p style="margin:0; font:600 24px/1.3 var(--font-sans); color:var(--tha-lime);">All AI-generated, for mood only. Never show one as our team, our office or a client.</p>
+    </div>
     <div style="display:flex; flex-direction:column; min-height:0; gap:14px;">
       <div role="img" aria-label="{{ libName }}" style="{{ libHeroSt }}"></div>
       <span style="font:700 26px/1.2 var(--font-sans); color:#FFFFFF;">{{ libName }}</span>
@@ -2575,7 +2578,7 @@
         <span style="font:700 17px/1 var(--font-mono); letter-spacing:.1em; color:var(--tha-lime);">{{ libCatLabel }}</span>
         <p style="margin:10px 0 0; font:400 21px/1.45 var(--font-sans); color:var(--tha-navy-200);">{{ libCatText }}</p>
       </div>
-      <p style="margin:auto 0 0; font:400 20px/1.45 var(--font-sans); color:var(--tha-navy-300);">Use one as it is, or hand it to an image model as the reference and ask for a variation. The prompt that made every one of these is in <span style="font-family:var(--font-mono); color:var(--tha-navy-200);">PROMPTS.md</span>.</p>
+      <p style="margin:auto 0 0; font:400 20px/1.45 var(--font-sans); color:var(--tha-navy-300);">Use one as it is, or hand it to an image model as the reference and ask for a variation. Prompts: <span style="font-family:var(--font-mono); color:var(--tha-navy-200);">PROMPTS.md</span>.</p>
     </div>
   </div>
   <sc-if value="{{ hintsOn }}" hint-placeholder-val="{{ true }}"><span style="position:absolute; top:126px; right:72px; font:600 20px/1 var(--font-mono); letter-spacing:.06em; color:var(--tha-navy-200); border:1.5px dashed var(--tha-navy-500); padding:13px 18px;"><span style="color:var(--tha-lime);">TRY</span> · filter, then pick one</span></sc-if>
@@ -2591,6 +2594,7 @@
     <div style="display:flex; flex-direction:column; min-height:0; gap:12px;">
       <div role="img" aria-label="{{ cityName }}" style="{{ cityPhotoSt }}"></div>
       <div style="display:flex; justify-content:space-between; gap:24px; font:600 18px/1.3 var(--font-mono); color:var(--tha-navy-400);"><span style="color:var(--tha-navy);">{{ cityName }}</span><span>{{ cityRegion }}</span><span>{{ cityFile }}</span></div>
+      <p style="margin:0; font:600 20px/1.3 var(--font-sans); color:var(--tha-navy);">An AI-generated street scene. It shows the feel of the district, not our office or the real street.</p>
     </div>
     <div style="display:flex; flex-direction:column; min-height:0; gap:20px; justify-content:center;">
       <div><span style="font:700 17px/1 var(--font-mono); letter-spacing:.1em; color:var(--tha-lime-600);">STREET TEXTURE THAT READS AS HOME</span><p style="margin:10px 0 0; font:400 24px/1.4 var(--font-sans); color:var(--tha-navy);">{{ cityStreet }}</p></div>
@@ -3393,9 +3397,9 @@ class Component extends DCLogic {
     const FAMS = [['all', 'ALL'], ['cities', 'CITIES'], ['work', 'THE WORK'], ['moments', 'HA MOMENTS'], ['storyteller', 'STORYTELLER'], ['still-life', 'STILL LIFE']];
     const COLS = { all: 7, cities: 4, work: 5, moments: 3, storyteller: 3, 'still-life': 4 };
     const CATS = {
-      cities: ['MARKET SHOT · AGENTS.md §3.5', 'One street per office. Recognisable, not touristic — the wardrobe and the pavement do the work, never a landmark.'],
-      work: ['DIGGING STORIES · the work', '2–5 people, a discussion in the office, professional but approachable. Medium shot, eye level, f/4–f/5.6, natural light.'],
-      moments: ['HA MOMENTS · the culture', 'Sharing our lives, having fun together. Natural light, nobody posing — phone-shot is explicitly allowed.'],
+      cities: ['MARKET SHOT · AGENTS.md §3.5', 'One scene per office city. Recognisable, not touristic — wardrobe and pavement do the work, never a landmark.'],
+      work: ['DIGGING STORIES · the work', '2–5 people in a discussion, professional but approachable. Medium shot, eye level, f/4–f/5.6, natural light.'],
+      moments: ['HA MOMENTS · the culture', 'How a good day at work feels. Natural light, nobody posing. For our own moments, use real phone photos.'],
       storyteller: ['STORYTELLER · business / creative', 'Portrait on a solid studio backdrop. 50–80mm, f/5.6, loop lighting, eye level. Different coloured clothes encouraged; no suit and tie.'],
       'still-life': ['STILL LIFE · the props', 'Navy and lime carry the brand on their own. The real mark appears once, passed in by reference — never invented by the model.'],
     };
@@ -3404,7 +3408,7 @@ class Component extends DCLogic {
     const libC = COLS[s.fam] || 7, libR = Math.ceil(libList.length / libC);
     out.famChips = FAMS.map(([k, label]) => ({ k, label: label + ' · ' + (k === 'all' ? this.PHOTOS.length : this.PHOTOS.filter((x) => x.fam === k).length), st: chip(k === s.fam, true) }));
     out.libCount = String(libList.length).padStart(2, '0') + ' OF ' + this.PHOTOS.length;
-    out.libGridSt = { display: 'grid', gridTemplateColumns: 'repeat(' + libC + ', 1fr)', gridTemplateRows: 'repeat(' + libR + ', 1fr)', gap: '8px', minHeight: 0 };
+    out.libGridSt = { flex: 1, display: 'grid', gridTemplateColumns: 'repeat(' + libC + ', 1fr)', gridTemplateRows: 'repeat(' + libR + ', 1fr)', gap: '8px', minHeight: 0 };
     out.libCells = libList.map((x) => { const on = x.f === s.photo; return { f: x.f, n: x.n,
       st: { position: 'relative', minHeight: 0, cursor: 'pointer', backgroundImage: 'url(' + photoUrl(x.f) + ')', backgroundSize: 'cover', backgroundPosition: x.pos, outline: on ? '3px solid #D2EB00' : 'none', outlineOffset: '-3px', opacity: on ? 1 : 0.88, transition: 'opacity .2s' } }; });
     out.libHeroSt = { flex: 'none', height: '360px', backgroundImage: 'url(' + photoUrl(libSel.f) + ')', backgroundSize: 'cover', backgroundPosition: libSel.pos, border: '1px solid rgba(255,255,255,.1)' };

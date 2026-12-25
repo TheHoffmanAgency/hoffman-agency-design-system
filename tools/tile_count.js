@@ -3,6 +3,7 @@
  * Counts what is actually on each square tile and checks it against the social budget:
  *   content elements ≤ 4 · words ≤ 15 · type sizes ≤ 3 + 1 hero · hand-drawn marks ≤ 1 ·
  *   accent colours ≤ 1 (beyond the surface and white/navy type) · quiet area ≥ 40%.
+ * Text that runs past the edge of the tile, so a word is cut off, always fails.
  *
  * Use it one of two ways — no install, no dependencies:
  *   1. Devtools: open the tile page, paste this whole file into the console, then run
@@ -17,12 +18,15 @@
  * What it counts as a tile: section[data-screen-label] (the social-tile template) or [data-tile].
  * What it treats as chrome (excluded from words and elements, still counted as ink and sizes):
  *   anything inside .foot or [data-chrome] — the series marker, logo and handle.
+ * How it counts words without spaces: two Japanese or Chinese characters are one word, so 15 words
+ *   are about 30 characters; Thai is split into words by the browser. Everything else: by spaces.
  * Also excluded from words only: list markers ([data-marker], "01") and a quote's attribution or a
  *   source line ([data-source]) — they say "which one" and "says who", not the idea.
  * Marks: annotation SVGs (src contains /annotations/), .mk / .tha-highlight highlights, [data-mark].
  * Quiet area: every cell of an 8px grid that holds no type, mark, icon, logo or filled block.
  *   A photograph or a .tha-placeholder photo slot counts as quiet; so does the Storyline line used
- *   as a field (img src contains storyline-line) and anything marked [data-field].
+ *   as a field (img src contains storyline-line) and anything marked [data-field]. Text marked
+ *   [data-field] may run past the edge: it is decoration.
  * Numbers in the report are a measurement, not a verdict on taste: paste them into the delivery
  * report as evidence, and give a one-line reason for any budget you break (CHECKLIST.md, LOCKS).
  */
@@ -57,11 +61,20 @@
   const isMark = (el) => (el.tagName === 'IMG' && /\/annotations\//.test(el.src)) ||
     el.matches('.mk, .tha-highlight, [data-mark]');
 
+  // Japanese and Chinese characters (letters only, no punctuation), counted two to a word.
+  const CJK = /(?=\p{L})[\p{Script_Extensions=Han}\p{Script_Extensions=Hiragana}\p{Script_Extensions=Katakana}]/gu;
+  const THAI = /[\p{Script=Thai}]+/gu;
+  function wordsIn(txt) {
+    let thai = 0;
+    for (const run of txt.match(THAI) || []) for (const w of new Intl.Segmenter('th', { granularity: 'word' }).segment(run)) if (w.isWordLike) thai++;
+    return thai + txt.replace(CJK, ' ').replace(THAI, ' ').split(/\s+/).filter((w) => /[\p{L}\p{N}]/u.test(w)).length;
+  }
+
   function blockOf(node, tile) {
     let el = node.parentElement;
     while (el && el !== tile) {
       const d = getComputedStyle(el).display;
-      if (!/^inline$/.test(d)) return el;
+      if (!/^inline$/.test(d) && !isMark(el)) return el;           // a highlight is part of its headline
       el = el.parentElement;
     }
     return tile;
@@ -84,7 +97,7 @@
       for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) ink[y * cols + x] = 1;
     };
 
-    let words = 0; const sizeAt = []; const blocks = new Map(); const accents = new Set(); let marks = 0; let images = 0;
+    let words = 0, cjk = 0; const cut = new Set(); const sizeAt = []; const blocks = new Map(); const accents = new Set(); let marks = 0; let images = 0;
     const tw = document.createTreeWalker(t, NodeFilter.SHOW_TEXT);
     let n;
     while ((n = tw.nextNode())) {
@@ -95,11 +108,16 @@
       const cs = getComputedStyle(p);
       if (cs.visibility === 'hidden' || cs.display === 'none') continue;
       const rg = document.createRange(); rg.selectNodeContents(n);
-      for (const q of rg.getClientRects()) if (q.width > 0.5) paint(q);
-      const fs = Math.round(parseFloat(cs.fontSize)); sizeAt.push([blockOf(n, t), fs]);
+      const fs = Math.round(parseFloat(cs.fontSize));
+      for (const q of rg.getClientRects()) if (q.width > 0.5) {
+        paint(q);
+        // a line's box is taller than its letters, so top and bottom get some slack
+        if (!p.closest('[data-field]') && (q.left < box.left - 1 || q.right > box.right + 1 || q.top + fs * 0.25 < box.top || q.bottom - fs * 0.15 > box.bottom)) cut.add(txt.slice(0, 30));
+      }
+      sizeAt.push([blockOf(n, t), fs]);
       const fam = family(cs.color); if (isAccent(fam, surface)) accents.add(fam);
       if (isChrome(p)) continue;
-      if (!p.closest('[data-marker], [data-source]')) words += txt.split(' ').filter((w) => /[\p{L}\p{N}]/u.test(w)).length;
+      if (!p.closest('[data-marker], [data-source]')) { words += wordsIn(txt); cjk += (txt.match(CJK) || []).length; }
       const b = p.closest('[data-source]') || blockOf(n, t);
       const key = b.parentElement === t ? b : b;
       blocks.set(key, true);
@@ -131,7 +149,7 @@
       }
       groups.add(key);
     }
-    const elements = groups.size + images;
+    const elements = groups.size + images; words += Math.ceil(cjk / 2);
     let inked = 0; for (const v of ink) inked += v;
     const quiet = Math.round(100 * (1 - inked / ink.length));
     host.remove();
@@ -149,6 +167,7 @@
       elements, words, sizes: s.length, sizeList: s.join('/'), marks, accents: accents.size, accentList: [...accents].join('+') || '—', quiet,
     };
     const fails = [];
+    if (cut.size) fails.push(`text past the tile edge: ${[...cut].map((x) => `“${x}”`).join(', ')}`);
     if (row.elements > BUDGET.elements) fails.push(`elements ${row.elements}>${BUDGET.elements}`);
     if (row.words > BUDGET.words) fails.push(`words ${row.words}>${BUDGET.words}`);
     if (row.sizes > BUDGET.sizes) fails.push(`sizes ${row.sizes}>${BUDGET.sizes}`);

@@ -2,7 +2,7 @@
 
 Copy-paste templates for generating brand-consistent imagery with AI tools (Midjourney, DALL·E, Stable Diffusion, etc.). Use these as your starting prompt and fill in the bracketed values.
 
-> **Deciding *whether and how* to source an image — generate vs. ask the user vs. labelled placeholder, the capability check, and the Hoffman house *illustration* style — is [`IMAGERY.md`](./IMAGERY.md). This file is the prompt library you reach for once you've decided to generate.**
+> **Deciding *whether and how* to source an image — generate vs. ask the user vs. house photo (mood only) vs. labelled placeholder, the capability check, and the Hoffman house *illustration* style — is [`IMAGERY.md`](./IMAGERY.md). This file is the prompt library you reach for once you've decided to generate.**
 
 > **⚠ Image models can't typeset.** Midjourney / DALL·E / Stable Diffusion garble real words — never ask them to render your headline, series number, or labels. Generate the **imagery / background only**, then set ALL type in the deck (HTML or PPTX). The type specs in the blocks below describe what to set in the **deck layer** — they are not instructions to bake text into the picture.
 
@@ -156,7 +156,7 @@ Length: [...]
 
 ## Photography (placeholder `__prompt` seeds)
 
-> These are **photography** seeds (real people, teams, offices). For flat-editorial **illustration** — concepts and metaphors — use the **Hoffman house illustration style** in `IMAGERY.md`, not these.
+> These are **photography** seeds (people at work, offices, streets). A generated photo sets a mood; it never stands for our real team, office, event or client (`IMAGERY.md`). For flat-editorial **illustration** — concepts and metaphors — use the **Hoffman house illustration style** in `IMAGERY.md`, not these.
 
 Every `.tha-placeholder` for a photo carries a `__prompt` — one or two sentences an image generator can run with. Build it from this template:
 
@@ -225,7 +225,7 @@ spec. A moodboard that only shows one of them is not showing the brand.
 | Category | What it is | Technical |
 |---|---|---|
 | **Digging Stories** | The work. 2–5 people, diverse, discussion in the office. Professional but approachable. | Medium shot · eye level · **f/4–f/5.6** · natural lighting |
-| **HA Moments** | The culture. "We're sharing our lives, having fun together." Office activity, celebration, family. **Phone-shot is explicitly allowed.** | Natural lighting · candid |
+| **HA Moments** | The culture. How a good day at work feels: activity, celebration, family. Nobody posing. **For our own moments, use real phone photos.** | Natural lighting · candid |
 | **Storyteller · Business** | Portrait. Emotion, confidence. Different coloured clothes encouraged. | **50–80mm · f/5.6 · loop lighting** · eye level · **solid studio backdrop** |
 | **Storyteller · Creative** | Portrait. Fun, personality, accessories, posing differently. | Same, with creative posing |
 
@@ -304,7 +304,7 @@ Two things that give a fake away instantly: **a blazer on a tropical pavement at
 noon**, and **legible signage** — generated lettering is always gibberish, so ask
 for script *distant and out of focus*.
 
-The finished shots are in `assets/photography/cities/`, one per office.
+The finished shots are in `assets/photography/cities/`, one per office city. They were generated from these notes, so none shows a real Hoffman office or its staff.
 
 ---
 

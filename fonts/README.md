@@ -7,9 +7,9 @@ Self-hosted brand typefaces for The Hoffman Agency. Drop-in for any project that
 ## What's in this folder
 
 This folder self-hosts the two primary brand families. `colors_and_type.css`
-also imports JetBrains Mono, M PLUS 2, and Noto Sans from Google Fonts for
+also imports JetBrains Mono, M PLUS 2 and the Noto Sans fonts from Google Fonts for
 utility and multilingual support. If a deck, document, or client handoff must
-render fully offline with mono or CJK text, self-host those families too and
+render fully offline with mono text or another language, self-host those families too and
 replace the `@import` in `colors_and_type.css`.
 
 ### Poppins — sans-serif workhorse
@@ -43,7 +43,22 @@ In practice, Libre Baskerville is used **italic only**, as the emphasis (a key w
 
 ## Web / HTML
 
-This is the only case the `@font-face` blocks in `colors_and_type.css` solve on their own. Link `colors_and_type.css`; the browser loads the `.ttf` files from this folder. Poppins is the workhorse for structure + body; `<em>` maps to Libre Baskerville Italic for the emphasis move (a key word or short phrase), inside `<body class="tha">` or `.tha-scope`. Nothing else to do.
+This is the only case the `@font-face` blocks in `colors_and_type.css` solve on their own. Link `colors_and_type.css`; the browser loads the `.ttf` files from this folder. Poppins is the workhorse for structure + body; `<em>` maps to Libre Baskerville Italic for the emphasis move (a key word or short phrase), inside `<body class="tha">` or `.tha-scope`. Nothing else to do in English.
+
+### Other languages
+
+Set the language on the page and the fonts follow. A browser downloads only the characters the page uses.
+
+| On `<html>` | Language | Font beside Poppins |
+|---|---|---|
+| `lang="ja"` | Japanese | M PLUS 2 |
+| `lang="ko"` | Korean | Noto Sans KR |
+| `lang="zh-Hant"` | Traditional Chinese | Noto Sans TC |
+| `lang="zh-Hans"` | Simplified Chinese | Noto Sans SC |
+| `lang="th"` | Thai | Noto Sans Thai |
+| `lang="vi"` | Vietnamese | Noto Sans **instead of** Poppins, which lacks most Vietnamese letters |
+
+Libre Baskerville has no Japanese, Korean, Chinese or Thai letters, and those scripts have no italic. There the emphasis is upright, in the headline's own font and weight, and marked by colour. For a few words in another script inside an English page, use `var(--font-jp)` or `var(--font-cjk)`. For PowerPoint, see `POWERPOINT.md`.
 
 ---
 
@@ -57,7 +72,7 @@ The fix is per-environment:
 
 **PowerPoint on Windows** — install via right-click → *Install for all users* (all Poppins weights + both Libre Baskerville variable fonts). Set the theme fonts to Poppins. Then **embed**: File → Options → Save → *Embed fonts in the file* → *Embed all characters* (safest for downstream editing). Verify the saved package actually contains the embedded font parts.
 
-**AI / automated PowerPoint generation** (python-pptx, Apps Script, conversion tools) — the theme fonts and every text run must declare `Poppins` explicitly; setting a bold flag is not the same as `Poppins SemiBold`. Libre Baskerville Italic only on the emphasis word / pull-quote. The generation host must have the fonts available, or the tool must embed them, or it must **disclose** that it cannot preserve them — never silently substitute. Run the preflight + finished-file test below.
+**AI / automated PowerPoint generation** (python-pptx, Apps Script, conversion tools) — the theme fonts and every text run must declare `Poppins` explicitly; setting a bold flag is not the same as `Poppins SemiBold`. Libre Baskerville Italic only on the emphasis word / pull-quote. That is for English: in Japanese, Korean, Chinese, Thai and Vietnamese the script sets the font, the bold flag and the emphasis as the table in `POWERPOINT.md` Section 1 says, so don't undo it. The generation host must have the fonts available, or the tool must embed them, or it must **disclose** that it cannot preserve them — never silently substitute. Run the preflight + finished-file test below.
 
 **Embedding & handoff** — a `.pptx` handed to a client who may lack the fonts should have fonts embedded (Windows, above) or be delivered as a PDF / flat-image export. Confirm embedding by inspecting the package for the font parts; don't assume. **Never include `references/` in a handoff.**
 

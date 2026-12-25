@@ -21,6 +21,40 @@ Everything that's changed in the Hoffman design system, newest first.
 > If one rule landed in several files, list every file. Versioning rules:
 > `CONTRIBUTING.md` → Versioning.
 
+## 2026-12-25 — Clearer start, corrected samples, Asian languages, honest photos, automatic checks (v3.3.1 → v3.4.0)
+
+Takeo Apitzsch: "Is there anything else we could improve?" A review found faults in five areas. Shown the list, he answered: "Ok do it."
+
+### What an assistant reads first — `LLM_ENTRYPOINT.md`, `AGENTS.md`, `SKILL.md`, `INTAKE.md`, `README.md`, `DESIGN.md`
+- `LLM_ENTRYPOINT.md` Section 2 is now one table: each colour with its code, its CSS names, the type that passes on it and the logo to use. Below it are the rules for corners, gradients, shadows, type and marks. The deck samples that differ are named.
+- The short deck has a class for each colour. A web deck keeps loading from the live site, so the guide says to send a PDF as well.
+- The row for the job in `LLM_ENTRYPOINT.md` Section 1 decides what to read. The reading lists in `AGENTS.md` are gone; it still wins where files disagree. The notes on how emoji are stored moved to `assets/emoji/README.md`.
+- `colors_and_type.css`: `--tha-lavender` and `--tha-cyan` work. They used to give a white slide. `--tha-violet` and `--tha-aqua` stay.
+
+### Samples — `templates/deck/Deck.dc.html`, `templates/social-tile/SocialTile.dc.html`, `templates/one-pager/OnePager.dc.html`, `LAYOUTS.md`
+- Every deck layout meets the type floors: titles 64px or more, body 30px or more. L10, L24 and L52 to L57 keep their sizes on purpose.
+- Picture slots keep their padding inside their own size, so photos no longer overlap. With `is-filled`, a picture fills the slot, as an `<img>` or as a background.
+- The lime highlight no longer cuts the line above it (tile 01, L29, L58). The L41 ring draws its own percentage. L52, L55 and L57 no longer collide. L03 uses icons, the L30 line is faded, and the L46 headline is lime.
+- L41 holds sample figures, marked as such. L16, L29, tile 07 and the one-pager say "Full Name" in place of a person. The PowerPoint sample chart matches L41.
+- The guidelines deck and the website sample said seven offices. They now say sixteen.
+
+### Other languages — `colors_and_type.css`, `POWERPOINT.md`, `templates/powerpoint/*`, `fonts/README.md`
+- `<html lang="ja|ko|zh-Hant|zh-Hans|th|vi">` switches the fonts, headline line height, letter spacing and Korean line breaks. The emphasised word stays upright in the headline's weight, because these scripts have no italic. Thai is Noto Sans Thai. Vietnamese is Noto Sans throughout, italic included.
+- The Google Fonts list asks for weight ranges, which cuts it from about 500 KB to 150 KB.
+- The script in `POWERPOINT.md` has a `LANG` setting. Titles used to come out thin in these languages. The PowerPoint theme names their fonts. English output is unchanged.
+
+### Photographs — `assets/photography/README.md`, `IMAGERY.md`, `CHECKLIST.md`, `ANTI_PATTERNS.md`, `slides/Hoffman Brand Guidelines*.html`, `templates/brand-tour/BrandTour.dc.html`
+- The 49 house photos are AI-generated, and the guides, the guidelines deck and the brand tour now say so: for mood only, never shown as our team, our office, an event or a client.
+- House photos come before a placeholder. The advice to take a stock photo from Unsplash is gone.
+
+### Checks — `tools/check_repo.js`, `.github/workflows/check.yml`, `.gitignore`, `tools/title_check.js`, `tools/title_check.py`, `tools/tile_count.js`, `tools/sync_bundle.js`, `CONTRIBUTING.md`, `HANDOVER.md`
+- New `tools/check_repo.js`, which GitHub runs on every change: private files, links and live addresses, the version, the bundle, the counts, page language, and whether the main pages open. On Mondays it also tests the live site.
+- `.gitignore` leaves out `references/`, office files, PDF, CSV, archives and password files, apart from the two PowerPoint templates.
+- `title_check.py` reported PASS without measuring a heading. It now fails when it finds none. Both title checks know the language fonts and one-pagers. `tile_count.js` counts Japanese, Chinese and Thai, and fails text that passes the tile edge.
+- `sync_bundle.js` names the file and line of an error, and works with Windows line endings.
+
+Minor: new languages, a new tool and a new check. No colour, component or layout code was removed, and English pages look the same apart from the samples above.
+
 ## 2026-12-24 — Every template shows hello@hoffman.com and hoffman.com (v3.3.0 → v3.3.1)
 
 The deck and the one-pager gave a different address from the website and the brand tour. Asked which to show, Takeo Apitzsch chose: "Use hoffman.com".

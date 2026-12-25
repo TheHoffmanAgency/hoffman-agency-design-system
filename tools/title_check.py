@@ -5,9 +5,10 @@ install at all: paste it into any browser's console, or load it with data-auto u
 Chrome (usage at the top of that file). This runner exists so a build can fail automatically.
 
 Usage: python3 tools/title_check.py deck.html        (`py` instead of `python3` on Windows) [--selector "h1,h2,h3,.title"]
-       exit 1 on any heading that wrapped on its own, or when a fallback font rendered the page.
+       exit 1 on any heading that wrapped on its own, when a fallback font rendered the page, when the
+       page's lang does not match its text, or when no heading was measured.
 Needs: python3 -m pip install -r tools/requirements.txt && python3 -m playwright install chromium
-Render with the system fonts installed (Poppins incl. ExtraBold, Libre Baskerville Italic) or the
+Render with the system fonts installed or loaded (Poppins incl. ExtraBold, Libre Baskerville Italic) or the
 result is meaningless; the runner reports fallback fonts and fails on them.
 """
 import asyncio, os, pathlib, sys
@@ -37,14 +38,14 @@ async def main():
     async with async_playwright() as p:
         b = await p.chromium.launch(); pg = await b.new_page(viewport={'width': 1920, 'height': 1080})
         await pg.goto(url); await pg.wait_for_timeout(1500)
+        await pg.evaluate('document.fonts.ready.then(() => 0)')   # other languages load their fonts late
         await pg.evaluate(js)
-        res = await pg.evaluate('(sel) => window.__titleCheckMeasure(sel || undefined)', sel)
+        res = await pg.evaluate('(sel) => window.__titleCheckMeasure(sel)', sel)
         await b.close()
     for t in res['rows']:
         print(f"{t['slide']:02d} {t['tag'][:16]:16} {t['px']:>4}px lines={t['lines']} brs={t['brs']} widest={t['widest']:>4}/{t['measure']:<4} {t['flag']:9} {t['text']}")
-    print(f"headings that wrapped on their own: {res['wrapped']}")
-    if res['fallbackFonts']:
-        print(f"FALLBACK FONTS IN USE: {', '.join(res['fallbackFonts'])} — install Poppins + Libre Baskerville Italic and re-run")
+    print(f"headings measured: {len(res['rows'])}  ·  wrapped on their own: {res['wrapped']}")
+    for n in res['notes']: print(n)
     print('title check: ' + ('PASS' if res['ok'] else 'FAIL'))
     sys.exit(0 if res['ok'] else 1)
 

@@ -25,7 +25,7 @@ The visual system does not change in PowerPoint. Fonts, palette, the italic-emph
 - **Finding a layout:** names carry the code and the surface (`L02 Section · teal`, `L28 Split · navy, image left`). `templates/powerpoint/Hoffman-layouts.jpg` shows them all; `potx-index.json` lists every placeholder and its word cap.
 - **Coverage:** 20 of the 56 codes. The eleven in `coreForKnowledgeWorkers`, plus L09, L11, L24, L27, L29, L32, L45, L58 and L59, and three uncoded utilities (chart + takeaway, title only, blank). For any other layout use Path B (or Path A in Claude Design).
 - **Text does not shrink to fit.** If copy overflows a placeholder, cut words or split the slide; never reduce the size.
-- **The emphasis word is set by hand:** Libre Baskerville, Italic, not bold, in the surface's accent colour. The example slides show it.
+- **The emphasis word is set by hand:** Libre Baskerville, Italic, not bold, in the surface's accent colour. The example slides show it. In Japanese, Korean, Chinese, Thai and Vietnamese it looks different: see "Another language" below.
 - **One full-strength Storyline per deck** (Section 5): `L01 Cover · navy` carries it, so `L30 Closing · navy` carries the faded line. Use `L30 Closing · navy, Storyline` only when the cover does not.
 - Sections 3 to 9 still apply to the finished file. The template meets checks 2 to 4 and 6 to 8 by construction; the rest depend on what goes into it.
 - **Rebuild, never hand-edit:** `python3 tools/build_powerpoint_template.py` regenerates the `.potx`, the `.pptx` copy, their index and nothing else.
@@ -40,6 +40,10 @@ This script clears the example slides and adds two of your own:
 import copy, re
 from pptx import Presentation
 from pptx.dml.color import RGBColor
+from pptx.opc.constants import RELATIONSHIP_TYPE as RT
+from pptx.oxml.ns import qn
+
+LANG = 'en'   # or ja, ko, zh-Hant, zh-Hans, th, vi: see "Another language" below. Leave 'en' for German, French, Indonesian and so on
 
 prs = Presentation('Hoffman.pptx')
 layouts = {layout.name: layout for layout in prs.slide_layouts}
@@ -49,8 +53,27 @@ for item in list(prs.slides._sldIdLst):
     prs.part.drop_rel(item.rId)
     prs.slides._sldIdLst.remove(item)
 
+if LANG != 'en':
+    code, font = {'ja': ('ja-JP', 'M PLUS 2'), 'ko': ('ko-KR', 'Noto Sans KR'), 'zh-Hant': ('zh-TW', 'Noto Sans TC'),
+                  'zh-Hans': ('zh-CN', 'Noto Sans SC'), 'th': ('th-TH', 'Noto Sans Thai'), 'vi': ('vi-VN', 'Noto Sans')}[LANG]
+    # Name the font in the theme, so charts, tables and new text boxes follow. Poppins lacks most Vietnamese letters.
+    theme = prs.slide_master.part.part_related_by(RT.THEME)
+    theme._blob = re.sub('<a:(%s) typeface="[^"]*"' % ('latin|ea|cs' if LANG == 'vi' else 'ea|cs'),
+                         r'<a:\1 typeface="%s"' % font, theme.blob.decode()).encode()
+    for layout in prs.slide_layouts:
+        for style in layout._element.iter(qn('a:defRPr')):
+            latin = style.find(qn('a:latin'))
+            if latin.get('typeface')[0] != '+':                # ExtraBold, SemiBold and Baskerville: Latin letters only
+                style.set('b', '1' if 'Poppins' in latin.get('typeface') else '0')
+                latin.set('typeface', '+mj-lt')
+            if LANG != 'vi':                                   # no italic and no tight letter spacing in the other scripts
+                style.set('i', '0')                            # and no letter spacing at all in Thai
+                style.set('spc', '0' if LANG == 'th' else str(max(int(style.get('spc', 0)), 0)))
+        for lines in layout._element.iter(qn('a:spcPct')):     # titles set tight for English collide in these scripts
+            lines.set('val', str(max(int(lines.get('val')), 110000 if LANG == 'th' else 100000)))
+
 def add(layout, accent, text, images={}, notes=''):
-    """text and images are {placeholder idx: value}. *word* is the italic emphasis, | a line break,
+    """text and images are {placeholder idx: value}. *word* is the emphasis, | a line break,
     a new line a new paragraph, and a tab at its start one level down."""
     slide = prs.slides.add_slide(layouts[layout])
     for ph in list(slide.placeholders):
@@ -69,8 +92,14 @@ def add(layout, accent, text, images={}, notes=''):
                             run = para.add_run()
                             run.text = piece
                             if j % 2:
-                                run.font.name, run.font.italic, run.font.bold = 'Libre Baskerville', True, False
                                 run.font.color.rgb = RGBColor.from_string(accent)
+                                if LANG == 'en':
+                                    run.font.name, run.font.italic, run.font.bold = 'Libre Baskerville', True, False
+                                elif LANG == 'vi':
+                                    run.font.italic = True   # elsewhere colour alone marks the word
+                if LANG != 'en':
+                    for item in [run._r.get_or_add_rPr() for run in para.runs] + [para._p.get_or_add_endParaRPr()]:
+                        item.set('lang', code)
         else:
             ph._element.getparent().remove(ph._element)   # an unused placeholder shows as an empty box
     for ph in slide.slide_layout.placeholders:            # python-pptx leaves the page number out
@@ -89,6 +118,7 @@ prs.save('deck.pptx')
 - **A chart or table** (`Chart + takeaway`, `L24`): leave placeholder 1 out and draw at its size, as below. Set the colours yourself: the defaults are lime bars on paper and white text on lime, and both fail contrast.
 - **Pictures** go into the placeholder with `images={20: 'photo.jpg'}`, which crops them to fit instead of stretching. The house photos are listed in `assets/photography/README.md`.
 - **Fonts**: you can build without them installed, because the file keeps their names. You need them only to render and check. The file doesn't carry them, so tell the person to install Poppins and Libre Baskerville (both free on Google Fonts) before opening it.
+- **Not in English?** Set `LANG`: see "Another language" below.
 - Then run Section 9 on the saved file.
 
 A chart, before `prs.save`:
@@ -117,6 +147,26 @@ For a table, call `slide.shapes.add_table(rows, columns, box.left, box.top, box.
 table._tbl.tblPr[0].text = '{073A0DAA-6AF3-43AB-8588-CEC1D06C72B9}'
 ```
 
+### Another language
+
+Set `LANG` at the top of the script. Language code, fonts, bold titles, line height, letter spacing and the emphasis word then follow by themselves. Languages that Poppins covers, such as German, French, Indonesian and Malay, stay on `en`.
+
+| `LANG` | Language | Font | Emphasis word |
+|---|---|---|---|
+| `ja` | Japanese | M PLUS 2 | Upright, in the title's own weight and the accent colour |
+| `ko` | Korean | Noto Sans KR | The same |
+| `zh-Hant`, `zh-Hans` | Traditional, Simplified Chinese | Noto Sans TC, Noto Sans SC | The same |
+| `th` | Thai | Noto Sans Thai | The same |
+| `vi` | Vietnamese | Noto Sans for every letter | Italic, in Noto Sans |
+
+- **Latin letters and numbers** stay Poppins, in Bold instead of ExtraBold so they match the letters beside them.
+- **The person who opens the file needs the font.** The file names it but doesn't carry it. Tell them to install it with Poppins (all free on Google Fonts). Without it PowerPoint shows their system's font: still bold and readable, but lines can break elsewhere.
+- **Send a PDF as well** when the deck goes to a client or to anyone who may not install fonts. Export it on a machine that has them.
+- **Title length:** Chinese, Japanese and Korean characters are about as wide as the type is high, so count characters, not words. A line holds 10 on the cover, 11 on a section slide and 18 in a full-width content title. Narrower titles hold less: 4 on L45, 5 on L03, 7 on L08 with an image, 9 on L27, 10 on L28, L30 and L47, 12 on L09 and the other L08, 13 on L46. Set the breaks with `|`.
+- **Title height:** titles in all six languages are taller than in English. Keep them to two lines on the cover, on L27, L47 and L59, and above columns, a table or a chart. A third line runs into the eyebrow, the page number or the content, or off the slide.
+- **On `L01 Cover · navy`** keep the emphasis word in the left half. Further right it runs over the lime Storyline.
+- **By hand in PowerPoint:** `Poppins ExtraBold` and `Poppins SemiBold` are heavy for Latin letters only. Set that text to Poppins with Bold on, and its line spacing to 1.0 (Thai 1.1, with the character spacing on Normal). For Vietnamese, first change the theme fonts to Noto Sans (Design ▸ Variants ▸ Fonts), then use Noto Sans with Bold on: Poppins lacks the letters. Mark the emphasis word as in the table above, not in Libre Baskerville.
+
 ### Path A — export the HTML deck to PPTX (Claude Design only)
 
 Build the deck as HTML from `templates/deck/Deck.dc.html` following all slide rules, then export to **editable** PPTX. This works well in Claude Design because the layout, type scale, palette, logo geometry and image proportions are already correct on the canvas, and the export emits native PowerPoint text boxes, shapes and images.
@@ -138,12 +188,16 @@ For a layout the template lacks, or a tool that can't open it. Where you can, st
 
 The most common structural failure is a deck that is *painted* to resemble Hoffman (hard-coded hex on individual shapes) while the underlying Office theme stays generic (`ChatGPT` / `Calibri`). Any new text box a user adds then defaults to Calibri, off-palette. **Set the theme itself.**
 
-Theme font scheme — **major and minor Latin both `Poppins`**:
+Theme font scheme — **major and minor Latin both `Poppins`**, with a font for each other script (`minorFont` is the same):
 
 ```
-<a:majorFont><a:latin typeface="Poppins"/></a:majorFont>
-<a:minorFont><a:latin typeface="Poppins"/></a:minorFont>
+<a:majorFont><a:latin typeface="Poppins"/><a:ea typeface=""/><a:cs typeface="Noto Sans Thai"/>
+  <a:font script="Jpan" typeface="M PLUS 2"/><a:font script="Hang" typeface="Noto Sans KR"/>
+  <a:font script="Hans" typeface="Noto Sans SC"/><a:font script="Hant" typeface="Noto Sans TC"/>
+  <a:font script="Thai" typeface="Noto Sans Thai"/><a:font script="Viet" typeface="Noto Sans"/></a:majorFont>
 ```
+
+`ea` stays empty in the template, so PowerPoint picks from the list. A deck in one language names its font there, as the script in Section 1 does.
 
 Theme colour scheme (map Office slots → Hoffman tokens):
 
@@ -176,6 +230,7 @@ Requirements:
 
 - **Poppins is the default for all PowerPoint text** — set it as the theme major+minor font, and use the correct family/weight (e.g. `Poppins SemiBold`) rather than only a bold flag where the tool allows.
 - **Libre Baskerville Italic is used only for the approved emphasis word or pull-quote.** Never upright Libre Baskerville for body or display.
+- **In Japanese, Korean, Chinese, Thai and Vietnamese**, bold and emphasis follow "Another language" in Section 1 instead.
 - A fallback is allowed only for emergency compatibility, and it must be **disclosed, never silently substituted**.
 
 **Preflight (before generating):** confirm Poppins and Libre Baskerville Italic are available to the authoring tool; render a short specimen if availability is uncertain; **stop** if the tool cannot preserve the fonts and no fallback has been authorised.
@@ -261,14 +316,14 @@ A contact sheet shows rhythm; it does not prove compliance. **Render every slide
 
 Run against the **finished file**, not the source used to make it. (These are also in `CHECKLIST.md` under "Finished PowerPoint file".)
 
-**Precondition — the render has to be real.** A contact sheet or screenshot counts as evidence only when the renderer has Poppins (including ExtraBold) and Libre Baskerville Italic installed; LibreOffice without them substitutes fonts that wrap differently, and the sheet then hides mid-phrase title breaks and dead lower thirds (that is how one client deck shipped). Check `fc-list` for both families before rendering, and stamp any sheet rendered without them "FONTS MISSING — NOT EVIDENCE".
+**Precondition — the render has to be real.** A contact sheet or screenshot counts as evidence only when the renderer has Poppins (including ExtraBold), Libre Baskerville Italic and the font of the deck's language installed; LibreOffice without them substitutes fonts that wrap differently, and the sheet then hides mid-phrase title breaks and dead lower thirds (that is how one client deck shipped). Check `fc-list` for each family before rendering, and stamp any sheet rendered without them "FONTS MISSING — NOT EVIDENCE".
 
 **Hard checks — fail the deck:**
 
 1. File opens; slide count is as expected.
 2. Slide size is 16:9 (13.333in × 7.5in / 1920×1080).
 3. Theme colours match the Hoffman palette (Section 2).
-4. Theme fonts are Poppins (major + minor).
+4. Theme fonts are Poppins (major + minor); Noto Sans in a Vietnamese deck.
 5. No unintended fallback font (Calibri / Aptos / Arial) in any slide text run.
 6. Only approved logo files are used.
 7. Every logo's aspect ratio is within 1% of the manifest ratio.
@@ -289,7 +344,7 @@ Run against the **finished file**, not the source used to make it. (These are al
 - Presenter-mode visible word count above 15.
 - More than ~7 visual groups on a slide.
 - Excessive rounded rectangles (square corners are the default).
-- A headline with no Libre Baskerville Italic emphasis word.
+- A headline with no Libre Baskerville Italic emphasis word (Japanese, Korean, Chinese, Thai and Vietnamese follow Section 1 instead).
 - A layout code whose structure doesn't match its manifest contract.
 
 > `tools/title_check.js` covers check 17 on the HTML before export, in any browser with no install (`tools/title_check.py` is the CI runner). A validator for checks 1–13 and 16 exists in another deck project but is not part of this system yet, so until it lands in `tools/`, run those checks by hand against the finished file. When automated, it should inspect the OOXML package (theme fonts/colours, `<a:off>/<a:ext>` on logo pictures vs. the manifest ratios, picture source vs. displayed size, connector geometry) and report per-check pass/fail.
@@ -298,7 +353,7 @@ Run against the **finished file**, not the source used to make it. (These are al
 
 ## 10. Copy-ready rule block (summarised in `AGENTS.md` Section 13)
 
-> **Native PowerPoint rule.** When the requested output is `.pptx`, start from `templates/powerpoint/Hoffman.pptx` and fill its layouts; when hand-building a layout it lacks, use this file + the two manifests as the implementation source. Do not rebuild the theme, brand chrome or common layouts from scratch. Confirm Poppins + Libre Baskerville Italic are available to the creation environment before authoring — font files in this repo is not sufficient — and set the PowerPoint **theme** fonts to Poppins. Use logos only through the asset manifest or master elements: preserve the approved ratio, lock it, choose the variant the background requires, and keep content outside the protected clearspace. Named layouts are contracts — preserve the structure or pick another layout. Every arrow must visibly connect a source and target. If no approved image is available, use the Hoffman placeholder — never stretch or pixelate. Validate and render the finished `.pptx`; do not deliver with fallback fonts, distorted logos, a wrong logo variant, protected-area collisions, stretched images or disconnected arrows.
+> **Native PowerPoint rule.** When the requested output is `.pptx`, start from `templates/powerpoint/Hoffman.pptx` and fill its layouts; when hand-building a layout it lacks, use this file + the two manifests as the implementation source. Do not rebuild the theme, brand chrome or common layouts from scratch. Confirm Poppins + Libre Baskerville Italic are available to the creation environment before authoring — font files in this repo is not sufficient — and set the PowerPoint **theme** fonts to Poppins (Noto Sans in a Vietnamese deck). Use logos only through the asset manifest or master elements: preserve the approved ratio, lock it, choose the variant the background requires, and keep content outside the protected clearspace. Named layouts are contracts — preserve the structure or pick another layout. Every arrow must visibly connect a source and target. If no approved image is available, use the Hoffman placeholder — never stretch or pixelate. Validate and render the finished `.pptx`; do not deliver with fallback fonts, distorted logos, a wrong logo variant, protected-area collisions, stretched images or disconnected arrows.
 
 ---
 

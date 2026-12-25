@@ -13,7 +13,7 @@ A short list to run through before shipping any branded surface — slide, socia
 ## Before you build (intake)
 
 - [ ] **Intake run** (`INTAKE.md`): medium, Presenter/Document mode, audience/tone/language, colour direction and imagery choice confirmed; the one-line brief was restated back
-- [ ] **Imagery decided** (`IMAGERY.md`): generate / user-supplies / labelled placeholder chosen up front — not left to chance mid-build
+- [ ] **Imagery decided** (`IMAGERY.md`): generate / user-supplies / house photo (mood only) / labelled placeholder chosen up front — not left to chance mid-build
 - [ ] **Built inside the system**: `colors_and_type.css` + `_ds_bundle.js` loaded (HTML only; a `.pptx` starts from `templates/powerpoint/Hoffman.pptx` instead), started from the medium's template, named layouts from `LAYOUTS.md` — no hand-authored bespoke chrome
 
 ## Content integrity — **HARD**
@@ -23,7 +23,8 @@ The brand promise is *earned* media. A deck or page that invents its evidence br
 - [ ] **Every number is real and traceable** — statistics, percentages, prices, dates, counts, market sizes. The source sits in speaker notes, a footnote slot, or the build note. A number with no source is cut, not kept because it looks right
 - [ ] **No invented testimonials, quotes, named people, client names, logos, awards, press mentions or case-study results.** Real and supplied, or absent
 - [ ] **Unknown content is a visible, labelled placeholder** — the slot reads `[REAL DATA · what goes here · who supplies it]` in the surface itself (not a code comment), the same way an image slot reads `Type · Aspect · generate W×Hpx`. Never plausible-looking filler that could ship by accident
-- [ ] **Stock stand-in imagery carries a visible swap flag on the surface** (caption, corner tag or the placeholder hint) until the real photo lands. An unflagged stand-in is disguised as final (`IMAGERY.md`)
+- [ ] **No AI-generated photo is captioned or implied as our team, our office, an event or a client.** That includes all 49 house photos (`assets/photography/README.md`). Those subjects need real photos, and the person was told where a house photo is used (`IMAGERY.md`)
+- [ ] **A picture that stands in for a real one carries a visible swap flag on the surface** (caption, corner tag or the placeholder hint) until the real photo lands. An unflagged stand-in is disguised as final
 - [ ] **Qualifiers survive the edit** — "up to", "in pilot", "estimated", "n = 12" stay attached to the claim they qualify. Cutting the hedge is inventing a result (`SOUNDCHECK.md` → never present an inference as a verified result)
 - [ ] **Generated type matches the brief, word for word** — when an image model set any of the words (social path B, `AGENTS.md` Section 20), every word on the image was read against the brief or ledger. An added claim, a dropped headline or a changed figure is a FAIL here, not a typo
 - [ ] **Repeated figures are single-sourced** — the same number reads identically everywhere it appears (moved here from intake; it is a HARD check)
@@ -35,7 +36,8 @@ For LinkedIn / Instagram tiles and carousels (`AGENTS.md` Section 20). These are
 
 - [ ] **One idea per tile**, and the brief was written as a per-tile ledger before layout (`INTAKE.md`)
 - [ ] **≤ 4 content elements per tile** (eyebrow, headline, hero figure, support line, one list, one image)
-- [ ] **≤ 15 words per tile** — a figure is one word; chrome, list markers and attributions excluded
+- [ ] **≤ 15 words per tile** — a figure is one word; chrome, list markers and attributions excluded. Two Japanese or Chinese characters count as one word. Thai and Vietnamese counts run high, so up to 25 is fine there
+- [ ] **No text runs past the tile edge** — `tools/tile_count.js` fails the tile if it does
 - [ ] **≤ 3 type sizes + 1 hero per tile**, chrome included; nothing under 22px on a 1080 tile
 - [ ] **≤ 1 hand-drawn mark per tile**, highlights included
 - [ ] **One surface + one accent per tile**, surfaces rotating across the carousel
@@ -76,7 +78,7 @@ For `ui_kits/website/`, `ui_kits/app/` and any interactive HTML deliverable. Sta
 Run against the **exported file**, not the source that made it (`POWERPOINT.md Section 9`). Render every slide at full size — a passing screenshot is not proof.
 
 - [ ] File opens; slide count as expected; slide size **16:9** (13.333in × 7.5in / 1920×1080)
-- [ ] **Theme fonts are Poppins** (major + minor) — not Calibri/Aptos/Arial; theme colours match the Hoffman palette (`POWERPOINT.md Section 2`)
+- [ ] **Theme fonts are Poppins** (major + minor), or Noto Sans in a Vietnamese deck — not Calibri/Aptos/Arial; theme colours match the Hoffman palette (`POWERPOINT.md Section 2`)
 - [ ] No unintended **fallback font** in any text run; fonts embedded when portability requires it
 - [ ] Only approved logo files used; every logo's **aspect ratio within 1%** of `assets/asset-manifest.json` (set one dimension, derive the other, lock ratio)
 - [ ] **Logo variant matches surface** — paper/white/sand → 2-colour, **lime and cyan → 1-colour navy**, navy/purple/teal/lavender → 1-colour white
@@ -84,7 +86,7 @@ Run against the **exported file**, not the source that made it (`POWERPOINT.md S
 - [ ] No element spills off-canvas; no image **stretched** (displayed ratio ≈ source); no low-res image over-enlarged
 - [ ] Every diagram **arrow connects a visible source and target** — not open space, not an oversized textbox edge; workflows use L35
 - [ ] No unresolved image placeholder / production note; speaker notes present when Presenter mode requires them
-- [ ] Advisory: ≤3 type sizes/slide, ≤15 words/slide (Presenter), square corners default, headline carries its italic emphasis (word or phrase), layout code matches its manifest structure
+- [ ] Advisory: ≤3 type sizes/slide, ≤15 words/slide (Presenter), square corners default, headline carries its emphasis, a word or phrase (italic in English; for other languages see the table in `POWERPOINT.md` Section 1), layout code matches its manifest structure
 
 ## Confidentiality & export — **HARD**
 
@@ -92,7 +94,7 @@ Run against the **exported file**, not the source that made it (`POWERPOINT.md S
 
 ## Type
 
-- [ ] Headline is **Poppins** (700 or 800) with its **emphasis** — a key word *or* short phrase — in `<em>` → Libre Baskerville italic (chosen by meaning, not a fixed count; one emphasis per line, never scattered)
+- [ ] Headline is **Poppins** (700 or 800) with its **emphasis** — a key word *or* short phrase — in `<em>` → Libre Baskerville italic (chosen by meaning, not a fixed count; one emphasis per line, never scattered). Japanese, Korean, Chinese and Thai: upright and marked by colour. Vietnamese: Noto Sans italic
 - [ ] **The italic emphasis also carries a brand colour** where it helps it read (lime on navy, purple/teal on paper, navy on lime) — a WCAG-passing accent, not a monochrome serif; one coloured emphasis per headline (`AGENTS.md Section 10`)
 - [ ] No upright Libre Baskerville used as body or display
 - [ ] Sentence case on headings; UPPERCASE only on eyebrows (tracked at 0.14em)
@@ -106,12 +108,12 @@ Run against the **exported file**, not the source that made it (`POWERPOINT.md S
 - [ ] **Web only:** on-canvas palette respects 30/30/10/10/10/10 ratio (Navy / Lime / Lavender / Purple / Cyan / Teal). **Decks/docs are exempt** — a deck should move through the full palette (a different surface per section/theme); the only color gates on slides are WCAG contrast + one dominant color per slide.
 - [ ] Lead with **one dominant secondary** as the layout's (or slide's) mood; a second brand color may join as accent or type
 - [ ] **Cross-pair combinations are allowed** (e.g. cyan on purple, lime on teal) — *if* the pair clears WCAG (`preview/brand-color-pairings.html`)
-- [ ] Color-on-color type clears WCAG: **≥ 4.5 body, ≥ 3 large/bold** — never type-on-type below 3:1
-- [ ] **Display type is held to AAA (ratio ≥ 7), not AA** — when the pair is the *point* of a slide (a display headline, a statement word, a hero stat), passing AA is not enough: teal on aqua scores 5.96 and reads flat projected, purple on the same aqua scores 7.92 and carries it. Check `preview/brand-color-pairings.html`, which marks every pair on both bars (`AGENTS.md Section 7`)
+- [ ] Color-on-color type clears WCAG: **≥ 4.5 body, ≥ 3 large/bold** — never type-on-type below 3:1. One named exception: the coloured script letters on L50, where the acronym carries the meaning
+- [ ] **Display type is held to AAA (ratio ≥ 7), not AA** — when the pair is the *point* of a slide (a display headline, a statement word, a hero stat), passing AA is not enough: teal on aqua scores 5.96 and reads flat projected, purple on the same aqua scores 7.92 and carries it. Lavender and teal are the exceptions: navy on lavender (4.58) with the emphasised word in purple, white or paper on teal (7.11, 6.80) with the emphasised word in cyan. Check `preview/brand-color-pairings.html`, which marks every pair on both bars (`AGENTS.md Section 7`)
 - [ ] Colored **surfaces** use a WCAG-passing brand color as type — paper and navy aren't the only backgrounds (lime/cyan surface → navy type; navy/purple/teal surface → white/light type)
 - [ ] Lime text on white? → switched to `--fg-accent` (#687600, lime-600)
 - [ ] Text/background pair clears WCAG AA (≥ 4.5, or ≥ 3 for ≥24px) — check `preview/brand-contrast-matrix.html`; lime & cyan are backgrounds, never text on light
-- [ ] No gradients, no three-color washes, no glows — the only sanctioned blends are the L12 textured icon cards and the Brand Mark Studio's animated mark
+- [ ] No gradients, no three-color washes, no glows — the only sanctioned blends are the L12 textured icon cards, the rising line on L20 and the Brand Mark Studio's animated mark
 
 ## Surfaces
 
@@ -121,7 +123,7 @@ Run against the **exported file**, not the source that made it (`POWERPOINT.md S
 
 ## Imagery & placeholders
 
-- [ ] **Image workflow followed** (`IMAGERY.md`): capability checked → user asked (generate / supply / placeholder) → if generating, a reusable style prompt or the Hoffman house style was used; one image language across the piece
+- [ ] **Image workflow followed** (`IMAGERY.md`): capability checked → user asked (generate / supply / house photo / placeholder) → if generating, a reusable style prompt or the Hoffman house style was used; one image language across the piece
 - [ ] Imagery the AI can't place is a **labelled** `.tha-placeholder` (icon + `__label` + art-direction `__hint` + generator-ready `__prompt`) — never a bare grey box
 - [ ] Photo placeholder labels use the required format: `Type · Aspect · generate W×Hpx` (for example, `Portrait · 4:5 · generate 1080×1350px`)
 - [ ] Placeholder ratio matches the real asset (`--16x9` / `--1x1` / `--4x5` / `--icon`, etc.); `.on-dark` on navy
@@ -159,7 +161,7 @@ Run against the **exported file**, not the source that made it (`POWERPOINT.md S
 
 - [ ] Asymmetric grid preferred; content biased to 7–8 of 12 columns
 - [ ] Section padding ≥ 80px on desktop; 128px on hero blocks
-- [ ] Square corners (0–2px) by default; 6px only on form inputs; pill on tags only
+- [ ] Square corners (0–2px) by default; 6px only on form inputs; pill on tags only. No shadow on a card. The deck samples named in `LLM_ENTRYPOINT.md` Section 2 keep theirs
 - [ ] No frosted glass, no parallax, no scroll-jacking
 - [ ] **Slides only:** content **fills the frame** edge-to-edge — no dead whitespace, no 1240px/68ch web caps; imagery present by default; "restraint" = few elements scaled large, never small elements floating (see `AGENTS.md Section 0, Section 2`)
 - [ ] **Slides only:** default safe margin **~0.5″ (72px)**, not 0.9″; image-led layouts (cover, divider, statement, split, persona, photo + lists — the full list is `LAYOUTS.md` Part 6) **full-bleed** the image to ≥1 edge while the type half keeps the margin (see `AGENTS.md Section 2`, `LAYOUTS.md Part 6`)

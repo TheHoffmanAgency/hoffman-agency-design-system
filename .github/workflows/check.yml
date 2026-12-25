@@ -1,0 +1,53 @@
+# Checks every change, and once a week the live site. It only reads: no passwords, no write access.
+# What it looks for, and what to do when it fails: CONTRIBUTING.md, "The Automatic Check".
+name: Check the design system
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:       # the "Run workflow" button on the Actions tab
+  schedule:
+    - cron: '17 3 * * 1'   # every Monday, 03:17 UTC
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Files, links, counts and pages
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Get the repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1   # v7.0.1
+        with:
+          fetch-depth: 0   # all history, branches and tags: a private file that was only deleted is still public
+          persist-credentials: false
+
+      - name: Install the browser that opens the pages
+        continue-on-error: true   # the other checks must still run; the next step reports it
+        run: |
+          npm install --no-save --no-package-lock playwright@1.63.0
+          npx playwright install --with-deps --only-shell chromium
+
+      - name: Check the files and open the main pages
+        run: node tools/check_repo.js
+
+      - name: The live site and the raw documents answer
+        if: ${{ !cancelled() && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') }}
+        run: |
+          # Written out, because these are the addresses in the documents and in decks already sent.
+          site=https://thehoffmanagency.github.io/hoffman-agency-design-system
+          raw=https://raw.githubusercontent.com/TheHoffmanAgency/hoffman-agency-design-system/main
+          failed=0
+          for url in "$site/" "$site/colors_and_type.css" "$site/_ds_bundle.js" "$site/slides/deck-stage.js" \
+            "$site/templates/deck/Deck.dc.html" "$site/templates/deck/support.js" "$site/templates/powerpoint/Hoffman.pptx" \
+            "$raw/LLM_ENTRYPOINT.md" "$raw/AGENTS.md" "$raw/README.md"; do
+            if curl -fsSL --retry 3 --max-time 30 -o /dev/null "$url"; then
+              echo "answers: $url"
+            else
+              echo "::error title=Live site::$url does not open. Decks already sent load from there. Check that the repository is public, has its old name, and that Settings, Pages is on."
+              failed=1
+            fi
+          done
+          exit $failed

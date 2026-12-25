@@ -1,6 +1,8 @@
-# City photography — one shot per office
+# City photography — one scene per office city
 
-Sixteen outdoor street photographs, one for each office **hoffman.com itself
+**AI-generated, like every house photo.** They show the feel of a district, not our office, our staff or the exact street. Never caption one as a Hoffman office or a real place.
+
+Sixteen outdoor street scenes, one for each office **hoffman.com itself
 lists** (re-checked 2026-09-17). They exist because `AGENTS.md Section 3.5` says a
 slide about a market has to look like that market, and a generically modern office
 looks like nowhere.

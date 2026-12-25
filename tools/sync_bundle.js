@@ -28,6 +28,12 @@ const SCRIPTS = ['assets/emoji/fluent-emoji.js', 'slides/deck-stage.js', 'slides
 
 const Babel = require(path.join(ROOT, 'vendor', 'babel.min.js'));
 
+/* Name the file and line that is wrong. Node alone would print 3 MB of Babel's code first. */
+process.on('uncaughtException', e => { console.error(`${e.name}: ${e.message}`); process.exit(1); });
+
+/* Git on Windows writes other line endings; they are not a change. */
+const read = file => fs.readFileSync(file, 'utf8').replace(/\r\n/g, '\n');
+
 /* import { X } from './X.jsx' -> read X from the shared scope; export function X -> function X */
 function moduleToScope({ types: t }) {
   return {
@@ -69,7 +75,7 @@ function moduleToScope({ types: t }) {
 }
 
 function compile(file) {
-  const source = fs.readFileSync(path.join(ROOT, file), 'utf8');
+  const source = read(path.join(ROOT, file));
   const { code, metadata } = Babel.transform(source, {
     filename: file,
     presets: [['react', { runtime: 'classic' }]],
@@ -85,11 +91,11 @@ function compile(file) {
 }
 
 function compileScript(file) {
-  const { code } = Babel.transform(fs.readFileSync(path.join(ROOT, file), 'utf8'), { filename: file, sourceType: 'script', comments: true });
+  const { code } = Babel.transform(read(path.join(ROOT, file)), { filename: file, sourceType: 'script', comments: true });
   return `// ${file}\ntry { (() => {\n${code.trim()}\n})(); } catch (e) { __ds_ns.__errors.push({ path: ${JSON.stringify(file)}, error: String((e && e.message) || e) }); }\n`;
 }
 
-const before = fs.readFileSync(BUNDLE, 'utf8');
+const before = read(BUNDLE);
 const start = before.indexOf(`// ${SCRIPTS[0]}\n`);
 const end = before.indexOf('\n__ds_ns.', start);  /* first line of the export list */
 if (start < 0 || end < 0) throw new Error('_ds_bundle.js does not have the expected layout');

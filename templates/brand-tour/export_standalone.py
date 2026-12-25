@@ -81,6 +81,7 @@ def export():
     sa, sb = style_block(src)
     extra = [l for l in src[sa:sb].split('\n') if l.strip() not in donor_set and '@font-face' not in l and l.strip() not in ('<style>', '</style>')]
     head = head[:da] + '\n'.join(donor_lines[:-1] + extra + donor_lines[-1:]) + head[db:]   # donor block (it carries standalone-only CSS) + the template's new rules
+    head = re.sub(r'<html[^>]*>', lambda _: re.search(r'<html[^>]*>', src).group(0), head, count=1)   # the page language comes from the template
     # head: refresh the @template comment; register photos in the resource map
     desc = re.search(r'<!-- @template name="Interactive brand tour" description="[^"]*" -->', src).group(0)
     head = re.sub(r'<!-- @template name="Interactive brand tour" description="[^"]*" -->', lambda _: desc, head, count=1)

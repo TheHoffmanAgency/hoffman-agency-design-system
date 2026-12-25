@@ -1,5 +1,7 @@
 # House photos
 
+**These pictures are AI-generated.** The people are not Hoffman staff and the places are not our offices. Use them for mood. Never caption or imply one as our team, our office, an event or a client: use real photos for those. Tell the person when you used one, and which.
+
 Every photo in this folder, so you can pick one without a folder listing. In a page away from the repository, load it from the live site:
 
 `https://thehoffmanagency.github.io/hoffman-agency-design-system/assets/photography/` + the file name, for example `https://thehoffmanagency.github.io/hoffman-agency-design-system/assets/photography/team-conversation.jpg`
@@ -10,30 +12,30 @@ How photos should look, and prompts for new ones: `PROMPTS.md`. When to use one:
 
 | File | Shows | Size |
 |---|---|---|
-| `kitchen-laugh.jpg` | Three colleagues laughing in the office kitchen, from behind | 1024 × 1024 |
+| `kitchen-laugh.jpg` | Three people laughing in an office kitchen, from behind | 1024 × 1024 |
 | `notebook-close.jpg` | Hand writing in a navy notebook, coffee, lime sticky notes | 1024 × 1024 |
 | `office-at-dusk.jpg` | Dark office at dusk, one lamp on, city skyline | 1344 × 752 |
 | `office-environment.jpg` | Bright open-plan office, person walking in the distance | 1344 × 752 |
-| `open-plan-discussion.jpg` | Person sitting on a desk, talking with two colleagues | 1344 × 752 |
+| `open-plan-discussion.jpg` | Person sitting on a desk, talking with two others | 1344 × 752 |
 | `portrait-by-window.jpg` | Person standing at a window, looking down | 896 × 1120 |
 | `presenting-to-the-room.jpg` | Speaker in front of a seated audience | 1168 × 880 |
 | `product-in-context.jpg` | Hands using a phone at a desk, coffee and notebook | 1344 × 752 |
 | `reviewing-coverage.jpg` | Person leaning over printed pages on a table | 1344 × 752 |
 | `spokesperson-portrait.jpg` | Smiling studio portrait, beige jacket, mustard background | 896 × 1120 |
-| `team-conversation.jpg` | Colleague pointing at a screen while others discuss | 1344 × 752 |
-| `team-glass-wall-dusk.jpg` | Team placing sticky notes on a glass wall, daylight | 1344 × 752 |
+| `team-conversation.jpg` | Person pointing at a screen while others discuss | 1344 × 752 |
+| `team-glass-wall-dusk.jpg` | People placing sticky notes on a glass wall, daylight | 1344 × 752 |
 | `video-call.jpg` | Person in headphones waving at a video call | 1024 × 1024 |
 
-## Moments: the team being people
+## Moments: people away from their desks
 
 | File | Shows | Size |
 |---|---|---|
-| `moments/after-work.jpg` | Colleagues talking over drinks at a table | 1344 × 752 |
-| `moments/office-birthday.jpg` | Birthday cake, colleagues clapping | 1344 × 752 |
+| `moments/after-work.jpg` | People talking over drinks at a table | 1344 × 752 |
+| `moments/office-birthday.jpg` | Birthday cake, people clapping | 1344 × 752 |
 | `moments/one-to-one.jpg` | Two people talking across a small table | 1344 × 752 |
 | `moments/rooftop-selfie.jpg` | Group selfie on a rooftop, city behind | 1024 × 1024 |
-| `moments/team-lunch.jpg` | Team sharing food at a long table | 1344 × 752 |
-| `moments/welcoming-a-joiner.jpg` | Colleagues welcoming someone at a new desk | 1344 × 752 |
+| `moments/team-lunch.jpg` | People sharing food at a long table | 1344 × 752 |
+| `moments/welcoming-a-joiner.jpg` | Two people welcoming someone at a new desk | 1344 × 752 |
 
 ## Storyteller: studio portraits on brand colours
 
@@ -59,9 +61,9 @@ How photos should look, and prompts for new ones: `PROMPTS.md`. When to use one:
 | `still-life/tote-bag.jpg` | Canvas tote on a chair with books | 1344 × 752 |
 | `still-life/wall-print.jpg` | Framed print “Better ideas together.”, person walking past | 1344 × 752 |
 
-## Cities: one street per office
+## Cities: one street scene per office city
 
-All 1344 × 752. The office and district of each are in [`cities/README.md`](cities/README.md).
+All 1344 × 752, and generated like the rest: they show the feel of a district, not our office or the real street. The city and district of each are in [`cities/README.md`](cities/README.md).
 
 - `cities/bangkok-wireless-road.jpg`
 - `cities/beijing-cbd.jpg`

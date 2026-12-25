@@ -365,7 +365,7 @@ The palette has **two primaries doing structural work** and **four secondaries u
 
 **Two-surface model (pick one per surface, don't mix).** Elevation comes from a *page vs. raised* pairing, not from shadow: (a) the **default** — page is warm **Paper** (`{colors.neutral}`), raised cards are pure **White** (`{colors.neutral-strong}`); or (b) the **white theme** (`.tha-theme-white`) — page is pure **White**, raised cards are warm **Sand** (`{colors.neutral-sand}` #F1EFE7). Never sit a paper card on a paper page — the ~1.5% delta is too faint to read as elevation. See `preview/brand-surfaces.html`.
 
-**Rules.** No gradients — a "gradient" is two colors split hard. **Two sanctioned exceptions, and only these two:** the L12 textured icon cards (`.tex-a` / `.tex-b` / `.tex-c` in `templates/deck/Deck.dc.html`) and the flowing colour blend of the animated brand mark (`preview/brand-mark-studio.html`). Everything else stays flat — cards, stat boxes, charts, backgrounds; the 60–75% navy overlay on photography is a flat tint, not a gradient. **Any two brand colors may be combined as surface + type — across the warm/cool pairs included — wherever the pair clears WCAG** (≥ 4.5 for body, ≥ 3 for large/bold; check `preview/brand-color-pairings.html`). The old "never cross the pairs" rule is retired: contrast is the gate, not pairing. Lead a layout with one dominant secondary "mood", then add a second color as accent/type. **Color as surface:** every brand color can be a section background as a bold color block — pair lime/cyan surfaces with navy type, navy/purple/teal surfaces with white or a light accent. The logo variant follows the surface (`assets/asset-manifest.json` → `surfaceToLogo`): the 2-color (navy + lime) logo on paper, white or sand; the 1-color navy logo on lime and cyan; the 1-color white logo on navy, purple, teal and lavender (white + lime is also allowed on navy).
+**Rules.** No gradients — a "gradient" is two colors split hard. **Three sanctioned exceptions, and only these three:** the L12 textured icon cards (`.tex-a` / `.tex-b` / `.tex-c` in `templates/deck/Deck.dc.html`), the rising line on L20 and the flowing colour blend of the animated brand mark (`preview/brand-mark-studio.html`). Everything else stays flat — cards, stat boxes, charts, backgrounds; the 60–75% navy overlay on photography is a flat tint, not a gradient. **Any two brand colors may be combined as surface + type — across the warm/cool pairs included — wherever the pair clears WCAG** (≥ 4.5 for body, ≥ 3 for large/bold; check `preview/brand-color-pairings.html`). The old "never cross the pairs" rule is retired: contrast is the gate, not pairing. Lead a layout with one dominant secondary "mood", then add a second color as accent/type. **Color as surface:** every brand color can be a section background as a bold color block — pair lime/cyan surfaces with navy type, navy/purple/teal surfaces with white or a light accent. The logo variant follows the surface (`assets/asset-manifest.json` → `surfaceToLogo`): the 2-color (navy + lime) logo on paper, white or sand; the 1-color navy logo on lime and cyan; the 1-color white logo on navy, purple, teal and lavender (white + lime is also allowed on navy).
 
 ## Typography
 
@@ -387,7 +387,18 @@ Inside `<body class="tha">` or `.tha-scope`, the `<em>` tag renders `{typography
 
 **Hierarchy.** One hero idea per screen, set huge (`{typography.display-1}`, up to 120 px). Everything else shrinks hard. Sentence case for headings and UI; **UPPERCASE only on eyebrows** (`{typography.eyebrow}`) with `0.14em` tracking. JetBrains Mono is reserved for stat units, metadata, and case-study run-time numbers — never for body.
 
-**Multilingual.** Japanese copy uses **M PLUS 2** (ホフマンジャパン). Korean / Chinese / other CJK uses **Noto Sans** (Noto Sans KR, SC, TC variants). Use the CSS vars `--font-jp` and `--font-cjk` so the stack falls back gracefully across systems.
+**Multilingual.** Set `lang` on `<html>` and `colors_and_type.css` switches the fonts. Latin letters stay Poppins; the other script takes the font below.
+
+| `lang` | Language | Font |
+|---|---|---|
+| `ja` | Japanese | **M PLUS 2** (ホフマンジャパン) |
+| `ko` | Korean | **Noto Sans KR** |
+| `zh-Hant` | Traditional Chinese | **Noto Sans TC** |
+| `zh-Hans` | Simplified Chinese | **Noto Sans SC** |
+| `th` | Thai | **Noto Sans Thai** |
+| `vi` | Vietnamese | **Noto Sans** for everything: Poppins lacks most of its letters |
+
+Headline line height, letter spacing and Korean line breaks follow too. In Japanese, Korean, Chinese and Thai the emphasis stays upright in the headline's own weight and its colour does the work; Vietnamese keeps an italic. `--font-jp` and `--font-cjk` are only for a few words in another script inside an English page.
 
 **Playful flourishes.** Three signature voice patterns:
 - **Stretched letters** (`hellllllo 2026`, `gooooodbye 2025`, `HAvvvvve you met HAcademy?`) — cover/section slides only, never body copy.
@@ -414,7 +425,7 @@ The **Storyline squiggle** has two uses, chosen by background: the boxed square 
 
 Elevation is **rare and navy-tinted.**
 
-Most cards are flat on paper with a hairline border or no border at all — separation comes from spacing, not shadow. Shadows are reserved for floating UI (modals, menus, dropdowns). When a shadow is used, it is **navy-tinted, never grey**, with three steps:
+Most cards are flat on paper with a hairline border or no border at all — separation comes from spacing, not shadow. Shadows are reserved for floating UI (modals, menus, dropdowns); in the deck, only the samples on L12, L15 and L33 have one. When a shadow is used, it is **navy-tinted, never grey**, with three steps:
 
 - **`shadow-1`** — `0 1px 0 rgba(24,45,67,0.08)` — barely-there hairline shadow.
 - **`shadow-2`** — `0 4px 14px -4px rgba(24,45,67,0.12), 0 1px 0 rgba(24,45,67,0.06)` — default elevated card.
@@ -433,6 +444,8 @@ No glows, no inner glows, no coloured shadows.
 - `{rounded.md}` (10px) — interactive chips (rare).
 - `{rounded.pill}` — single-word tags and category chips only. Never on buttons.
 
+Some deck samples have round corners: L12 to L16, L18, L33, L36 and L39 to L41. Leave them as they are, and don't add any elsewhere.
+
 The **hand-drawn shape vocabulary** is a library of **76 marks across 6 SVG categories** plus a 7th technique — *Highlights*. SVG categories: 13 lines & underlines, 15 circles, 14 arrows, 11 ticks, 11 crosses, 12 accents, living in `assets/annotations/` (every SVG uses `fill="currentColor"` for free recoloring). **Highlights** are a CSS overlay applied *over* body text — a brand-color background behind a word, the way a marker pen would. Highlight color must come from the brand palette and form a WCAG-safe pair with the text color. **Color is contextual** — no category has a fixed default; pick whichever brand color (lime, lavender, purple, cyan, teal, navy, paper) contrasts best with the text and background where the mark sits. The cross-out only reads as a cross-out if it stands out from the word it strikes through. 1–2 marks per surface. Editorial punctuation on top of type, not icons.
 
 ## Components
@@ -445,7 +458,7 @@ Tokens above define the strict component values. A few application notes:
 - **Inputs** use `{rounded.sm}` (6px) — the one place softness is allowed, to read as inviting. Focus is the system ring: 2px solid navy, 2px off the edge (lime on dark grounds), no glow.
 - **Tags** are pill-shaped. `tag-filled` uses lime for the active/selected state; `tag` is an outlined version with a navy hairline.
 - **Eyebrow** is the system's category label: 12px / 700 / UPPERCASE / `0.14em` tracking. Often prefixed with a small lime dot.
-- **Images are not optional.** If a layout calls for an image, it gets one. Priority order: (1) a **real image** — project assets, user uploads, anything actually placeable — always wins; (2) no asset available? use a **curated stock stand-in** (`images.unsplash.com`, chosen to match the imagery direction: candid, natural light, bright high-key, neutral white balance) and flag it for swap with campaign photography; (3) only when neither is possible, a **media placeholder** holds the space. Never design the image out of a layout, and never ship an empty placeholder when a usable image exists. Exception: layout *templates* that teach the placeholder mechanism keep their placeholders on purpose.
+- **Images are not optional.** If a layout calls for an image, it gets one. Priority order: (1) a **real image** — project assets, user uploads, anything actually placeable — always wins; (2) no asset available? use a **house photo** from `assets/photography/README.md` (49 photos to choose from), for mood only: they are AI-generated, so never as our team, our office, an event or a client; (3) when neither fits, a **media placeholder** holds the space. Never design the image out of a layout, and never ship an empty placeholder when a usable image exists. Exception: layout *templates* that teach the placeholder mechanism keep their placeholders on purpose.
 - **Media placeholders** (`.tha-placeholder` + ratio modifier) reserve space for imagery the agent can't place. Three lines of anatomy, always: `__label` (`Type · Aspect · generate W×Hpx`, e.g. `Portrait · 4:5 · generate 1080×1350px`), `__hint` (art direction for the human sourcing the shot), `__prompt` (a paste-ready seed for an image generator — bake in candid / natural light / bright high-key, neutral white balance / business-casual and the aspect ratio). `.on-dark` for dark slides, `--accent` for the one hero image. Optional `data-slot="<id>"` makes the frame drop-to-fill in the brand deck. Never ship a bare grey box. Image-forward layout templates (full-bleed + navy overlay, split 50/50, portrait + pull quote, case-study montage) are demonstrated in the brand guidelines deck, slides 47–50 (more image layouts in 50b–50g).
 
 **Iconography.** There is **one** functional icon set: **`assets/icons/`** — 1,595 Microsoft Fluent *Flat* SVGs (MIT), stored in the system so offline deliverables (native PowerPoint, embedded PDFs, self-contained HTML) work. Reach for it whenever a design needs a functional symbol: wayfinding, list and agenda markers, labels, feature or service icons, dense UI. Look icons up by meaning (`light-bulb.svg`, `bar-chart.svg`; see `assets/icons/README.md`).
@@ -478,7 +491,7 @@ The agency sells *earned* credibility, so every artifact the system produces is 
 
 - **Real or labelled.** Every statistic, price, date, count, quote, testimonial, named person, client, logo, award and case-study result is either real and traceable (source in speaker notes, footnote slot or build note) or a visible placeholder in the surface: `[REAL DATA · what goes here · who supplies it]`. Nothing in between.
 - **No plausible filler.** A number that "looks about right", a quote attributed to "a client", a logo wall of invented companies — these are not drafts, they are fabrications that can ship by accident. Cut them or label them.
-- **Stand-ins are flagged on the surface.** Curated stock imagery (`IMAGERY.md`) carries a visible swap flag until the real asset lands.
+- **Stand-ins are flagged on the surface.** A picture that stands in for a real one carries a visible swap flag until the real asset lands. AI-generated photos, the 49 house photos included, are never shown as our team, our office, an event or a client (`IMAGERY.md`).
 - **Qualifiers survive.** "Up to", "in pilot", "estimated", sample sizes and date ranges stay attached to the claim they qualify. Stripping a hedge is inventing a result.
 - **Links and controls do what they say** (web and app). No `href="#"`, no dead buttons, no reserved states invented on the spot — see `CHECKLIST.md` → Functional.
 - **Reserved means reserved.** Items in *Reserved for future definition* below are not inferred by an agent; they are left as labelled markers and raised with the owner.
@@ -502,7 +515,7 @@ The agency sells *earned* credibility, so every artifact the system produces is 
 
 - Set Libre Baskerville upright as body or display type. Italic only.
 - Use lime as text on white. Use `{colors.accent-strong}` instead.
-- Apply gradients (beyond the two sanctioned exceptions in Colors → Rules), frosted glass, parallax, or scroll-jacking.
+- Apply gradients (beyond the three sanctioned exceptions in Colors → Rules), frosted glass, parallax, or scroll-jacking.
 - Reach for agency clichés: *unlocking, leveraging, end-to-end, at the intersection of, best-in-class, disruptive, revolutionary, storytelling solutions*.
 - Place the 2-color (navy + lime) logo on lime, navy or a secondary background. Use the 1-color navy logo on lime and cyan, and the 1-color white logo on navy, purple, teal and lavender.
 - Add filler sections, ornamental stats, or decorative imagery. One thousand no's for every yes.

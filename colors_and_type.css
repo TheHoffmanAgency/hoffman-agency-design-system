@@ -5,9 +5,10 @@
    ========================================================================== */
 
 /* JetBrains Mono is loaded from Google Fonts (utility face, not brand-critical).
-   M Plus 2 (Japanese) and Noto Sans (CJK + other languages) ride alongside Poppins as
-   the multilingual workhorses — see fonts/README.md for the full rule. */
-@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=M+PLUS+2:wght@400;500;600;700;800&family=Noto+Sans:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700&display=swap');
+   M PLUS 2 (Japanese) and Noto Sans (Korean, Chinese, Thai, Vietnamese) ride alongside
+   Poppins. They switch on by themselves from <html lang="…">: see "Other languages" at the
+   end of this file. A browser downloads only the characters a page uses. */
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=M+PLUS+2:wght@400..800&family=Noto+Sans:ital,wght@0,400..800;1,400..800&family=Noto+Sans+JP:wght@400..800&family=Noto+Sans+KR:wght@400..800&family=Noto+Sans+SC:wght@400..800&family=Noto+Sans+TC:wght@400..800&family=Noto+Sans+Thai:wght@400..800&display=swap');
 
 /* ---------- Poppins — self-hosted from fonts/Poppins-*.ttf ----------
    Brand workhorse. Loading locally so the brand renders correctly offline,
@@ -61,6 +62,9 @@
   --tha-purple:      #6103B9;  /* Secondary */
   --tha-aqua:        #86FFF1;  /* Secondary */
   --tha-teal:        #145F7B;  /* Secondary */
+  /* The guides say lavender and cyan. Both names work. */
+  --tha-lavender:    var(--tha-violet);
+  --tha-cyan:        var(--tha-aqua);
 
   /* ---------- Extended palette (derived) ---------- */
   --tha-navy-900:    #0E1C2B;
@@ -121,7 +125,8 @@
   --font-sans:       'Poppins', 'Helvetica Neue', Helvetica, Arial, sans-serif;
   --font-serif:      'Libre Baskerville', 'Times New Roman', Georgia, serif;
   --font-mono:       'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
-  /* Multilingual workhorses — use these for non-English copy. */
+  /* For a few words in another script inside an English page. For a whole page, set
+     <html lang="…"> instead: "Other languages", at the end of this file. */
   --font-jp:         'M PLUS 2', 'Noto Sans JP', 'Hiragino Sans', 'Yu Gothic', sans-serif;
   --font-cjk:        'Noto Sans', 'Noto Sans KR', 'Noto Sans SC', 'Noto Sans TC', 'Apple SD Gothic Neo', 'Microsoft YaHei', sans-serif;
 
@@ -278,6 +283,7 @@ body.tha.tha-theme-white {
    ========================================================================== */
 .tha-placeholder {
   position: relative;
+  box-sizing: border-box;   /* the padding and frame stay inside the size it is given */
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -322,7 +328,7 @@ body.tha.tha-theme-white {
 /* Full-panel / edge image placeholder — fills a half or whole slide but ALWAYS keeps
    the dotted frame, inset from the panel edges, so a viewer instantly recognises it as
    a reserved image slot (not a solid colour block). Parent must be position:relative.
-   When a real image is dropped (.is-filled) the frame goes solid and the image fills. */
+   When a real image is dropped (.is-filled) the frame goes and the image fills the panel. */
 .tha-placeholder--bleed {
   position: absolute;
   inset: 22px;
@@ -379,6 +385,14 @@ body.tha.tha-theme-white {
 .tha-placeholder.is-over { border-color: var(--tha-lime-600); background-color: var(--tha-lime-050); }
 .tha-placeholder.is-filled { border-style: solid; border-color: var(--tha-navy-200); }
 .tha-placeholder.is-filled > :not(.tha-placeholder__clear) { visibility: hidden; }
+/* !important: .on-dark and inline styles set the background shorthand, which would tile the picture. */
+.tha-placeholder.is-filled { background-size: cover !important; background-position: center !important; background-repeat: no-repeat !important; }
+.tha-placeholder--bleed.is-filled { inset: 0; border: 0; }
+/* To place a picture by hand, add .is-filled and either set it as the background-image
+   or put an <img> straight inside the slot. */
+.tha-placeholder.is-filled > img:not(.tha-placeholder__icon) {
+  visibility: visible; position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+}
 .tha-placeholder__clear {
   position: absolute; top: 8px; right: 8px; z-index: 2;
   width: 30px; height: 30px; padding: 0;
@@ -561,3 +575,69 @@ body.tha.tha-theme-white {
    print and vanishes in a high-contrast mode. On a saturated LIGHT ground reach
    for navy, purple or teal first. Text contrast within every chip clears AA:
    navy 13.4:1 · white 14.0:1 · teal 6.8:1 · purple 9.0:1. */
+
+/* ==========================================================================
+   Other languages — set the language on the page and the type follows:
+     <html lang="ja">  Japanese              <html lang="ko">  Korean
+     <html lang="zh-Hant">  Traditional      <html lang="zh-Hans">  Simplified Chinese
+     <html lang="th">  Thai                  <html lang="vi">  Vietnamese
+   Latin letters and numbers stay Poppins. Poppins lacks most Vietnamese letters, so a
+   Vietnamese page is Noto Sans throughout.
+   ========================================================================== */
+:root:lang(ja) {
+  --font-sans: 'Poppins', 'M PLUS 2', 'Noto Sans JP', 'Hiragino Sans', 'Yu Gothic', sans-serif;
+  --font-mono: 'JetBrains Mono', 'M PLUS 2', 'Noto Sans JP', 'Hiragino Sans', monospace;
+}
+:root:lang(ko) {
+  --font-sans: 'Poppins', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+  --font-mono: 'JetBrains Mono', 'Noto Sans KR', 'Apple SD Gothic Neo', monospace;
+  word-break: keep-all;        /* Korean breaks between words, never inside one */
+  overflow-wrap: break-word;
+}
+:root:lang(zh) {
+  --font-sans: 'Poppins', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  --font-mono: 'JetBrains Mono', 'Noto Sans SC', 'PingFang SC', monospace;
+}
+:root:is(:lang(zh-Hant), :lang(zh-TW), :lang(zh-HK), :lang(zh-MO)) {
+  --font-sans: 'Poppins', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
+  --font-mono: 'JetBrains Mono', 'Noto Sans TC', 'PingFang TC', monospace;
+}
+:root:lang(th) {
+  --font-sans: 'Poppins', 'Noto Sans Thai', 'Leelawadee UI', Thonburi, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Noto Sans Thai', 'Leelawadee UI', monospace;
+}
+:root:lang(vi) {
+  --font-sans: 'Noto Sans', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+}
+/* These scripts have no italic, and Libre Baskerville has none of their letters. The
+   emphasis stays upright in the headline's own weight, and its colour does the work. */
+:root:is(:lang(ja), :lang(ko), :lang(zh), :lang(th)) {
+  --font-serif: var(--font-sans);
+  --font-cjk: var(--font-sans);
+  font-synthesis-style: none;
+}
+:root:is(:lang(ja), :lang(ko), :lang(zh), :lang(th)) :is(em, .em, .tha-em, .tha-em-serif) {
+  font-family: inherit !important; font-style: normal !important; font-weight: inherit !important;
+}
+/* In running text there is often no colour to carry it, so there the emphasis is bold. */
+:root:is(:lang(ja), :lang(ko), :lang(zh), :lang(th)) :is(p, li, td, dd) :is(em, .em, .tha-em, .tha-em-serif) {
+  font-weight: 700 !important;
+}
+/* Vietnamese keeps an italic, in the page's own font and weight. */
+:root:lang(vi) { --font-serif: var(--font-sans); }
+:root:lang(vi) :is(em, .em, .tha-em, .tha-em-serif) {
+  font-family: inherit !important; font-weight: inherit !important;
+}
+/* Headlines set tight for English collide in these scripts. */
+:root:is(:lang(ja), :lang(ko), :lang(zh)) :is(h1, h2, h3, .tha-display-1, .tha-display-2, .tha-display-3) {
+  line-height: 1.2 !important; letter-spacing: 0 !important;
+}
+:root:lang(vi) :is(h1, h2, h3, .tha-display-1, .tha-display-2, .tha-display-3) { line-height: 1.2 !important; }
+:root:lang(th) :is(h1, h2, h3, .tha-display-1, .tha-display-2, .tha-display-3) {
+  line-height: 1.4 !important; letter-spacing: 0 !important;
+}
+:root:is(:lang(ja), :lang(ko), :lang(zh), :lang(vi)) blockquote { line-height: 1.3 !important; }
+:root:lang(th) :is(blockquote, .tha-footer__brand p) { line-height: 1.5 !important; }
+:root:lang(th) body * { letter-spacing: 0 !important; }   /* spaced-out Thai falls apart into letters */
+/* Japanese headlines break between phrases where the browser can (Chrome, Edge). */
+:root:lang(ja) :is(h1, h2, h3) { word-break: auto-phrase; line-break: strict; }

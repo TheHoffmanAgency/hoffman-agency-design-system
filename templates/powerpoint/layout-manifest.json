@@ -193,7 +193,7 @@
     { "code": "L15", "name": "Team roster", "family": "people", "modes": ["document"], "onePoint": "The shape and seniority of the team.", "surfaces": ["paper"], "fullBleed": false, "logo": "navy-lime", "maxElements": 12,
       "slots": [
         { "name": "title", "tier": "title" },
-        { "name": "groups", "role": "grouped columns; each: portrait + name + role + ≤6-word remit", "wordCapEach": 6 }
+        { "name": "groups", "role": "grouped columns; each: portrait + name + role + ≤4-word remit", "wordCapEach": 4 }
       ], "keepHonest": "Name + role + one remit line. No bios (that's L16)." },
 
     { "code": "L16", "name": "Single bio", "family": "people", "modes": ["document"], "onePoint": "Why this person earns the room's trust.", "surfaces": ["paper", "sand"], "fullBleed": false, "logo": "navy-lime", "maxElements": 4,

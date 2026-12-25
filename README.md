@@ -6,7 +6,7 @@
   <img src="./assets/readme/hero.svg" width="100%" alt="The Hoffman Agency Design System — brand tokens, 56 slide layouts, and the rules an LLM needs to build on-brand.">
 </p>
 
-**Version 3.3.1** · [full history in `CHANGELOG.md`](CHANGELOG.md) · the repository link alone is enough to build from: start files saved on their own load from the live site. Components work by keyboard and reflow on phones, and `node tools/sync_bundle.js` rebuilds the bundle. Since 3.1 a native PowerPoint template ships: `templates/powerpoint/Hoffman.potx` (and `Hoffman.pptx`, for tools that refuse a `.potx`), built from the `POWERPOINT.md` theme and the layout contracts, for decks made inside PowerPoint. The handover release (3.0) still stands: **the repository is the master from here**, it renders and checks on any machine with nothing installed (`vendor/`, `tools/`), the standalone Brand Tour boots, and the other generated files are frozen. Maintainers: start at `HANDOVER.md`.
+**Version 3.4.0** · [full history in `CHANGELOG.md`](CHANGELOG.md) · set `lang` on a page and Japanese, Korean, Chinese, Thai and Vietnamese get the right fonts and spacing, and GitHub checks every change by itself. The repository link alone is enough to build from: start files saved on their own load from the live site. Components work by keyboard and reflow on phones, and `node tools/sync_bundle.js` rebuilds the bundle. Since 3.1 a native PowerPoint template ships: `templates/powerpoint/Hoffman.potx` (and `Hoffman.pptx`, for tools that refuse a `.potx`), built from the `POWERPOINT.md` theme and the layout contracts, for decks made inside PowerPoint. The handover release (3.0) still stands: **the repository is the master from here**, it renders and checks on any machine with nothing installed (`vendor/`, `tools/`), the standalone Brand Tour boots, and the other generated files are frozen. Maintainers: start at `HANDOVER.md`.
 
 **Ownership** · Owned and maintained by **Takeo Apitzsch**, Chief Digital + AI Officer, APAC, at The Hoffman Agency ([tapitzsch@hoffman.com](mailto:tapitzsch@hoffman.com) · [linkedin.com/in/takeoa](https://www.linkedin.com/in/takeoa/)). For questions or changes, contact the maintainer or open a pull request; `HANDOVER.md` and `CONTRIBUTING.md` explain how the system is kept.
 
@@ -128,12 +128,12 @@ use the routing rules below.
 
 | If the user asks for | Use these rules first | Do not do this |
 |---|---|---|
-| Slides, decks, PowerPoint, Keynote | `AGENTS.md` + `LAYOUTS.md`; if unavailable, use the slide quick rules below | Do not apply web whitespace/type scale |
-| Native PowerPoint / `.pptx` / `.potx` (the file itself) | `POWERPOINT.md` first, then `AGENTS.md` + `LAYOUTS.md`; start from `templates/powerpoint/Hoffman.pptx` and fill its layouts | Do not paint shapes on a generic Office theme, stretch logos, or invent layouts under a named code |
+| Slides, decks, PowerPoint, Keynote | `AGENTS.md` + `SOUNDCHECK.md`, then `LAYOUTS.md`; if unavailable, use the slide quick rules below | Do not apply web whitespace/type scale |
+| Native PowerPoint / `.pptx` / `.potx` (the file itself) | `POWERPOINT.md` first, then `AGENTS.md` + `SOUNDCHECK.md` + `LAYOUTS.md`; start from `templates/powerpoint/Hoffman.pptx` and fill its layouts | Do not paint shapes on a generic Office theme, stretch logos, or invent layouts under a named code |
 | Marketing site or landing page | `DESIGN.md`, `colors_and_type.css`, `ui_kits/website/` | Do not use dashboard density |
 | Product app, dashboard, portal, workflow UI | `DESIGN.md`, `ui_kits/app/`, `ui_kits/app/COMPONENTS.md` | Do not start with a marketing hero |
 | Social tile or carousel | `AGENTS.md` Section 20, then `templates/social-tile/` (+ `PROMPTS.md` if an image model is involved) | Subtract, don't fill: one idea, ≤4 elements, ≤15 words per tile; count with `tools/tile_count.js` |
-| Any image (generate / supply / placeholder) | `IMAGERY.md`, then `PROMPTS.md` | Do not skip the capability check or drop a bare grey box |
+| Any image (generate / supply / house photo / placeholder) | `IMAGERY.md`, then `PROMPTS.md` | Do not skip the capability check or drop a bare grey box |
 | The animated brand "hello", an animated wordmark / brand-mark GIF or video, **or offered on any Presenter deck** (`AGENTS.md` §17) | Hand over a pre-set link to `preview/brand-mark-studio.html` — the self-serve **Brand Mark Studio** (APNG / GIF / MP4, encoded client-side) | Do not hand-animate the wordmark or rebuild the exporter |
 
 **If building slides and only this README is visible:**
@@ -145,8 +145,9 @@ use the routing rules below.
   64-80px, statement slides 120px+, cover titles 176px+.
 - Fill the frame. Use ~72px safe margins, image bleed where useful, and avoid
   small elements floating in empty space.
-- Use imagery by default. If no real image is available, use a labelled
-  `.tha-placeholder` with type, aspect, exact generate size, human hint, and
+- Use imagery by default. If the person has no picture, use a house photo for
+  mood (`assets/photography/README.md`; they are AI-generated, so never as our
+  team, office, event or client), or a labelled `.tha-placeholder` with type, aspect, exact generate size, human hint, and
   image prompt.
 - Use one Microsoft Fluent emoji as the slide's storytelling graphic when it is
   the emotional beat — **3D style first**, 2D Color as fallback. Motion is two
@@ -190,7 +191,7 @@ README.md               · this file (the human read of the brand: content, visu
 SKILL.md                · agent-skill manifest
 CHECKLIST.md            · the delivery gate — HARD checks, LOCKS and the delivery report (run it on the finished artifact)
 ANTI_PATTERNS.md        · common LLM design failure modes + the correct Hoffman replacement
-IMAGERY.md              · imagery workflow (generate / supply / placeholder) + capability check + Hoffman house illustration style (pairs with PROMPTS.md)
+IMAGERY.md              · imagery workflow (generate / supply / house photo / placeholder) + capability check + Hoffman house illustration style (pairs with PROMPTS.md)
 PROMPTS.md              · AI generation prompt templates
 POWER-DESIGN-PRINCIPLES.md · portable craft-rules layer (reference, try, don't stick) + the Presenter/Document deck-mode rule
 CONTRIBUTING.md         · repo maintenance rules: what to edit, how to validate, and how to add cards/templates
@@ -216,7 +217,7 @@ assets/
   storyline-navy-white.svg          · Storyline — NAVY box with a see-through line, for LIGHT bg (not a dark-field variant)
   storyline-mark.svg                · Storyline — one-colour square with the line cut out, currentColor-driven, any surface (Use 3)
   icons/                            · 1,595 Fluent Flat icons — THE icon set for functional symbols (see icons/README.md)
-  emoji/                            · Fluent-emoji injector (visual storytelling — see AGENTS.md Section 8)
+  emoji/                            · Fluent-emoji injector (visual storytelling — see AGENTS.md Section 8; what is stored and why: its README.md)
     fluent-emoji.js                 · <fluent-emoji> web component; local-first, CDN fallback
     3d/                             · 75 curated 3D PNGs — the documented default form, vendored for offline use
     flat/                           · 75 curated Flat SVGs — the flat-colour style, same as `assets/icons/`
@@ -227,9 +228,9 @@ assets/
   annotations/                      · 76 hand-drawn marks across 6 categories
     underline·circle·arrow·tick·cross·accent   · 13·15·14·11·11·12
   house-style/                      · 36 worked examples of the house illustration style + the master prompt (see IMAGERY.md)
-  photography/                      · 49 house photographs across the VI deck's four categories, listed one by one in its README.md — see PROMPTS.md for the treatment and the per-city notes
-    cities/                         · 16 outdoor street shots, one per office hoffman.com lists — market recognisability (see AGENTS.md 3.5)
-    moments/                        · 6 'HA Moments' — culture, celebration, the team being people (VI deck slide 26)
+  photography/                      · 49 house photographs, all AI-generated: for mood, never shown as our team, office, event or client. Listed one by one in its README.md — see PROMPTS.md for the treatment and the per-city notes
+    cities/                         · 16 outdoor street scenes, one per office city hoffman.com lists — market recognisability (see AGENTS.md 3.5)
+    moments/                        · 6 'HA Moments' — people at lunch, a birthday, a first day (VI deck slide 26)
     storyteller/                    · 6 studio portraits on solid brand backdrops (VI deck slides 27–28)
     still-life/                     · 8 props — brand palette, the real Storyline mark and brand type, via image reference (see AGENTS.md 4.6)
 
@@ -237,7 +238,7 @@ fonts/                  · self-hosted brand fonts. Poppins (full 100–900 weig
   Poppins-*.ttf                     · 18 roman+italic weight files
   LibreBaskerville-VariableFont_wght.ttf · LibreBaskerville-Italic-VariableFont_wght.ttf  (italic used in practice)
   README.md                         · font installation + Google Fonts equivalents
-  NOTE: JetBrains Mono, M PLUS 2 and Noto Sans are currently loaded from Google Fonts in `colors_and_type.css`; self-host those too before shipping a fully offline multilingual/mono deliverable.
+  NOTE: JetBrains Mono, M PLUS 2 and the Noto Sans fonts are currently loaded from Google Fonts in `colors_and_type.css`; self-host those too before shipping a fully offline multilingual/mono deliverable.
 
 preview/                · Design System tab — one @dsCard per token/brand group (loads ../colors_and_type.css + _card.css)
   colors-*.html         · primary, secondary, navy scale, lime scale, semantic
@@ -262,6 +263,9 @@ tools/                  · checks you run, not files you load
   title_check.py        · the same check as a CI runner through Playwright (the one tool with an install: requirements.txt)
   requirements.txt      · Playwright pin for title_check.py only
   tile_count.js         · the social count test (AGENTS.md Section 20) — paste into devtools or run headless; no install
+  check_repo.js         · run before every push: private files, links, version, counts, generated code. Needs Node and git, no install
+.github/workflows/
+  check.yml             · GitHub runs check_repo.js on every push, and tests the live site each Monday (CONTRIBUTING.md → The Automatic Check)
 
 slides/                 · the CI/VI demonstration deck (not a template)
   Hoffman Brand Guidelines.html              · the live brand guidelines deck
@@ -284,7 +288,7 @@ uploads/                · scratch · master-only, not in this repository — tr
 vendor/                 · React 18.3.1, ReactDOM 18.3.1, Babel standalone 7.29.0 — the three runtime libraries, kept local so every template renders with no network (vendor/README.md has the hashes)
 ```
 
-**What needs the network, and what does not.** Nothing in the system needs a connection to render: fonts (`fonts/`), emoji (`assets/emoji/`), photography (`assets/photography/`) and the three runtime libraries (`vendor/`) all ship in the repo, and every loader tries the local copy first, then (in the start files) the live site, then the pinned CDN. The exceptions are deliberate: the Google Fonts `@import` in `colors_and_type.css` for the mono and CJK fallbacks (a system font stands in offline), `preview/fluent-emoji-library.html` (browses all 1,595 upstream emoji; only the curated 75 are vendored), and a standalone Brand Tour mailed on its own (it inlines everything except React, which it fetches from unpkg). Using the system needs no Node; only `tools/sync_bundle.js`, for people changing components, does. Python is used only by four helper scripts (`tools/requirements.txt`).
+**What needs the network, and what does not.** Nothing in the system needs a connection to render: fonts (`fonts/`), emoji (`assets/emoji/`), photography (`assets/photography/`) and the three runtime libraries (`vendor/`) all ship in the repo, and every loader tries the local copy first, then (in the start files) the live site, then the pinned CDN. The exceptions are deliberate: the Google Fonts `@import` in `colors_and_type.css` for the mono font and the fonts of other languages (a system font stands in offline), `preview/fluent-emoji-library.html` (browses all 1,595 upstream emoji; only the curated 75 are vendored), and a standalone Brand Tour mailed on its own (it inlines everything except React, which it fetches from unpkg). Using the system needs no Node; only `tools/check_repo.js` and `tools/sync_bundle.js`, for people changing it, do. Python is used only by four helper scripts (`tools/requirements.txt`).
 
 ## Validation
 
@@ -364,17 +368,16 @@ The brand has three distinct copy moves used to keep slides feeling distinctivel
 
 ### Color
 - **Primary:** Navy `#182D43` and Lime `#D2EB00`. Navy does the structural work (backgrounds, type, rules). Lime is the accent — used in short bursts: underlines, highlights, the storyline squiggle, a single CTA button, an eyebrow dot.
-- **Secondary:** Lavender `#CB65FF`, Purple `#6103B9`, Cyan `#86FFF1`, Teal `#145F7B`. Lead each layout with **one dominant secondary as its "mood"**, then bring a second color in as accent or type. **Cross-pollination is now allowed** — any two brand colors may be combined, *including across the warm/cool pairs* (e.g. cyan type on purple, lime on teal) — **so long as the combination clears WCAG** (≥ 4.5 for body, ≥ 3 for large/bold). The old "never cross the pairs" ban was a taste rule; it's retired — **contrast is the gate, not pairing.** See `preview/brand-color-pairings.html` for every validated combination. Token names remain `--tha-violet` / `--tha-aqua` for stability; display names are Lavender and Cyan.
+- **Secondary:** Lavender `#CB65FF`, Purple `#6103B9`, Cyan `#86FFF1`, Teal `#145F7B`. Lead each layout with **one dominant secondary as its "mood"**, then bring a second color in as accent or type. **Cross-pollination is now allowed** — any two brand colors may be combined, *including across the warm/cool pairs* (e.g. cyan type on purple, lime on teal) — **so long as the combination clears WCAG** (≥ 4.5 for body, ≥ 3 for large/bold). The old "never cross the pairs" ban was a taste rule; it's retired — **contrast is the gate, not pairing.** See `preview/brand-color-pairings.html` for every validated combination. In CSS, lavender is `--tha-lavender` or `--tha-violet`, and cyan is `--tha-cyan` or `--tha-aqua`: both names work.
 - **Color as a surface:** the whole palette can carry a section as a **bold color block**, not just navy and paper. Set a brand color as the background and a WCAG-passing brand color as the headline (white or navy do the heavy lifting; cross-pollinated accents like cyan-on-purple are encouraged). The pairings card lists, for each surface, exactly which colors work as type and at what size. Lime and cyan are *light* surfaces — pair them with navy/dark type, never white. Lavender takes navy type at any size (4.58:1); white on it is large and bold only (3.07:1).
 - **Neutrals & surfaces:** two valid light models. **Default** — a warm **paper page** (`--bg-1` `#FAFAF7`) with **white cards** (`--bg-2`). **Alternative** — a **pure-white page** with **warm sand cards** (`--tha-sand` `#F1EFE7`): add `class="tha-theme-white"` to a section and its cards remap automatically. Always step page → card one notch; never paper-on-paper or white-on-white (the ~1.5% delta is too faint to read as elevation). See `preview/brand-surfaces.html`.
 - **Contrast rule:** lime is an *accent*, not a text color on white (fails WCAG). For text/accent-on-light use `--fg-accent` (#687600, lime-600) or navy. Lime text is fine on navy. The full pair-by-pair scoring lives in `preview/brand-contrast-matrix.html` — reliable text pairs are navy/lime, navy/cyan, navy/paper, white/navy, white/purple; lime and cyan are background colors only.
-- No gradients. If a "gradient" is needed, use a 2-color split or a hand-drawn overlay instead. Two sanctioned exceptions, and only these two: the L12 textured icon cards (`.tex-a/-b/-c`) and the Brand Mark Studio's flowing colour blend (`DESIGN.md` → Colors → Rules).
+- No gradients. If a "gradient" is needed, use a 2-color split or a hand-drawn overlay instead. Three sanctioned exceptions, and only these three: the L12 textured icon cards (`.tex-a/-b/-c`), the rising line on L20 and the Brand Mark Studio's flowing colour blend (`DESIGN.md` → Colors → Rules).
 
 ### Type
 - **Sans:** **Poppins** — the brand workhorse. Used for headlines, body, UI. Geometric, friendly, wide weight range (300–800). Set display sizes in 700/800 with tight letter-spacing (-0.02em).
 - **Serif:** **Libre Baskerville — italic only.** Never set upright. Used strictly to mark the **emphasis** inside an otherwise Poppins headline — the key word *or* the short phrase that carries the meaning, chosen by sense and sound rather than a fixed count (one emphasis per line, never scattered) — and for pull-quotes. This is where Hoffman gets expressive. In CSS, use `<em>` (inside `<body class="tha">` or `.tha-scope`) or the `.tha-em-serif` utility — both resolve to Baskerville italic.
-- **Japanese:** **M PLUS 2** — ホフマンジャパン. Same weight range as Poppins.
-- **Other CJK / multilingual:** **Noto Sans** family (Noto Sans KR for Korean, Noto Sans SC for Simplified Chinese, Noto Sans TC for Traditional Chinese). Use the CSS vars `--font-jp` and `--font-cjk` so the stack falls back gracefully.
+- **Other languages:** set `lang` on `<html>` and the fonts follow: `ja` **M PLUS 2** (ホフマンジャパン), `ko` **Noto Sans KR**, `zh-Hant` **Noto Sans TC**, `zh-Hans` **Noto Sans SC**, `th` **Noto Sans Thai**. Latin letters and numbers stay Poppins. `vi` (Vietnamese) is **Noto Sans** throughout, because Poppins lacks most of its letters. In Japanese, Korean, Chinese and Thai the emphasised word is upright and marked by colour, because those scripts have no italic. `--font-jp` and `--font-cjk` are only for a few words in another script inside an English page. More in `LLM_ENTRYPOINT.md` → Another language.
 - **Mono:** JetBrains Mono — code, tiny metadata, case-study stats. Captions are Poppins 500 (`--caption`).
 - **Hierarchy rule:** one hero idea per screen, set huge (up to 120px Poppins). Everything else shrinks hard. Generous vertical space between blocks (80–128px section padding on desktop).
 - **Signature move:** `Bold Poppins headline with the <em>emphasis</em> in italic` → the `<em>` wraps the key word *or* short phrase (whatever carries the point) and renders in Baskerville italic. One emphasis per line, chosen by meaning not count — never italicize word after word. Contrast does the heavy lifting. Do NOT use Baskerville upright as a text serif.
@@ -393,7 +396,7 @@ The brand has three distinct copy moves used to keep slides feeling distinctivel
 - **No full-bleed gradients.** No repeating geometric patterns. The hand-drawn squiggle is the only "texture" the brand uses.
 
 ### Imagery & placeholders
-**Images are not optional.** If a layout calls for an image, it gets one — priority order: **(1) a real image** (project assets, user uploads, anything actually placeable) always wins; **(2) a curated stock stand-in** (`images.unsplash.com`, matched to the imagery direction and flagged for swap with campaign photography) when no asset exists; **(3) a labelled placeholder** only when neither is possible — e.g. the shot must be a specific person, product, or event that can't be stood in for. Never design imagery out of a layout because no asset is handy.
+**Images are not optional.** If a layout calls for an image, it gets one — priority order: **(1) a real image** (project assets, user uploads, anything actually placeable) always wins; **(2) a house photo** from [`assets/photography/README.md`](assets/photography/README.md) (49 photos to choose from) when no asset exists — they are AI-generated, so for mood only, never captioned or implied as our team, our office, an event or a client; **(3) a labelled placeholder** when neither fits — e.g. the shot must be a specific person, product, or event that can't be stood in for. Never design imagery out of a layout because no asset is handy.
 
 When you do fall back, **never leave a bare grey box** — reserve a *labelled* placeholder that art-directs the human who fills it in later, using `.tha-placeholder`:
 
@@ -401,14 +404,14 @@ When you do fall back, **never leave a bare grey box** — reserve a *labelled* 
 <div class="tha-placeholder tha-placeholder--16x9" data-slot="hero-01">
   <svg class="tha-placeholder__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"> … </svg>
   <div class="tha-placeholder__label">Hero photo · 16:9 · generate 1920×1080px</div>
-  <div class="tha-placeholder__hint">Candid, natural light. Team in the Taipei office.</div>
-  <div class="tha-placeholder__prompt">Bright high-key photo, comms team at work in a Taipei office, natural window light, business-casual in saturated colours, clean neutral white balance, eye-level, unposed. 16:9.</div>
+  <div class="tha-placeholder__hint">Candid, natural light. People at work.</div>
+  <div class="tha-placeholder__prompt">Bright high-key photo, people at work in a bright studio, natural window light, business-casual in saturated colours, clean neutral white balance, eye-level, unposed. 16:9.</div>
 </div>
 ```
 
 - Ratio modifiers: `--16x9`, `--4x3`, `--1x1`, `--4x5`, `--3x1`, or `--icon` (a 56px square for one icon from `assets/icons/`, not a photo).
 - `.on-dark` switches the dashed frame + label to the navy-tinted set for dark slides. `--accent` makes a solid lime hero frame.
-- **Three lines of anatomy.** The **`__label`** says what it is, its aspect and the size to generate (`Type · Aspect · generate W×Hpx`); the **`__hint`** is the art direction for the *human* sourcing the shot; the **`__prompt`** is a paste-ready seed for an *image generator* — one or two sentences that bake in the imagery direction (candid, natural light, bright high-key with a neutral white balance, business-casual) plus the aspect ratio. Write all three on every photo placeholder; templates live in `PROMPTS.md`. The decide-and-source workflow — generate vs. supply vs. placeholder, the capability check, and the Hoffman house *illustration* style — is `IMAGERY.md`.
+- **Three lines of anatomy.** The **`__label`** says what it is, its aspect and the size to generate (`Type · Aspect · generate W×Hpx`); the **`__hint`** is the art direction for the *human* sourcing the shot; the **`__prompt`** is a paste-ready seed for an *image generator* — one or two sentences that bake in the imagery direction (candid, natural light, bright high-key with a neutral white balance, business-casual) plus the aspect ratio. Write all three on every photo placeholder; templates live in `PROMPTS.md`. The decide-and-source workflow — generate, supply, house photo (mood only) or placeholder, the capability check, and the Hoffman house *illustration* style — is `IMAGERY.md`.
 - **Drop-to-fill.** Add `data-slot="<unique-id>"` and the brand-deck script makes the frame accept a dragged (or double-click-to-browse) image; it persists locally and a hover ✕ clears it. Prompts become click-to-copy. See the script tail of `slides/Hoffman Brand Guidelines.html`.
 - **Image-forward layout templates** are demonstrated in the deck (slides 46–50, with more image layouts in 50b–50g): placeholder anatomy, full-bleed image + navy overlay, split 50/50, portrait + pull quote, and the case-study montage. Start from those instead of inventing new image layouts. See `preview/components-placeholders.html`.
 
@@ -423,7 +426,7 @@ This is the brand's signature graphic device — a hand-drawn waveform that peak
 
 > ⚠️ **`storyline-navy-white.svg` is not the dark-surface variant.** Its name describes the mark and its box, not the field it belongs on: all three of its paths are `fill="#182D43"` and the line is a gap that shows the background through, so it is a **navy** mark for **light** backgrounds. Put it on navy, purple or teal and it renders navy-on-navy and vanishes silently — which is exactly what happened across five slides of a shipped deck before anyone noticed. On a dark field use `storyline-mark.svg` and colour it. The old file stays for compatibility; `assets/asset-manifest.json` now spells out the surface → variant mapping.
 
-**Never** float the boxed monogram adrift in the middle of a navy field — on a dark field the line-as-background is what belongs. **Never** float the line as an object or shrink it into a corner — that strands its two sharp diagonal cut-ends in open space (the original misuse). And never use the square as a hero, recolor the line away from lime, place the line on a lime background, use it as an inline divider, tile or rotate it, or replace the wordmark with it.
+**Never** float the boxed monogram adrift in the middle of a navy field — on a dark field the line-as-background is what belongs. **Never** float the line as an object or shrink it into a corner — that strands its two sharp diagonal cut-ends in open space (the original misuse). And never use the square as a hero (the website sample's `Hero.jsx` is the one exception), recolor the line away from lime, place the line on a lime background, use it as an inline divider, tile or rotate it, or replace the wordmark with it.
 
 ### Hand-drawn annotations
 The brand uses a library of **76 hand-drawn marks across 6 categories**, living in `assets/annotations/`:
@@ -508,7 +511,7 @@ Italicize the line's emphasis — the key word *or* the short phrase that carrie
 ### Cards
 - Flat on paper background, with a hairline border (`--border-2`) or no border at all — relying on spacing to separate.
 - No shadow unless elevated.
-- Corner radius: 0–2px.
+- Corner radius: 0–2px. Some deck samples differ, in corners and shadows: `LLM_ENTRYPOINT.md` Section 2 names them.
 - Optional hand-drawn circle or arrow as annotation, NOT a badge.
 
 ### Transparency & blur
@@ -567,10 +570,10 @@ The brand's *real* iconographic language is the library of **76 hand-drawn annot
 
 ## Caveats & Asks
 
-- **Type is confirmed and self-hosted.** Brand fonts are **Poppins** (sans — self-hosted from `fonts/Poppins-*.ttf`, 18 weight×style files, `@font-face`-registered in `colors_and_type.css`) and **Libre Baskerville** (serif — self-hosted variable fonts from `fonts/LibreBaskerville-*.ttf`). Baskerville is used in **italic only** in practice; regular/bold are registered for completeness. JetBrains Mono, M PLUS 2 and Noto Sans are the only families loaded from Google Fonts (utility/multilingual faces). A Google-Fonts fallback for Poppins is documented in `fonts/README.md` if a project prefers CDN delivery.
+- **Type is confirmed and self-hosted.** Brand fonts are **Poppins** (sans — self-hosted from `fonts/Poppins-*.ttf`, 18 weight×style files, `@font-face`-registered in `colors_and_type.css`) and **Libre Baskerville** (serif — self-hosted variable fonts from `fonts/LibreBaskerville-*.ttf`). Baskerville is used in **italic only** in practice; regular/bold are registered for completeness. JetBrains Mono, M PLUS 2 and the Noto Sans fonts are the only families loaded from Google Fonts (utility/multilingual faces). A Google-Fonts fallback for Poppins is documented in `fonts/README.md` if a project prefers CDN delivery.
 - **No codebase or website** was attached, so the `ui_kits/website/` interpretation is derived from the brand guidelines — not a 1:1 recreation of a live property.
 - **Iconography is `assets/icons/`** (1,595 Fluent Flat SVGs, MIT), settled in v2.22.0. Lucide is retired. If Hoffman adopts a custom icon set, it replaces this one.
-- **Photography** — the UI kits use the house photos in `assets/photography/`. Swap in real talent or campaign photography when you have it.
+- **Photography** — the UI kits use the house photos in `assets/photography/`. All 49 photos are AI-generated: the people are not Hoffman staff and the places are not our offices. Swap in real photography when you have it, and always for a real team, office, event or client.
 - Color accessibility: **lime on white fails WCAG for text.** I've already gated `--fg-accent` to the darker lime-600 for this reason. Design flags lime-on-white warnings in future QA.
 
 ---

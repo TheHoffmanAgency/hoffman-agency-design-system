@@ -7,7 +7,7 @@ This is the **brain** behind Hoffman decks. It does two jobs:
 1. **Teaches restraint** — how to put the *right minimum* on a slide so the slide prompts the speaker instead of replacing them.
 2. **Catalogs the layouts** — a named set of **56 reusable slide layouts** (codes **L01–L59**, grounded in real Hoffman decks), each with *when to use it*, *what the one point is*, *what goes in each slot*, and *which brand surfaces it wears*. The codes are intentionally non-contiguous (gaps, plus one `b` suffix: `L24b`) because layouts were ported in waves; the catalog below groups them by *job*, not by number.
 
-The visual, directly-editable gallery of every layout lives in **`templates/deck/Deck.dc.html`** (58 slides — 56 layout codes, L01–L59, with L01 in three variants) — each slide there carries an inline `<!-- @layout … -->` comment repeating its core guidance, so the rules travel with the markup. Read this file to *choose*; open the deck to *build*.
+The visual, directly-editable gallery of every layout lives in **`templates/deck/Deck.dc.html`** (56 slides, one per layout code, L01–L59) — each slide there carries an inline `<!-- @layout … -->` comment repeating its core guidance, so the rules travel with the markup. Read this file to *choose*; open the deck to *build*.
 
 ---
 
@@ -169,7 +169,7 @@ Each entry: **BEST FOR** (when to pick it) · **THE ONE POINT** (what must domin
 **L03 · Agenda**
 - BEST FOR: a short, scannable table of contents.
 - THE ONE POINT: the shape of the journey — usually 3–5 numbered items.
-- SLOTS: eyebrow → numbered list (number + ≤4-word label) → optional big "AGENDA" wordmark.
+- SLOTS: eyebrow → numbered list (number + ≤4-word label + one icon from `assets/icons/`, not an emoji) → optional big "Agenda" wordmark.
 - SURFACES: paper with navy type, or a colour block.
 - KEEP IT HONEST: titles only, no descriptions. 3–5 items; if more, the deck has too many parts.
 
@@ -214,7 +214,8 @@ Each entry: **BEST FOR** (when to pick it) · **THE ONE POINT** (what must domin
 - BEST FOR: a playful section/region opener — a small multicolor cursive word above a huge acronym, expansion below.
 - THE ONE POINT: the big acronym IS the slide; the script word adds warmth, the expansion decodes it.
 - SLOTS: script word (≤9 letters, middle letters multicolor) → acronym (3–5 letters, huge) → expansion (one word/phrase per letter-group below).
-- SURFACES: a full lime (or navy) surface; acronym in navy; script multicolor; expansion in purple.
+- SURFACES: a full lime (or navy) surface; acronym in navy (paper or lime on navy); script multicolor; expansion in purple (cyan or white on navy).
+- CONTRAST: the coloured script letters are a named exception to the contrast check, because the acronym carries the meaning. On lime, cyan (1.13:1) and lavender (2.28:1) are too faint to read, so never put anything else in them there.
 - KEEP IT HONEST: the script move is the house "stretched" voice — use once. The acronym carries everything.
 
 **L10 · Plan-on-a-page matrix** *(signature, dense)*
@@ -252,7 +253,7 @@ Each entry: **BEST FOR** (when to pick it) · **THE ONE POINT** (what must domin
 - BEST FOR: three parallel insights, each with its own painterly icon card and a market-split read (e.g. Market A / Market B).
 - THE ONE POINT: the pattern across the three verticals; each column is one insight, proven with two market bullets.
 - SLOTS: title (≤10 words, the italic emphasis) → ≤30-word subtitle → per column: textured icon card → heading (≤7 words) → 2 bullets with a bold market lead-in (≤22 words each).
-- SURFACES: paper; cards carry the colour (tex-a / -b / -c) — one of the system's two sanctioned gradients (`DESIGN.md` → Colors → Rules); icons navy on white.
+- SURFACES: paper; cards carry the colour (tex-a / -b / -c) — one of the system's three sanctioned gradients (`DESIGN.md` → Colors → Rules); icons navy on white.
 - KEEP IT HONEST: three columns, equal weight. Two market bullets per column — not three. The card colour rotates; the insight doesn't compete.
 - RESEARCH VARIANT: 4–5 equal cards; a small-caps label may replace the icon card; a top rule in lime (strength) or purple (caveat) encodes valence. The card row of a research deck.
 
@@ -283,15 +284,15 @@ Each entry: **BEST FOR** (when to pick it) · **THE ONE POINT** (what must domin
 **L15 · Team roster**
 - BEST FOR: showing the whole team at once, grouped by role/market.
 - THE ONE POINT: the shape and seniority of the team.
-- SLOTS: title → grouped columns (Senior Counsel / Market A / Market B) → small portrait + name + role + ≤6-word remit each.
+- SLOTS: title → grouped columns (Senior Counsel / Market A / Market B) → small portrait + name + role + ≤4-word remit each.
 - SURFACES: paper; group headers in navy; headshots and member cards keep rounded corners (Nic's call, 2026-10-08).
 - KEEP IT HONEST: name + role + one remit line. No bios here — that's L16.
 
 **L16 · Single bio**
 - BEST FOR: one senior person who needs a paragraph.
 - THE ONE POINT: why this person earns the room's trust.
-- SLOTS: "Your team · role" eyebrow → portrait → name + title (the way the reference deck set it: *Nicolas Chan · Head of Digital & Chief Strategist, AMEA*) → 2–3 short paragraphs.
-- SURFACES: paper, sand card; circular portrait.
+- SLOTS: "Your team · role" eyebrow → portrait → name + title → 2–4 short paragraphs. The sample's name, title and text are placeholders: replace them all, and have the person approve the text.
+- SURFACES: paper with sand cards, or lime with white cards; circular portrait, always the person's own photo.
 - KEEP IT HONEST: appendix territory. Lead the bio with the most credible fact, not a date.
 
 ### Ideas & stories
@@ -353,7 +354,7 @@ Each entry: **BEST FOR** (when to pick it) · **THE ONE POINT** (what must domin
 **L41 · Data dashboard**
 - BEST FOR: survey / results / KPIs where several figures share one story — donut + horizontal bars + stat callouts.
 - THE ONE POINT: the headline finding, big; the breakdown supports it. Charts read at a glance, not studied.
-- SLOTS: eyebrow + title → donut (one headline % + label) → bars (3–5 categories, value + ≤3-word label) → callouts (3 figures + ≤4-word label).
+- SLOTS: eyebrow + title → donut (one headline % + label) → bars (3–5 categories, value + ≤3-word label) → callouts (3 figures + ≤4-word label). Every figure in the sample is made up: replace them all. When you change the donut's number, change its ring too (`--dash` = the percentage × 7.54).
 - SURFACES: paper; chart segments across the secondaries; navy type.
 - KEEP IT HONEST: one headline finding leads; the charts support it. No chart junk, no legend essays.
 
@@ -536,7 +537,7 @@ These six wear the **research anatomy**: a navy title bar (121px) with the title
 **L30 · Closing**
 - BEST FOR: the sign-off / hand to conversation.
 - THE ONE POINT: the invitation — a short imperative ("Let's tell your story.").
-- SLOTS: big headline w/ the italic emphasis → contact line → logo. The full-strength Storyline line only if the cover doesn't carry it (once per deck).
+- SLOTS: big headline w/ the italic emphasis → contact line → logo. The sample's Storyline line is faded to 12%, because the cover carries the full-strength one (once per deck). Bring it to full strength here only if the cover has none.
 - SURFACES: navy (with the line per the slot note), or lime.
 - BRAND MARK (Presenter decks, offered, not assumed): if the user says yes, the headline word becomes the animated brand mark from the Brand Mark Studio, exported transparent with `on=` this slide's surface. The closing is the suggested home; the user can direct it elsewhere. The storyline line then moves to the cover (`AGENTS.md` Section 17).
 - KEEP IT HONEST: a verb + a way to reach you. No recap, no bullets.

@@ -46,14 +46,57 @@ bundle has fallen behind its sources.
 
 ## Validate
 
-The repo has no compiler or validator of its own (the Node tooling was removed
-in v2.3.2; the Claude Design compiler left with the author). What you can run,
-with nothing installed: open the changed template or page in a browser and look;
-`tools/title_check.js` for headings; `tools/tile_count.js` for tiles. If you
-touched a component or one of the three scripts above, also run `node tools/sync_bundle.js --check` (needs Node, no
-packages). Then the `CHECKLIST.md` gate on anything visual you changed. Keep the layout counts in
-`AGENTS.md`, `README.md`, `SKILL.md`, `POWERPOINT.md` and
-`templates/powerpoint/layout-manifest.json` in step by hand.
+Before every push, run this (needs Node and git, no packages) or ask your AI
+assistant to run it:
+
+```bash
+node tools/check_repo.js
+```
+
+It finds private files (also in older commits, other branches and tags), broken
+links and missing assets, wrong addresses of the live site, leftovers of a merge, a
+version number that differs between files, a bundle that is older than its sources,
+wrong layout and photo counts, and start pages that do not open. It says what to do
+about each.
+
+It does not judge the design. Open the changed template or page in a browser and
+look; use `tools/title_check.js` for headings and `tools/tile_count.js` for
+tiles, then the `CHECKLIST.md` gate on anything visual you changed.
+
+## The Automatic Check
+
+GitHub runs the same check by itself (`.github/workflows/check.yml`) after every
+push and on every pull request. Each Monday it also tests that the live site and
+the raw documents answer.
+
+- **Where the result shows:** the **Actions** tab of the repository. Green is
+  fine. For a red run, open it: the page lists what is wrong and what to do.
+- **Who hears about it:** GitHub emails the person who pushed. For the Monday
+  test it emails whoever last changed the schedule in `check.yml`. In your GitHub
+  notification settings, under System → Actions, choose Email and "Only notify
+  for failed workflows". If an AI tool pushed with its own account, nobody at the
+  agency gets the email, so look at the Actions tab.
+- **It warns, it does not stop anything.** By the time it is red, the change is
+  already live. That is why you run it before pushing too.
+- **When it fails:** give the message to your AI assistant or a developer and ask
+  for a fix, or undo the last change. If the message says the browser did not
+  install, press **Re-run jobs**.
+- **After 60 days without any change here,** GitHub switches the Monday test off.
+  Switch it on again in the Actions tab. **Run workflow** there runs it at once.
+
+### If a private file got out
+
+A file uploaded on the GitHub website skips `.gitignore`, so the check only sees
+it once it is public. Deleting the file is not enough: the old version stays open
+to anyone in the history, and the check stays red until that is clean too.
+
+1. Tell the maintainer the same day. Treat the content as seen.
+2. Delete the file and push.
+3. Have a developer remove it from the history of every branch and tag, following
+   GitHub's guide [Removing sensitive data from a repository](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository).
+   Everyone then makes a fresh clone, or an old one brings the file back.
+4. Ask GitHub Support to clear the old copies, and check the forks.
+5. Delete the red runs in the Actions tab. They show the file's name.
 
 ## The Live Address
 
@@ -63,13 +106,23 @@ without the repository. If the repository is renamed, moved or made private, or
 GitHub Pages is turned off, change that address in the `<head>` of
 `templates/{deck,one-pager,social-tile}/*.dc.html` and
 `ui_kits/{website,app}/index.html`, and in `LLM_ENTRYPOINT.md` and
-`POWERPOINT.md`. Search the repository for `github.io` to find every use.
+`POWERPOINT.md`. Search the repository for `github.io` to find every use. Change it
+at the top of `tools/check_repo.js` too: the check then names each document and
+page that still has the old address.
+
+**Decks already sent out depend on it too.** A web deck or page built from the
+link loads its styles, fonts and scripts from the live site each time someone
+opens it. Move, rename or hide the repository and every one of them opens blank;
+nobody can change the address in a file a client already has. Offline they are
+blank as well, and a changed brand colour changes old decks. So send a PDF with
+anything that goes to a client.
 
 ## PowerPoint Template
 
 `templates/powerpoint/Hoffman.potx`, `Hoffman.pptx` (the same file saved as a
-presentation), `potx-index.json` and `Hoffman-layouts.jpg` are built, never
-edited by hand:
+presentation) and `potx-index.json` are built, never edited by hand. The
+overview picture `Hoffman-layouts.jpg` is not: when a layout changes, render
+that slide and replace its tile.
 
 ```bash
 python3 tools/build_powerpoint_template.py
@@ -102,7 +155,8 @@ added to the build script.
 2. Add an entry file named for the template, such as `Thing.dc.html`.
 3. Include a leading `@template` comment in the DC file.
 4. Include `ds-base.js` or the equivalent loader if the template consumes this
-   design system.
+   design system. Copy the "Saved on its own" script from the `<head>` of the deck
+   and put the new folder in its address.
 5. Regenerate the manifest on the master, or sync it mechanically in the repo; the
    compiler validates it at the next sync.
 
@@ -134,6 +188,12 @@ are the version's single source of truth, history, and shopfront respectively.
 `references/` is private source material. It may be absent from distributable
 clones. Never copy it into exports, zips, published URLs, PPTX/PDF handoffs, or
 standalone builds.
+
+This repository is public. `.gitignore` leaves out that folder and every office,
+PDF, CSV, ZIP and password file except the two PowerPoint templates. Never force
+one in, and never upload one on the GitHub website. If the system one day ships
+another such file, name it in `.gitignore` and in `TEMPLATES` in
+`tools/check_repo.js`.
 
 ---
 

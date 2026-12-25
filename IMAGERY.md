@@ -10,7 +10,7 @@ How any agent handles images in a Hoffman artifact. The recurring failure is eit
 Work out whether you can actually generate images in this session — an image-generation skill, an MCP image tool, or an image-model API key the user provides (for example a Gemini / Imagen key). State plainly what you have. Never promise images you can't produce.
 
 **2. Ask the user** (this is intake question 5):
-Generate images · the user supplies them · labeled placeholders for now. Only offer "generate" if step 1 says you can.
+Generate images · the user supplies them · house photos, for mood only · labeled placeholders for now. Only offer "generate" if step 1 says you can.
 
 **3. If generating — learn the style before you generate.**
 - Ask the user for **2–4 sample images** in the look they want.
@@ -21,12 +21,18 @@ Generate images · the user supplies them · labeled placeholders for now. Only 
 **4. If generating with no samples (or the user says "use ours") — fall back to the house style.**
 Use the **Hoffman house illustration style** documented below. It is the default so a build never stalls for lack of references.
 
-**5. If you can't generate, or the user declines — use placeholders, never bare boxes.**
+**5. If you can't generate, or the user declines — look for a house photo first.**
+Pick one from the 49 photos in [`assets/photography/README.md`](./assets/photography/README.md) when the picture only has to set a mood. They are AI-generated, so read "House photos are AI-generated" below before you use one. Don't link to a stock photo site.
+
+**6. If no house photo fits, or the picture must show something real — use placeholders, never bare boxes.**
 Drop a labeled `.tha-placeholder` where each image belongs (`AGENTS.md Section 4`): `Type · Aspect · generate W×Hpx`, an art-direction hint, and a full two-to-three-sentence generation prompt. A placeholder is a real slot the next person can act on — not a grey box, and not an excuse to leave the slide text-only.
 
 ## Two kinds of image — don't confuse them
 - **Illustration** (the house style below) — flat editorial illustration for a **concept or metaphor**: "why now," "the choice," a tension, an idea. This is what the AI generates by default.
-- **Photograph** — candid, natural-light, bright high-key (neutral white balance, never an amber grade), business-casual real people and places (`README.md` → Imagery direction) — for real teams, offices, events. The 49 house photos are listed in [`assets/photography/README.md`](./assets/photography/README.md): check there first. Use a photo placeholder when a real photo is needed; never illustrate a real, named person. Build photo prompts from the photography seeds in `PROMPTS.md`.
+- **Photograph** — candid, natural-light, bright high-key (neutral white balance, never an amber grade), business-casual people and places (`README.md` → Imagery direction). Real teams, offices, events and clients need **real photos**, supplied by the user. Until those arrive, use a photo placeholder; never illustrate a real, named person. Build photo prompts from the photography seeds in `PROMPTS.md`.
+
+## House photos are AI-generated
+All 49 photos in `assets/photography/` were made by an image model. The people are not Hoffman staff, and the places are not our offices. Use them for mood. Never caption or imply one as our team, our office, an event or a client. Tell the user whenever you used one, and which. The same goes for any photo you generate yourself.
 
 ## The Hoffman house illustration style
 The documented default when the user hasn't supplied their own samples.

@@ -4010,9 +4010,9 @@ function StatsStrip() {
     label: 'Tech comms, specifically.',
     color: 'var(--tha-violet)'
   }, {
-    num: '7',
+    num: '16',
     unit: 'offices',
-    label: 'SJ · LDN · SG · TPE · TKY · BJ · SEL.',
+    label: 'Asia, the US and Europe.',
     color: 'var(--tha-aqua)'
   }, {
     num: '312',
