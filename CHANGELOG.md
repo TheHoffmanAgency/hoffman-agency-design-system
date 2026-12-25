@@ -21,6 +21,19 @@ Everything that's changed in the Hoffman design system, newest first.
 > If one rule landed in several files, list every file. Versioning rules:
 > `CONTRIBUTING.md` → Versioning.
 
+## 2026-12-25 — Claude Code starts from the short guide (v3.4.0 → v3.4.1)
+
+Takeo Apitzsch, asked whether `CLAUDE.md` may change so that Claude Code starts from the shorter guide: "Update CLAUDE.md". Asked whether any of the 49 house photos are real: "All are AI-made", so their label stays.
+
+### `CLAUDE.md`
+- To build something, Claude Code reads `LLM_ENTRYPOINT.md` first, and then only what the row for the job names. It used to read `AGENTS.md`, `README.md`, `DESIGN.md` and `POWER-DESIGN-PRINCIPLES.md` every time, about 190 KB.
+- It works in a copy of the start file, and saves finished work and client material outside this public repository.
+- Changing the system itself has its own steps: read `CONTRIBUTING.md`, search every file for the old value, change the three version lines together, and tell the owner before a visible change goes live.
+- The list of files not to edit by hand now includes `templates/*/support.js`, the PowerPoint files, the standalone brand tour and the README banner, each with the script that builds it.
+- `AGENTS.md` still wins where files disagree. The confidentiality rule has not changed.
+
+Patch: a reading order; no rule, token, component or template changed.
+
 ## 2026-12-25 — Clearer start, corrected samples, Asian languages, honest photos, automatic checks (v3.3.1 → v3.4.0)
 
 Takeo Apitzsch: "Is there anything else we could improve?" A review found faults in five areas. Shown the list, he answered: "Ok do it."

@@ -1,35 +1,38 @@
 # CLAUDE.md
 
-**`AGENTS.md` is the canonical instruction file for this project.** This file exists only to route Claude (Claude Code, claude.ai, and any Claude-based tool that looks for `CLAUDE.md`) to it.
+This file sends Claude (Claude Code, claude.ai, and any Claude-based tool that looks for `CLAUDE.md`) to the parts of the design system that fit the job.
 
-👉 **Read [`AGENTS.md`](./AGENTS.md) first and treat it as your primary system instructions.** It contains the full orientation: which files to read in what order, the medium-precedence rules (web vs. slides), the slide-design SOPs, and the hard rules for producing on-brand output.
+**`AGENTS.md` is the canonical instruction file for this project.** Where two files disagree, it wins, over this file too. For an exact colour, font or spacing value, use `DESIGN.md`; its type sizes are for web pages, not slides. `AGENTS.md` is long, so open it only when a step below sends you there.
 
-Everything below is a summary. If it ever conflicts with `AGENTS.md`, **`AGENTS.md` wins.**
+## Building something with the system
 
-## Fast orientation (see `AGENTS.md` for the authoritative version)
+A deck, a page, a tile, a document or an app screen:
 
-Read in this order before building anything:
-0. **`INTAKE.md`** — run this first: a few questions (medium · mode · audience/tone/language · colour · imagery) to confirm the brief before you build. Pair it with **`IMAGERY.md`** to settle the image question. (Voice/wording stay the user's own — no house writing style imposed.)
-1. **`AGENTS.md`** — the authority. Section 0 (medium precedence: web vs. slides) is the most important thing in the system.
-2. **`README.md`** — the human read of the brand (voice, content fundamentals, annotated file map).
-3. **`DESIGN.md`** — machine-readable single source of truth for every token (color, type, spacing, radius, shadow) + voice/imagery rules.
-4. **`POWER-DESIGN-PRINCIPLES.md`** — portable craft layer; a reference to honor, not rigidly follow.
+1. Read **[`LLM_ENTRYPOINT.md`](./LLM_ENTRYPOINT.md)**, all of it. It has the brand rules in short, and one row per job that says what else to read and which file to start from. Its first part is for people who only have the link. You can skip the addresses there, but the notes on decks, websites, PowerPoint and other languages apply to you too.
+2. Before you build, settle the brief with the questions in **[`INTAKE.md`](./INTAKE.md)** and the pictures with **[`IMAGERY.md`](./IMAGERY.md)**. Keep the user's own wording. For agency copy you write yourself, `LLM_ENTRYPOINT.md` Section 2 has the voice.
+3. Read what your row names. If it names `AGENTS.md`, leave out the sections for other jobs: 13 is PowerPoint, 14 to 16 are HTML only, 19 is research decks, 20 is social tiles.
+4. Work in a copy of the start file, and leave `templates/` and `ui_kits/` as they are: they are the shared samples. This repository is public, so save finished work and client material somewhere else. If you don't know where, ask.
+5. When the work is finished, check it against **`ANTI_PATTERNS.md`**, go through **[`CHECKLIST.md`](./CHECKLIST.md)**, the parts for your medium, and paste its delivery report.
 
-Then read by task:
-- **Deck / slides (1920×1080)** → `SOUNDCHECK.md` + `LAYOUTS.md` + `AGENTS.md` Sections 0–18; build from `templates/deck/Deck.dc.html`.
-- **Native PowerPoint (`.pptx`)** → `POWERPOINT.md` first, then the deck route above.
-- **Web page** → `README.md` web sections + `ui_kits/website/` + `DESIGN.md` web type scale.
-- **Product app / dashboard** → `ui_kits/app/` + `ui_kits/app/COMPONENTS.md` + `DESIGN.md`.
-- **Social tile / one-pager** → the matching folder in `templates/`.
-- **AI imagery** → `IMAGERY.md` (the decide-and-source workflow + house illustration style), then `PROMPTS.md` (copy-paste prompt templates).
-- **Before shipping** → the `CHECKLIST.md` gate; paste its delivery report.
+For looking something up, not for reading through, unless your row names a section: **`README.md`** (the brand in prose, the file map), **`DESIGN.md`** (exact values), **`POWER-DESIGN-PRINCIPLES.md`** (general craft).
+
+## Changing the system itself
+
+A rule, a colour, a template, a component, a tool or an asset. Skip the steps above and read **[`CONTRIBUTING.md`](./CONTRIBUTING.md)**. Then:
+
+- Search the whole repository for the old value or wording, `AGENTS.md` included. The guides, templates and PowerPoint script repeat it, and every copy has to change, apart from old `CHANGELOG.md` entries and the archived v1 guidelines. For a colour, search for its name too: contrast figures are written out in several files.
+- Change the version in `package.json`, the Version line in `README.md` and `CHANGELOG.md` in the same commit.
+- Web decks and pages already sent out load their styles, scripts and fonts from the live site, so a push to `main` changes those parts of them. PDFs and PowerPoint files stay as they were. Tell the owner before you push a visible change.
+- Run `node tools/check_repo.js` before every push.
 
 ## Runtime files you load in code
 - **`colors_and_type.css`** — all color + type tokens + `@font-face`. Link on every page.
 - **`_ds_bundle.js`** — compiled components on `window.HoffmanAgencyDesignSystem_d10f7f`.
 
 ## Do NOT hand-edit
-`_ds_bundle.js`, `_ds_manifest.json`, `_adherence.oxlintrc.json` are generated. Edit the sources; after changing `ui_kits/**/*.jsx`, `assets/emoji/fluent-emoji.js`, `slides/deck-stage.js` or `slides/image-slot.js`, run `node tools/sync_bundle.js`.
+- `_ds_bundle.js`, `_ds_manifest.json`, `_adherence.oxlintrc.json` and `templates/*/support.js` are generated. When you change the system itself, edit the sources; after changing `ui_kits/**/*.jsx`, `assets/emoji/fluent-emoji.js`, `slides/deck-stage.js` or `slides/image-slot.js`, run `node tools/sync_bundle.js`. It rebuilds the code in `_ds_bundle.js` only. The other files are frozen: if one repeats a value you changed, correct just that value and log it in `CHANGELOG.md`.
+- `templates/powerpoint/Hoffman.pptx`, `Hoffman.potx` and `potx-index.json` are built by `python3 tools/build_powerpoint_template.py`. Change the script and run it, with `python-pptx` installed (`tools/requirements.txt`): without it the files lose their example slides.
+- `Hoffman Brand Tour.html` is built from `templates/brand-tour/BrandTour.dc.html` by `python3 templates/brand-tour/export_standalone.py`. The banner `assets/readme/hero.svg` is built by `python3 assets/readme/build-hero.py`, after the tour.
 
 ## 🔒 Confidential
 `references/` is the owner's private source material. **Never** export, copy, bundle, publish, or include it in any deliverable. Read for context only.
