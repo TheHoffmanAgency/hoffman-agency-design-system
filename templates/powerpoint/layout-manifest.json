@@ -10,9 +10,9 @@
     "body":      { "pxRange": [30, 36],   "ptRange": [15, 18],  "font": "Poppins", "default": 32 },
     "subhead":   { "pxRange": [40, 52],   "ptRange": [20, 26],  "font": "Poppins", "default": 44 },
     "title":     { "pxRange": [64, 80],   "ptRange": [32, 40],  "font": "Poppins", "note": "bias 72–80; emphasis (key word or phrase) in Libre Baskerville italic" },
-    "statement": { "pxRange": [120, 132], "ptRange": [60, 66],  "font": "Poppins", "note": "section / big-claim display" },
+    "statement": { "pxRange": [120, 132], "ptRange": [60, 66],  "font": "Poppins", "note": "section / big-claim / closing-line display" },
     "cover":     { "pxMin": 176,          "ptMin": 88,          "font": "Poppins", "note": "size-to-fit; grow to fill on 1–2 lines" },
-    "giant":     { "pxAbout": 240,        "ptAbout": 120,       "font": "Poppins", "note": "closing / punchline hero word" }
+    "giant":     { "pxAbout": 240,        "ptAbout": 120,       "font": "Poppins", "note": "punchline hero word (L45); a closing of one or two words may use it" }
   },
 
   "rules": {
@@ -50,7 +50,7 @@
         { "name": "motif", "role": "optional small graphic / one Fluent emoji", "region": "corner", "optional": true }
       ], "keepHonest": "One or two words. Never a sentence, never bullets. NOT a holding slide for workflow content — that is L35." },
 
-    { "code": "L32", "name": "Section divider (spectrum bar)", "family": "dividers", "modes": ["both"], "onePoint": "Section name huge; mono number the second voice; edge bar instead of colour flood.", "surfaces": ["navy", "rotating"], "fullBleed": true, "bleedEdges": ["left bar"], "logo": "white-lime", "maxElements": 3,
+    { "code": "L32", "name": "Section divider (spectrum bar)", "family": "dividers", "modes": ["both"], "onePoint": "Section name huge; mono number the second voice; edge bar instead of colour flood.", "surfaces": ["navy", "rotating"], "fullBleed": true, "bleedEdges": ["left bar"], "logo": "variant by surface", "maxElements": 3,
       "slots": [
         { "name": "spectrumBar", "region": "full-height flush left", "box": [0, 0, 96, 1080] },
         { "name": "number", "role": "01", "tier": "subhead" },

@@ -353,12 +353,12 @@ Two decision rules sit **above** the tokens:
 The palette has **two primaries doing structural work** and **four secondaries used as layout "moods."**
 
 **Color proportions are MEDIUM-DEPENDENT:**
-- **Web** — keep it disciplined so pages read as one voice: intended page-level proportions are **Navy 30% · Lime 30% · Lavender · Purple · Cyan · Teal at ~10% each.** Lead with one dominant secondary mood; don't scatter all six across one page.
+- **Web** — keep it disciplined so pages read as one voice: intended page-level proportions are **Navy 30% · Lime 30% · Lavender · Purple · Cyan · Teal at ~10% each.** Within one section, lead with one dominant secondary mood; don't scatter all six across it.
 - **Social** — one full-bleed surface plus one accent per tile, with the surface rotating across a carousel (`AGENTS.md Section 20`).
 - **Slides / office docs** — **the 30/30/10… ratio does NOT apply.** A deck moves through the *whole* palette deliberately: each section/divider, audience, or theme can own its own full-color surface (teal section, purple section, lime section, violet section…), so color carries structure and the deck never looks navy-paper-uniform. The only color rules that still bind on slides are **WCAG contrast** and **one dominant color per individual slide** (so each slide still has a clear mood — variety lives *across* slides, not within one). See `AGENTS.md Section 0`.
 
 - **Primary (`{colors.primary}` — Navy)** is the structural color: section backgrounds, body type, hairline rules. Pair with `{colors.on-primary}` for type.
-- **Primary accent (`{colors.accent}` — Lime)** is the hero accent. Used in short bursts: underlines, highlights, the storyline squiggle, a single CTA button, the eyebrow dot. **Lime fails WCAG as text on white** — for lime-toned text on light backgrounds, use `{colors.accent-strong}` (#687600).
+- **Primary accent (`{colors.accent}` — Lime)** is the hero accent. On a light or navy section it comes in short bursts: underlines, highlights, the storyline squiggle, a single CTA button, the eyebrow dot. It can also fill a whole section, with navy type: that is how a web page reaches its 30%. **Lime fails WCAG as text on white** — for lime-toned text on light backgrounds, use `{colors.accent-strong}` (#687600).
 - **Secondary (`{colors.secondary}` — Lavender)** and **tertiary (`{colors.tertiary}` — Purple)** are the warm accent pair. Lavender on navy is high-energy; purple as a full-bleed section is a confident editorial pause. They may sit on each other — and, now, on the cool pair too (see Rules).
 - **Quaternary (`{colors.quaternary}` — Cyan)** and **quinary (`{colors.quinary}` — Teal)** are the cool accent pair. Teal makes a credible alternate section background; cyan reads well on teal and vice versa. Every secondary is a viable **surface**, not just an accent — see `preview/brand-color-pairings.html`.
 - **Neutral (`{colors.neutral}` — Paper)** is the default surface — a warm off-white, never `#FFFFFF`. Pure white reads clinical against this palette.
@@ -369,7 +369,7 @@ The palette has **two primaries doing structural work** and **four secondaries u
 
 ## Typography
 
-> **Type SCALE below (the `fontSize` px values) is the WEB scale.** On slides / office docs use the slide type scale in `AGENTS.md Section 1` — enforced as FLOORS, biased high (1pt = 2px on 1080p): **20–24px** labels · **30–36px** body (default 32) · **40–52px** subhead · **64–80px** title · **120–132px** statement/divider · **176px+** cover (size-to-fit) · **~240px** closing word — never the 16px web body. The *families, weights, italic-word move, and letter-spacing* here apply to every medium.
+> **Type SCALE below (the `fontSize` px values) is the WEB scale.** On slides / office docs use the slide type scale in `AGENTS.md Section 1` — enforced as FLOORS, biased high (1pt = 2px on 1080p): **20–24px** labels · **30–36px** body (default 32) · **40–52px** subhead · **64–80px** title · **120–132px** statement/divider/closing line · **176px+** cover (size-to-fit) · **~240px+** giant word (L45); a closing of one or two words up to ~240px — never the 16px web body. The *families, weights, italic-word move, and letter-spacing* here apply to every medium.
 
 The system uses **two families.**
 
@@ -517,7 +517,7 @@ The agency sells *earned* credibility, so every artifact the system produces is 
 - Use lime as text on white. Use `{colors.accent-strong}` instead.
 - Apply gradients (beyond the three sanctioned exceptions in Colors → Rules), frosted glass, parallax, or scroll-jacking.
 - Reach for agency clichés: *unlocking, leveraging, end-to-end, at the intersection of, best-in-class, disruptive, revolutionary, storytelling solutions*.
-- Place the 2-color (navy + lime) logo on lime, navy or a secondary background. Use the 1-color navy logo on lime and cyan, and the 1-color white logo on navy, purple, teal and lavender.
+- Place the 2-color (navy + lime) logo on lime, navy or a secondary background. Use the 1-color navy logo on lime and cyan, and the 1-color white logo on navy, purple, teal and lavender (white + lime is also allowed on navy).
 - Add filler sections, ornamental stats, or decorative imagery. One thousand no's for every yes.
 - Fill a social tile. A tile subtracts: one idea, ≤4 elements, ≤15 words, ≤1 mark and at least 40% quiet; extra content becomes another tile (`AGENTS.md` Section 20).
 - Invent a statistic, testimonial, client name, logo, result or source to make a layout feel complete. Unsourced is cut; unknown is labelled.

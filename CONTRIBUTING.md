@@ -27,9 +27,8 @@ neither installed nor required. Their sources (`ui_kits/**/*.jsx`,
 `colors_and_type.css`, the `@dsCard`/`@template` comments) are in the repo for
 whoever writes a builder later.
 
-If the compiler is not available and the current export must be repaired, keep
-the generated-file change mechanical: update only stale paths or metadata that
-can be derived from source files.
+If one of these files must be repaired, keep the change mechanical: update only
+stale paths or metadata that can be derived from source files.
 
 **The code in `_ds_bundle.js` can be rebuilt.** After any change to
 `ui_kits/**/*.jsx`, `assets/emoji/fluent-emoji.js`, `slides/deck-stage.js` or
@@ -146,8 +145,8 @@ added to the build script.
    <!-- @dsCard group="Brand" name="Card name" subtitle="What it shows" viewport="700x400" -->
    ```
 
-3. Keep paths relative to the artifact. Regenerate the manifest on the master, or
-   sync it mechanically in the repo; the compiler validates it at the next sync.
+3. Keep paths relative to the artifact. Leave `_ds_manifest.json` as it is: it is
+   frozen, and no page in this repository reads it.
 
 ## Adding A Template
 
@@ -157,8 +156,8 @@ added to the build script.
 4. Include `ds-base.js` or the equivalent loader if the template consumes this
    design system. Copy the "Saved on its own" script from the `<head>` of the deck
    and put the new folder in its address.
-5. Regenerate the manifest on the master, or sync it mechanically in the repo; the
-   compiler validates it at the next sync.
+5. Leave `_ds_manifest.json` as it is: it is frozen, and no page in this
+   repository reads it.
 
 ## Versioning
 

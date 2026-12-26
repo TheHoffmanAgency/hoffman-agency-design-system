@@ -95,7 +95,7 @@ Type — set these IN THE DECK layer, do NOT render them in the image:
 Layout: asymmetric — type anchored in the left ~60%, the image or graphic filling the right. No empty right-hand strip (`AGENTS.md Section 2.5`).
 
 Chrome:
-* Horizontal logo, bottom-left, ~32px tall, 72px from the left/bottom edges (inside the 0.5″ safe margin). Variant matches background (2-color on paper, navy on lime and cyan, white on navy and the dark secondaries).
+* Horizontal logo, bottom-left, ~32px tall, 72px from the left/bottom edges (inside the 0.5″ safe margin). Variant matches background (2-color on paper, navy on lime and cyan, white on purple, teal and lavender, white or white + lime on navy).
 * Slide number + label, bottom-right, JetBrains Mono 22px / 11pt, letter-spacing 0.12em, UPPERCASE.
 
 Optional: one hand-drawn annotation (underline / double underline / circle / arrow / tick / cross-out — the approved set in `assets/annotations/`), in a brand colour different from the word it marks.

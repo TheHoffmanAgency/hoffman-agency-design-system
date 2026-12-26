@@ -43,7 +43,7 @@
     },
     "navy": {
       "variant": "white",
-      "reason": "1-color pure-white logo on navy (white-lime 2-color also allowed if the lime accent clears contrast)",
+      "reason": "1-color pure-white logo on navy; the white-lime logo is equally allowed",
       "alsoAllowed": [
         "white-lime"
       ]
@@ -54,7 +54,7 @@
     },
     "violet": {
       "variant": "white",
-      "reason": "1-color pure-white logo; violet is light-leaning \u2014 verify WCAG before trusting white"
+      "reason": "1-color pure-white logo on violet, the same color as lavender (3.07:1, enough for a logo)"
     },
     "teal": {
       "variant": "white",
@@ -66,7 +66,7 @@
     },
     "lavender": {
       "variant": "white",
-      "reason": "1-color white on lavender if it clears WCAG; else navy"
+      "reason": "1-color pure-white logo on lavender (3.07:1, enough for a logo)"
     },
     "image-dark-overlay": {
       "variant": "white",

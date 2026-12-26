@@ -21,6 +21,36 @@ Everything that's changed in the Hoffman design system, newest first.
 > If one rule landed in several files, list every file. Versioning rules:
 > `CONTRIBUTING.md` → Versioning.
 
+## 2026-12-26 — Four rules read the same in every guide (v3.4.1 → v3.5.0)
+
+A ten-slide test deck, built only from the guides, met four places where one guide said one thing and another guide or the template said something else. Takeo Apitzsch, asked whether to fix them: "Fix the guides".
+
+### The closing slide follows its template — `AGENTS.md` (Sections 1, 11, 17), `CHECKLIST.md`, `DESIGN.md`, `LAYOUTS.md`, `README.md`, `SKILL.md`, `templates/powerpoint/layout-manifest.json`, `templates/brand-tour/BrandTour.dc.html`, `slides/Hoffman Brand Guidelines.html`, `slides/Hoffman Brand Guidelines-print.html`
+- The guides asked for one giant word at ~240px. The L30 sample (120px), its PowerPoint layout (62pt) and its contract (statement size, up to six words) show a short line. Now: a closing line of up to about six words at 120–132px (60–66pt), then the contact and the logo.
+- A closing of one or two words may still go up to ~240px, and the animated brand mark keeps its size, so finished decks stay right.
+- ~240px and up is the giant word on L45, the punchline.
+
+### On navy, the white logo or the white + lime logo — `AGENTS.md` (Section 7), `CHECKLIST.md` (two places), `DESIGN.md`, `PROMPTS.md`, `POWERPOINT.md`, `docs/portable-brand-brief-social.md`, `assets/asset-manifest.json`, `templates/powerpoint/layout-manifest.json`, the brand tour (screens 6 and 9), both brand guidelines files (slide 10)
+- Some guides allowed only the white logo on navy, while `README.md` and the deck template allow or use white + lime too, and `POWERPOINT.md` and `assets/asset-manifest.json` allowed it with a condition. Both are now allowed on navy in every guide. Purple, teal and lavender still take the white logo only.
+- The brand guidelines slide listed cyan with the dark colours. Cyan takes the navy logo, as it does everywhere else.
+- `assets/asset-manifest.json` left the logo on lavender open. It is the white one, as in every guide: 3.07:1 is enough for a logo. The tour put the navy + lime logo there, and says white now.
+- The PowerPoint contract of L32 asked for white + lime on any ground. It now says that the logo follows the ground.
+
+### A web page keeps fixed colour shares — `INTAKE.md`, `LLM_ENTRYPOINT.md`, `DESIGN.md`, `README.md`, both brand guidelines files (slide 20)
+- `INTAKE.md` told every job to change colour by section, landing pages included. The default now depends on the medium: decks and documents change colour by section, a web page keeps navy 30%, lime 30% and about 10% for each of the other four, a social tile takes one surface and one accent, and an app screen stays navy-led.
+- `LLM_ENTRYPOINT.md` names the shares in its website part. The brand guidelines slide gave them for "any layout"; it now says web page, and that decks move through the whole palette.
+- `DESIGN.md` and `README.md` said that lime is only for short bursts, and `DESIGN.md` that all six colours should not be on one page, so nobody could reach the shares. Both now say: one secondary leads each section, and lime can fill a whole section, with navy type.
+
+### This repository is the only master — `AGENTS.md`, `README.md`, `CONTRIBUTING.md`, `HANDOVER.md`
+- Removed: "The system lives in two places, the Claude Design master and this repo, and a change is done when both carry it." It has been untrue since the handover (v3.0.0). The promise that a compiler checks generated files "at the next master sync" is gone too.
+- `README.md` no longer says that the repository has no validator, or that a compiler checks changes later. It names `node tools/check_repo.js`, which does the checking now.
+- `CONTRIBUTING.md`: for a new card or template, `_ds_manifest.json` stays as it is. It used to say that the master rebuilds that file.
+- `HANDOVER.md`: the heading "Two masters, one truth" is now "One master: this repository".
+
+`Hoffman Brand Tour.html` is rebuilt from its template.
+
+Minor: rules are clarified and one is widened. Nothing that was on-brand before breaks.
+
 ## 2026-12-25 — Claude Code starts from the short guide (v3.4.0 → v3.4.1)
 
 Takeo Apitzsch, asked whether `CLAUDE.md` may change so that Claude Code starts from the shorter guide: "Update CLAUDE.md". Asked whether any of the 49 house photos are real: "All are AI-made", so their label stays.

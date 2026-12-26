@@ -81,7 +81,7 @@ Run against the **exported file**, not the source that made it (`POWERPOINT.md S
 - [ ] **Theme fonts are Poppins** (major + minor), or Noto Sans in a Vietnamese deck — not Calibri/Aptos/Arial; theme colours match the Hoffman palette (`POWERPOINT.md Section 2`)
 - [ ] No unintended **fallback font** in any text run; fonts embedded when portability requires it
 - [ ] Only approved logo files used; every logo's **aspect ratio within 1%** of `assets/asset-manifest.json` (set one dimension, derive the other, lock ratio)
-- [ ] **Logo variant matches surface** — paper/white/sand → 2-colour, **lime and cyan → 1-colour navy**, navy/purple/teal/lavender → 1-colour white
+- [ ] **Logo variant matches surface** — paper/white/sand → 2-colour, **lime and cyan → 1-colour navy**, purple/teal/lavender → 1-colour white, navy → 1-colour white or white + lime
 - [ ] No content overlaps a **protected** logo / boxed-Storyline zone (the full-frame line is a background layer, exempt)
 - [ ] No element spills off-canvas; no image **stretched** (displayed ratio ≈ source); no low-res image over-enlarged
 - [ ] Every diagram **arrow connects a visible source and target** — not open space, not an oversized textbox edge; workflows use L35
@@ -99,7 +99,7 @@ Run against the **exported file**, not the source that made it (`POWERPOINT.md S
 - [ ] No upright Libre Baskerville used as body or display
 - [ ] Sentence case on headings; UPPERCASE only on eyebrows (tracked at 0.14em)
 - [ ] One hero idea per surface — everything else shrinks hard
-- [ ] **Slides only:** uses the **slide type scale as FLOORS, biased high** (20–24px labels · 30–36px body / def 32 · 40–52px subhead · 64–80px title · 120–132px statement/divider · 176px+ cover · ~240px closing) — NOT the 28px "safe" or 16px web body; **≤ 3 distinct sizes** per slide (see `AGENTS.md Section 1`)
+- [ ] **Slides only:** uses the **slide type scale as FLOORS, biased high** (20–24px labels · 30–36px body / def 32 · 40–52px subhead · 64–80px title · 120–132px statement/divider/closing line · 176px+ cover · ~240px+ giant word on L45; a closing of one or two words up to ~240px) — NOT the 28px "safe" or 16px web body; **≤ 3 distinct sizes** per slide (see `AGENTS.md Section 1`)
 - [ ] **Slides only:** no micro-text — nothing ≤10pt except a functional eyebrow / mono label; on-slide sources, footnotes, placeholder captions & repeated sub-labels are cut (sources → speaker notes); **3–5 large elements** per slide (see `AGENTS.md Section 9`)
 
 ## Color — contrast lines are **HARD**
@@ -135,7 +135,7 @@ Run against the **exported file**, not the source that made it (`POWERPOINT.md S
 
 ## Logo
 
-- [ ] Logo variant matches background: paper/white/sand → 2-color; lime and cyan → 1-color navy; navy, purple, teal or lavender → 1-color pure white (`assets/asset-manifest.json` → `surfaceToLogo`)
+- [ ] Logo variant matches background: paper/white/sand → 2-color; lime and cyan → 1-color navy; purple, teal or lavender → 1-color pure white; navy → 1-color pure white or white + lime (`assets/asset-manifest.json` → `surfaceToLogo`)
 - [ ] Logo on a fixed corner, clearspace ≥ cap-height of "H" on all four sides
 - [ ] Not rotated, stretched, recolored, or below min size (24px tall horizontal / 32px tall stacked)
 - [ ] On social carousels: logo on cover + closing tiles only is acceptable; on internal decks/docs, every page can carry the chrome logo

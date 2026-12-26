@@ -87,7 +87,7 @@ NO other decorative linework: no extra wavy lines, no squiggly arrows beyond the
 - Square tile 2160×2160 (LinkedIn/IG): full-bleed color surface; asymmetric layout — type biased to the left or top ~60–70%, deliberate negative space in the rest. Series marker small in the top-left in JetBrains Mono: "Name · n/N".
 - Story 1080×1920: same rules, hero statement in the vertical center third, eyebrow top-left, CTA near bottom.
 - Carousel logic: rotate surfaces tile-to-tile (e.g. navy → lavender → teal → lime → purple), keep the type system identical so the set reads as one voice. Cover and closing tiles may carry the squiggle and the logo; middle tiles carry NO logo.
-- Logo (when used): the wordmark "Hoffman Agency" — white version on navy/purple/teal/lavender, navy version on lime/cyan, the two-colour (navy + lime) version on paper/white. Bottom-left, small. Never stretched, never recolored beyond these.
+- Logo (when used): the wordmark "Hoffman Agency" — white version on purple/teal/lavender, white or white + lime version on navy, navy version on lime/cyan, the two-colour (navy + lime) version on paper/white. Bottom-left, small. Never stretched, never recolored beyond these.
 
 ## 9 · Photography (when a tile uses an image)
 Unposed, documentary, natural light, business-casual people in saturated colours, bright high-key with a clean neutral white balance, eye-level. Never staged stock poses, or a dark or amber grade. If type sits on a photo, flood it with a 60–75% Deep Navy overlay first (75% whenever small or lime type sits on it) — type never sits on a raw image. Black-and-white is allowed for portrait gravitas only.

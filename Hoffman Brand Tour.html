@@ -2791,10 +2791,10 @@ class Component extends DCLogic {
   LOGO_BGS = [
     { name: 'Paper', hex: '#FAFAF7', file: 'navy-lime', rule: 'Light ground → the two-color logo. Full brand.' },
     { name: 'Lime',  hex: '#D2EB00', file: 'navy',      rule: 'Lime ground → one-color navy. Lime-on-lime vanishes.' },
-    { name: 'Navy',  hex: '#182D43', file: 'white',     rule: 'Navy ground → pure white. Never the 2-color on dark.' },
-    { name: 'Teal',  hex: '#145F7B', file: 'white',     rule: 'Any secondary → pure white, always.' },
-    { name: 'Lavender', hex: '#CB65FF', file: 'white',  rule: 'Any secondary → pure white, always.' },
-    { name: 'Purple', hex: '#6103B9', file: 'white',    rule: 'Any secondary → pure white, always.' },
+    { name: 'Navy',  hex: '#182D43', file: 'white',     rule: 'Navy ground → pure white or white + lime. Never navy + lime.' },
+    { name: 'Teal',  hex: '#145F7B', file: 'white',     rule: 'Purple, teal, lavender → pure white, always. Cyan → navy.' },
+    { name: 'Lavender', hex: '#CB65FF', file: 'white',  rule: 'Purple, teal, lavender → pure white, always. Cyan → navy.' },
+    { name: 'Purple', hex: '#6103B9', file: 'white',    rule: 'Purple, teal, lavender → pure white, always. Cyan → navy.' },
   ];
   TIERS = [
     { n: 'Eyebrow / label', px: 22,  w: 700, demo: 'CATEGORY LABEL', ls: '.14em', up: true },
@@ -2803,7 +2803,7 @@ class Component extends DCLogic {
     { n: 'Content title',   px: 72,  w: 700, demo: 'Built for tech.', ls: '-.02em' },
     { n: 'Statement',       px: 126, w: 700, demo: 'Momentum.', ls: '-.03em' },
     { n: 'Cover',           px: 176, w: 800, demo: 'helllllo.', ls: '-.035em' },
-    { n: 'Closing word',    px: 240, w: 800, demo: 'Onward.', ls: '-.04em' },
+    { n: 'Punchline word',  px: 240, w: 800, demo: 'Onward.', ls: '-.04em' },
   ];
   ANN = {
     underline: ['01', '03', '07', '10'],
@@ -3277,7 +3277,7 @@ class Component extends DCLogic {
     out.surf8Rule = { margin: 0, font: '500 32px/1.45 var(--font-sans)', maxWidth: '34em', color: fMut, transition: 'color .45s' };
     out.surfName = sf.name.toUpperCase();
     out.surfHex = sf.hex.toUpperCase();
-    out.surfRule = sfDark ? 'Dark surface → white or light type. The white logo. Lime accents welcome.' : (sf.name === 'Lime' || sf.name === 'Cyan' ? 'Loud surface → navy type only. Lime and cyan are backgrounds, never text.' : 'Light surface → navy type. The two-color logo lives here.');
+    out.surfRule = sfDark ? 'Dark surface → white or light type. The white logo' + (sf.name === 'Navy' ? ', or white + lime' : '') + '. Lime accents welcome.' : sf.name === 'Lavender' ? 'Bright surface → navy type. The white logo.' : (sf.name === 'Lime' || sf.name === 'Cyan' ? 'Loud surface → navy type only. Lime and cyan are backgrounds, never text.' : 'Light surface → navy type. The two-color logo lives here.');
     out.surfEm = { fontFamily: 'var(--font-serif)', fontStyle: 'italic', fontWeight: 400, color: sfDark ? '#D2EB00' : '#6103B9', transition: 'color .45s' };
     out.swatches = this.PAL.map((c, i) => ({
       name: c.name.toUpperCase(), hex: c.hex.toUpperCase(),

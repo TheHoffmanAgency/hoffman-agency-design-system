@@ -185,6 +185,7 @@ White and sand (`#F1EFE7`) follow the paper row, but `#687600` is too faint on s
 **Marketing Web**
 
 - Use `ui_kits/website/` components.
+- Colour shares are fixed: navy 30%, lime 30%, and lavender, purple, cyan and teal about 10% each (`DESIGN.md` → Colors). A section can be one full block of colour, as in the sample, as long as the page keeps these shares. Only decks and documents change colour with every section.
 - Generous whitespace is acceptable.
 - Use asymmetric grids, bold editorial headlines, and restrained cards.
 - Avoid product-dashboard density.

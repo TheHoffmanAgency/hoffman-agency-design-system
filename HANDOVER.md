@@ -28,9 +28,9 @@ What is left is people, not code:
 
 Do not create a new repository named `hoffman-agency-design-system` under `neekchan`: it would break the redirect. The author keeps a private, read-only copy of everything up to v3.0.0 in his own account.
 
-## Two masters, one truth
+## One master: this repository
 
-Until now the system has been edited in a Claude Design project and mirrored here. That project is tied to the author's account and does not transfer with git. From the handover, **this repository is the master**: edit the sources here, follow `CONTRIBUTING.md` for versioning, and add a `CHANGELOG.md` entry with every change. If the Claude Design project is shared with you as well, treat it as a working copy and push the result here.
+Until the handover the system was edited in a Claude Design project and mirrored here. That project is tied to the author's account and does not transfer with git. From the handover, **this repository is the master**: edit the sources here, follow `CONTRIBUTING.md` for versioning, and add a `CHANGELOG.md` entry with every change. If the Claude Design project is shared with you as well, treat it as a working copy and push the result here.
 
 ## What runs where
 

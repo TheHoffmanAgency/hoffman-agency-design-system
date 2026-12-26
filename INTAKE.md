@@ -39,7 +39,13 @@ Fold in anything the user already told you — never re-ask what you already kno
    **If it isn't English, set the language before you write a word.** On a web page, deck, tile or one-pager, put its code on the page: `<html lang="zh-Hant">`. The fonts and headline spacing follow from that. The codes and what else changes are in `LLM_ENTRYPOINT.md` → Another language. In a `.pptx`, set `LANG` at the top of the script instead (`POWERPOINT.md` Section 1, "Another language").
 
 4. **Colour direction.**
-   Default is to move through the full palette by section (`AGENTS.md Section 7`). Or the user names one dominant mood colour for the whole piece.
+   The default depends on the medium:
+   - **Decks and documents** move through the full palette by section (`AGENTS.md Section 7`).
+   - **Web pages** keep fixed shares: navy 30% · lime 30% · lavender, purple, cyan and teal about 10% each (`DESIGN.md` → Colors).
+   - **Social tiles** take one surface and one accent each (`AGENTS.md Section 20`).
+   - **App screens** stay navy-led, with status colours used sparingly (`ui_kits/app/COMPONENTS.md`).
+
+   Or the user names one dominant mood colour for the whole piece.
 
 5. **Imagery — the question that gets skipped most.** Ask it explicitly:
    - **Generate images** (only offer this if you actually can — run the capability check in `IMAGERY.md`), **the user supplies images**, **house photos** (AI-generated, so for mood only), or **labeled placeholders for now**?

@@ -263,7 +263,7 @@ The diagnostic deck placed the 330px-wide horizontal logo at 86px tall — a 3.8
 
 - paper / white / sand → **2-colour** logo (`navy-lime`)
 - **lime → 1-colour NAVY** logo (`navy`). The 2-colour logo is forbidden on lime — the lime accent disappears. This is the single most-missed rule.
-- navy / purple / teal / lavender / dark image overlay → **1-colour pure white** (`white`; `white-lime` allowed on navy if the accent clears contrast)
+- navy / purple / teal / lavender / dark image overlay → **1-colour pure white** (`white`); on navy, `white-lime` is equally allowed
 - aqua / cyan → light surface → **navy** logo
 
 ---
