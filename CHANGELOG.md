@@ -21,6 +21,15 @@ Everything that's changed in the Hoffman design system, newest first.
 > If one rule landed in several files, list every file. Versioning rules:
 > `CONTRIBUTING.md` → Versioning.
 
+## 2026-12-26 — The logo on a brand guidelines slide moves off the photo (v3.5.1 → v3.5.2)
+
+The logo check for v3.5.1 found one more slide. Takeo Apitzsch, shown the slide before and after: "Move the logo".
+
+### No logo on a busy photo — `slides/Hoffman Brand Guidelines.html`, `slides/Hoffman Brand Guidelines-print.html`
+- Slide 56 (A photo that argues, not decorates): the navy + lime logo sat on the photo, without the navy overlay that the rule asks for. It now sits on the light half, in line with the headline, at the same size.
+
+Patch: one slide follows a rule that already existed.
+
 ## 2026-12-26 — Three brand guidelines slides carry the right logo (v3.5.0 → v3.5.1)
 
 The check of v3.5.0 found three slides that broke the deck's own logo rule. Takeo Apitzsch, asked whether to correct them: "Correct the logos".
