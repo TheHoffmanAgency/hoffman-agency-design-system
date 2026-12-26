@@ -21,6 +21,16 @@ Everything that's changed in the Hoffman design system, newest first.
 > If one rule landed in several files, list every file. Versioning rules:
 > `CONTRIBUTING.md` → Versioning.
 
+## 2026-12-26 — Three brand guidelines slides carry the right logo (v3.5.0 → v3.5.1)
+
+The check of v3.5.0 found three slides that broke the deck's own logo rule. Takeo Apitzsch, asked whether to correct them: "Correct the logos".
+
+### The logo follows the ground — `slides/Hoffman Brand Guidelines.html`, `slides/Hoffman Brand Guidelines-print.html`
+- Slide 14 (Part 03, Color) and slide 41 (Decks are code now) are lime: navy + lime logo → navy logo.
+- Slide 15 (Primary palette): the logo sits on the navy panel, where the navy name could not be read: navy + lime logo → white + lime logo. The two panels have more space at the bottom, so that the text keeps clear of the logo.
+
+Patch: three slides follow a rule that already existed.
+
 ## 2026-12-26 — Four rules read the same in every guide (v3.4.1 → v3.5.0)
 
 A ten-slide test deck, built only from the guides, met four places where one guide said one thing and another guide or the template said something else. Takeo Apitzsch, asked whether to fix them: "Fix the guides".
